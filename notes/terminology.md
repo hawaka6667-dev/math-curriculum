@@ -1,0 +1,27 @@
+# Mathematical Terminology
+
+Add terms only when they appear in training. Prefer contextual meanings and examples over a large raw glossary.
+
+| English term | 中文 | Context |
+| --- | --- | --- |
+| absolute value | 绝对值 | distance from zero |
+| hypothesis | 假设 | condition given at the start of an argument |
+| conclusion | 结论 | statement an argument aims to establish |
+| counterexample | 反例 | an example showing a general statement is false |
+| solution set | 解集 | all values satisfying a condition |
+| parity | 奇偶性 | whether an integer is even or odd |
+| binomial square | 完全平方 | $(a + b)^2 = a^2 + 2ab + b^2$ |
+| reciprocal | 倒数 | $\frac{1}{x}$ for nonzero $x$, with $x \cdot \frac{1}{x} = 1$ |
+| complementary area | 补形面积法 | subtracting surrounding triangles from an enclosing rectangle |
+| invariant | 不变量 | a property unchanged after every move (e.g., sum parity) |
+| Vieta's formulas | 韦达定理 | relating polynomial roots to coefficients: $r+s=-b/a,\; rs=c/a$ |
+| congruence modulo $m$ | 模 $m$ 同余 | $a \equiv b \pmod m$: $a$ and $b$ have the same remainder when divided by $m$ |
+| universal quantifier ($\forall$) | 全称量词 | "for all / for every" |
+| existential quantifier ($\exists$) | 存在量词 | "there exists at least one" |
+| injective | 单射 | no collisions: distinct inputs map to distinct outputs ($f(a)=f(b) \implies a=b$) |
+| surjective | 满射 | onto: every element in the codomain is hit at least once |
+| bijective | 双射 | both injective and surjective (exact 1-to-1 pairing) |
+| Pigeonhole Principle | 抽屉原理 | $n+1$ items in $n$ boxes $\implies$ at least one box holds $\ge 2$ items |
+| radix / base $b$ | $b$ 进制 | positional representation $N = \sum c_k b^k$, where $c_0 \equiv N \pmod b$ |
+| Fermat's Little Theorem | 费马小定理 | for prime $p \nmid a$, $a^{p-1} \equiv 1 \pmod p$ |
+
