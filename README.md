@@ -1,8 +1,6 @@
-# Gemind
+# Math Training
 
-A lightweight workspace for daily mathematical practice, paper-reading preparation, and small interactive artifacts.
-
-**Website:** https://hawaka6667-dev.github.io/gemind/
+A lightweight local workspace for daily mathematical practice, paper-reading preparation, and small interactive artifacts.
 
 ## Principles
 
@@ -21,12 +19,6 @@ A lightweight workspace for daily mathematical practice, paper-reading preparati
 - `training/daily/`: optional concise daily records
 - `notes/terminology.md`: mathematical vocabulary encountered during training
 - `artifacts/`: self-contained interactive demos and tools
-- `docs/`: the static GitHub Pages website
-
-## GitHub Pages
-
-The site in `docs/` is deployed automatically from the `main` branch by
-[GitHub Actions](.github/workflows/pages.yml).
 
 ## Recommended Session Start
 
