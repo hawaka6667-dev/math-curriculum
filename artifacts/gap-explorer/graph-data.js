@@ -767,6 +767,23 @@ window.GAP_GRAPH_DATA = {
       "reinforces": []
     },
     {
+      "id": "zfc_set_theory",
+      "label": "ZFC Set Theory (Separation, AC/Zorn, Cardinals/Ordinals, CH)",
+      "field": "Set Theory / Foundations",
+      "tier": "bridge",
+      "depth": "reading",
+      "status": "horizon",
+      "requires_all": [
+        "first_order_logic",
+        "quantifier_maps"
+      ],
+      "requires_any": [],
+      "reinforces": [
+        "diagonalization",
+        "topological_space"
+      ]
+    },
+    {
       "id": "godel_incompleteness",
       "label": "Godel's Incompleteness Theorems",
       "field": "Mathematical Logic",
@@ -774,7 +791,8 @@ window.GAP_GRAPH_DATA = {
       "depth": "proof",
       "status": "target",
       "requires_all": [
-        "diagonalization"
+        "diagonalization",
+        "zfc_set_theory"
       ],
       "requires_any": [],
       "reinforces": []
