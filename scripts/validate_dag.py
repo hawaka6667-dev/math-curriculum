@@ -1,0 +1,291 @@
+"""Validate the math-training gap dependency graph and synchronize gap-dag.md."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from collections import defaultdict, deque
+from pathlib import Path
+
+VALID_STATUSES = {
+    "resolved",
+    "pass",
+    "improving",
+    "active_gap",
+    "horizon",
+    "target",
+    "long_horizon",
+}
+VALID_TIERS = {"primitive", "core", "bridge", "target", "long_horizon"}
+VALID_DEPTHS = {"exposure", "reading", "operational", "proof"}
+SATISFIED_STATUSES = {"pass", "resolved"}
+
+STATUS_TAG = {
+    "resolved": "RESOLVED",
+    "pass": "PASS",
+    "improving": "IMPROVING",
+    "active_gap": "ACTIVE GAP",
+    "horizon": "HORIZON",
+    "target": "TARGET",
+    "long_horizon": "LONG HORIZON",
+}
+
+
+def strip_html(text: str) -> str:
+    """Remove inline HTML tags for readable heading comparisons."""
+    return re.sub(r"<[^>]+>", "", text).strip()
+
+
+def parse_concept_gaps(md_text: str) -> dict[str, list[str]]:
+    """Return section -> list of plain-text ### headings in concept-gaps.md."""
+    sections: dict[str, list[str]] = defaultdict(list)
+    current_section = ""
+    for line in md_text.splitlines():
+        if line.startswith("## "):
+            current_section = line[3:].strip().lower()
+        elif line.startswith("### ") and current_section in {"active", "improving", "resolved"}:
+            sections[current_section].append(strip_html(line[4:]))
+    return sections
+
+
+def check_review_queue_hygiene(md_text: str) -> list[str]:
+    """Check review-queue.md for items placed in mismatched section headers."""
+    warnings: list[str] = []
+    current_section = ""
+    current_concept = ""
+    for line in md_text.splitlines():
+        if line.startswith("## "):
+            current_section = line[3:].strip().lower()
+        elif line.startswith("- **Concept:**"):
+            current_concept = strip_html(line.split("**Concept:**", 1)[1])
+        elif "**Status:**" in line and current_concept:
+            status = line.split("**Status:**", 1)[1].strip().lower()
+            if current_section == "upcoming" and status != "upcoming":
+                warnings.append(f"review-queue.md: '{current_concept}' has Status '{status}' under ## Upcoming")
+            elif current_section == "due" and status != "due":
+                warnings.append(f"review-queue.md: '{current_concept}' has Status '{status}' under ## Due")
+            elif current_section == "resolved" and status != "resolved":
+                warnings.append(f"review-queue.md: '{current_concept}' has Status '{status}' under ## Resolved")
+    return warnings
+
+
+def validate_graph(nodes: list[dict]) -> tuple[dict[str, dict], list[str]]:
+    """Validate schema fields, edge references, and strict DAG acyclicity."""
+    errors: list[str] = []
+    by_id: dict[str, dict] = {}
+
+    for node in nodes:
+        nid = node.get("id", "")
+        if not nid or nid in by_id:
+            errors.append(f"Duplicate or empty node id: '{nid}'")
+            continue
+        by_id[nid] = node
+        if node.get("status") not in VALID_STATUSES:
+            errors.append(f"{nid}: invalid status '{node.get('status')}'")
+        if node.get("tier") not in VALID_TIERS:
+            errors.append(f"{nid}: invalid tier '{node.get('tier')}'")
+        if node.get("depth") not in VALID_DEPTHS:
+            errors.append(f"{nid}: invalid depth '{node.get('depth')}'")
+
+    # Reference checks + Kahn's topological sort on prerequisite edges (requires_all + requires_any).
+    indegree: dict[str, int] = {nid: 0 for nid in by_id}
+    children: dict[str, list[str]] = defaultdict(list)
+
+    for nid, node in by_id.items():
+        prereqs: list[str] = list(node.get("requires_all", []))
+        for group in node.get("requires_any", []):
+            prereqs.extend(group)
+        for pid in prereqs:
+            if pid not in by_id:
+                errors.append(f"{nid}: unknown prerequisite '{pid}'")
+            else:
+                children[pid].append(nid)
+                indegree[nid] += 1
+        for rid in node.get("reinforces", []):
+            if rid not in by_id:
+                errors.append(f"{nid}: unknown reinforces target '{rid}'")
+
+    queue = deque([nid for nid, deg in indegree.items() if deg == 0])
+    visited = 0
+    while queue:
+        cur = queue.popleft()
+        visited += 1
+        for nxt in children[cur]:
+            indegree[nxt] -= 1
+            if indegree[nxt] == 0:
+                queue.append(nxt)
+
+    if visited != len(by_id):
+        cyclic = [nid for nid, deg in indegree.items() if deg > 0]
+        errors.append(f"Cycle detected in prerequisite DAG involving: {', '.join(cyclic)}")
+
+    return by_id, errors
+
+
+def validate_sync(by_id: dict[str, dict], gaps_by_sec: dict[str, list[str]]) -> list[str]:
+    """Verify 1-to-1 sync between gap-graph.json nodes and concept-gaps.md entries."""
+    errors: list[str] = []
+    status_to_sec = {"active_gap": "active", "improving": "improving", "resolved": "resolved"}
+    matched_headings: set[tuple[str, str]] = set()
+
+    for nid, node in by_id.items():
+        status = node["status"]
+        if status not in status_to_sec:
+            continue
+        sec = status_to_sec[status]
+        gap_ref = node.get("gap_ref")
+        if not gap_ref:
+            # Allow nodes backed purely by daily evidence when explicitly marked.
+            if not node.get("evidence_ref"):
+                errors.append(f"{nid} ({status}): missing 'gap_ref' or 'evidence_ref'")
+            continue
+        matches = [h for h in gaps_by_sec.get(sec, []) if gap_ref.lower() in h.lower()]
+        if not matches:
+            errors.append(f"{nid}: gap_ref '{gap_ref}' not found under ## {sec.title()} in concept-gaps.md")
+        else:
+            for m in matches:
+                matched_headings.add((sec, m))
+
+    for sec, headings in gaps_by_sec.items():
+        for h in headings:
+            if (sec, h) not in matched_headings:
+                errors.append(f"Orphaned entry in concept-gaps.md (## {sec.title()}): '{h}'")
+
+    return errors
+
+
+def is_node_unblocked(node: dict, by_id: dict[str, dict], allow_improving: bool = False) -> bool:
+    """Return True if all AND prerequisites and each OR group are satisfied."""
+    ok_states = SATISFIED_STATUSES | ({"improving"} if allow_improving else set())
+    if any(by_id[p]["status"] not in ok_states for p in node.get("requires_all", [])):
+        return False
+    for or_group in node.get("requires_any", []):
+        if not any(by_id[p]["status"] in ok_states for p in or_group):
+            return False
+    return True
+
+
+def compute_downstream_targets(by_id: dict[str, dict]) -> dict[str, list[str]]:
+    """Map each node to reachable target/long_horizon nodes along prerequisite edges."""
+    children: dict[str, list[str]] = defaultdict(list)
+    for nid, node in by_id.items():
+        for p in node.get("requires_all", []):
+            children[p].append(nid)
+        for grp in node.get("requires_any", []):
+            for p in grp:
+                children[p].append(nid)
+
+    impact: dict[str, list[str]] = {}
+    for nid in by_id:
+        seen: set[str] = set()
+        q = deque(children[nid])
+        targets: list[str] = []
+        while q:
+            cur = q.popleft()
+            if cur in seen:
+                continue
+            seen.add(cur)
+            if by_id[cur]["status"] in {"target", "long_horizon"}:
+                targets.append(cur)
+            q.extend(children[cur])
+        impact[nid] = sorted(targets)
+    return impact
+
+
+def render_gap_dag_md(by_id: dict[str, dict]) -> str:
+    """Render compact training/gap-dag.md frontier summary from gap-graph.json."""
+    lines = [
+        "# Gap Dependency Frontier (`gap-flow`)",
+        "",
+        "> Auto-generated from `training/gap-graph.json` by `scripts/validate_dag.py --sync`. For interactive visual browsing, open `artifacts/gap-explorer/index.html`.",
+        "",
+    ]
+
+    # Frontier Summary
+    ready_strict = [n for n in by_id.values() if n["status"] == "horizon" and is_node_unblocked(n, by_id, False)]
+    ready_near = [
+        n
+        for n in by_id.values()
+        if n["status"] == "horizon"
+        and not is_node_unblocked(n, by_id, False)
+        and is_node_unblocked(n, by_id, True)
+    ]
+    active_ready = [n for n in by_id.values() if n["status"] == "active_gap" and is_node_unblocked(n, by_id, False)]
+    impact = compute_downstream_targets(by_id)
+
+    lines.extend(["## Computed `gap-flow` Frontier", ""])
+    lines.append("### Unblocked `HORIZON` Nodes (Ready for Broad Scan)")
+    if ready_strict:
+        for n in ready_strict:
+            lines.append(f"- `{n['id']}` — {n['label']} (`{n['field']}`)")
+    else:
+        lines.append("- None strictly unblocked (`pass`/`resolved` only).")
+    if ready_near:
+        for n in ready_near:
+            lines.append(f"- `{n['id']}` *(unblocked once `improving` deps finish)* — {n['label']}")
+
+    lines.extend(["", "### Unblocked `ACTIVE GAP` Leaves (Ready for Direct Backfill)"])
+    for n in active_ready:
+        downstream = ", ".join(impact[n["id"]]) or "none"
+        lines.append(f"- `{n['id']}` — {n['label']} $\\to$ downstream horizons: `{downstream}`")
+
+    lines.extend(["", "### Highest-Leverage Blockers (Ranked by Target Horizon Reach)", "", "| Blocker Node | Status | Downstream Targets Reached |", "| --- | --- | --- |"])
+    blockers = [n for n in by_id.values() if n["status"] in {"active_gap", "improving"} and impact[n["id"]]]
+    blockers.sort(key=lambda n: (-len(impact[n["id"]]), n["id"]))
+    for n in blockers:
+        lines.append(f"| `{n['id']}` ({n['label']}) | `{n['status']}` | {', '.join(impact[n['id']])} |")
+
+    # Reinforcement Loops
+    lines.extend(["", "## Reinforcement Loops (Non-DAG Backward Insights)", "", "| Source Concept | Reinforces |", "| --- | --- |"])
+    for n in by_id.values():
+        for rid in n.get("reinforces", []):
+            lines.append(f"| `{n['id']}` ({n['label']}) | `{rid}` ({by_id[rid]['label']}) |")
+
+    lines.append("")
+    return "\n".join(lines)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Validate gap-graph.json and optionally sync training/gap-dag.md.")
+    parser.add_argument("--sync", action="store_true", help="Regenerate training/gap-dag.md after validation.")
+    args = parser.parse_args()
+
+    root = Path(__file__).resolve().parent.parent
+    graph_path = root / "training" / "gap-graph.json"
+    gaps_path = root / "training" / "concept-gaps.md"
+    queue_path = root / "training" / "review-queue.md"
+    dag_md_path = root / "training" / "gap-dag.md"
+
+    graph = json.loads(graph_path.read_text(encoding="utf-8"))
+    by_id, schema_errors = validate_graph(graph["nodes"])
+    gaps_by_sec = parse_concept_gaps(gaps_path.read_text(encoding="utf-8"))
+    sync_errors = validate_sync(by_id, gaps_by_sec)
+    queue_warnings = check_review_queue_hygiene(queue_path.read_text(encoding="utf-8"))
+
+    all_errors = schema_errors + sync_errors
+    if all_errors:
+        print("VALIDATION FAILED:", file=sys.stderr)
+        for err in all_errors:
+            print(f"  - {err}", file=sys.stderr)
+        return 1
+
+    print(f"OK: {len(by_id)} nodes validated (acyclic DAG + 100% concept-gaps sync).")
+    for warn in queue_warnings:
+        print(f"WARN: {warn}")
+
+    if args.sync:
+        dag_md_path.write_text(render_gap_dag_md(by_id), encoding="utf-8")
+        explorer_data_path = root / "artifacts" / "gap-explorer" / "graph-data.js"
+        explorer_data_path.parent.mkdir(parents=True, exist_ok=True)
+        js_payload = "// Auto-generated by scripts/validate_dag.py --sync\nwindow.GAP_GRAPH_DATA = " + json.dumps(graph, indent=2, ensure_ascii=False) + ";\n"
+        explorer_data_path.write_text(js_payload, encoding="utf-8")
+        print(f"SYNCED: {dag_md_path}")
+        print(f"SYNCED: {explorer_data_path}")
+
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

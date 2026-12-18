@@ -24,4 +24,11 @@ Add terms only when they appear in training. Prefer contextual meanings and exam
 | Pigeonhole Principle | 抽屉原理 | $n+1$ items in $n$ boxes $\implies$ at least one box holds $\ge 2$ items |
 | radix / base $b$ | $b$ 进制 | positional representation $N = \sum c_k b^k$, where $c_0 \equiv N \pmod b$ |
 | Fermat's Little Theorem | 费马小定理 | for prime $p \nmid a$, $a^{p-1} \equiv 1 \pmod p$ |
+| singular matrix | 奇异矩阵 / 不可逆矩阵 | a square matrix with $\det(A) = 0$ (no inverse $A^{-1}$ exists) |
+| topological space | 拓扑空间 | a set $X$ plus open subsets $\mathcal{T}$ closed under unions and finite intersections |
+| subgroup | 子群 | a subset $H \subseteq G$ that is itself a group under $G$'s operation |
+| inverse element ($a^{-1}$) | 逆元 | the element undoing $a$ under the group operation ($a \cdot a^{-1} = e$; e.g., $-a$ under $+$) |
+| Lipschitz continuous | 利普希茨连续 | $|f(y_1) - f(y_2)| \le L |y_1 - y_2|$ (bounded difference quotient; prevents ODE branching) |
+| Nash Equilibrium (NE) | 纳什均衡 | strategy profile where no player can gain by unilaterally deviating |
+| Pareto efficient | 帕累托最优 | outcome where no player can improve without making another worse off |
 

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interactive first-order ordinary differential equation plotter">
+  <title>ODE Plotter</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">DIFFERENTIAL EQUATIONS · ODE</p>
+        <h1>First-Order ODE Visualizer</h1>
+        <p>Enter <span class="math-inline">dy/dt = f(t,y)</span> and inspect its direction field and numerical solution.</p>
+      </div>
+      <button id="export-button" class="secondary-button" type="button">Export PNG</button>
+    </header>
+
+    <section class="workspace" aria-label="ODE plotter">
+      <aside class="control-panel">
+        <div class="field">
+          <label for="preset">Equation preset</label>
+          <select id="preset">
+            <option value="growth">Exponential growth: y' = y</option>
+            <option value="cooling">Newton's law of cooling: y' = -0.8(y-20)</option>
+            <option value="logistic">Logistic growth: y' = y(1-y/10)</option>
+            <option value="forced">Forced response: y' = sin(t) - 0.3y</option>
+            <option value="custom">Custom expression</option>
+          </select>
+        </div>
+
+        <div class="equation-card">
+          <span class="equation-label">RIGHT-HAND SIDE</span>
+          <div class="equation-input">
+            <span>dy/dt =</span>
+            <input id="expression" aria-label="Right-hand side f(t, y)" autocomplete="off" spellcheck="false">
+          </div>
+          <p id="expression-error" class="error" role="alert"></p>
+        </div>
+
+        <div class="control-grid">
+          <div class="field">
+            <label for="t0">Initial time t₀</label>
+            <input id="t0" type="number" value="0" step="0.5">
+          </div>
+          <div class="field">
+            <label for="y0">Initial value y₀</label>
+            <input id="y0" type="number" value="1" step="0.5">
+          </div>
+          <div class="field">
+            <label for="duration">Time span</label>
+            <input id="duration" type="number" value="5" min="0.1" step="0.5">
+          </div>
+          <div class="field">
+            <label for="step-size">RK4 step h</label>
+            <input id="step-size" type="number" value="0.02" min="0.001" step="0.01">
+          </div>
+          <div class="field">
+            <label for="y-min">Y minimum</label>
+            <input id="y-min" type="number" value="-1" step="1" disabled>
+          </div>
+          <div class="field">
+            <label for="y-max">Y maximum</label>
+            <input id="y-max" type="number" value="10" step="1" disabled>
+          </div>
+        </div>
+
+        <label class="toggle-row">
+          <input id="auto-range" type="checkbox" checked>
+          <span>Automatic Y range</span>
+        </label>
+        <label class="toggle-row">
+          <input id="show-field" type="checkbox" checked>
+          <span>Show direction field</span>
+        </label>
+
+        <button id="plot-button" class="primary-button" type="button">Plot solution</button>
+
+        <div class="legend">
+          <span><i class="line solution"></i>Solution curve</span>
+          <span><i class="line field-line"></i>Direction field</span>
+          <span><i class="point"></i>Initial condition</span>
+        </div>
+      </aside>
+
+      <section class="plot-panel">
+        <div class="plot-heading">
+          <div>
+            <span class="small-label">PHASE DISPLAY</span>
+            <h2 id="plot-title">Exponential growth</h2>
+          </div>
+          <div id="result-value" class="result-value"></div>
+        </div>
+        <div class="graph-toolbar" aria-label="Graph zoom controls">
+          <span>Zoom</span>
+          <button id="zoom-out" type="button" aria-label="Zoom out">−</button>
+          <button id="zoom-in" type="button" aria-label="Zoom in">+</button>
+          <button id="zoom-reset" type="button">Reset view</button>
+          <span class="zoom-hint">Scroll to zoom · Double-click to set (t₀, y₀)</span>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="plot" aria-label="Differential equation plot"></canvas>
+          <div id="empty-state" class="empty-state" hidden></div>
+        </div>
+        <p class="caption">Each short segment has slope <span class="math-inline">f(t,y)</span>; the blue curve follows those slopes from the initial point.</p>
+      </section>
+    </section>
+
+    <section class="notes">
+      <article>
+        <span class="note-index">01</span>
+        <h3>Initial-value problem</h3>
+        <p>The curve must satisfy both the equation and the initial condition <span class="math-inline">(t₀,y₀)</span>. A different initial value produces a different integral curve.</p>
+      </article>
+      <article>
+        <span class="note-index">02</span>
+        <h3>Direction field</h3>
+        <p>At <span class="math-inline">(t,y)</span>, each segment has slope <span class="math-inline">f(t,y)</span>. This shows local behavior without requiring a closed-form solution.</p>
+      </article>
+      <article>
+        <span class="note-index">03</span>
+        <h3>Numerical method</h3>
+        <p>The plot uses fourth-order Runge-Kutta. A smaller step <span class="math-inline">h</span> usually improves accuracy at the cost of more computation.</p>
+      </article>
+    </section>
+  </main>
+
+  <script src="solver.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

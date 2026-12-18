@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Math Gap Dependency Explorer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="title-wrap">
+      <h1>Gap Dependency Explorer</h1>
+      <span id="summary-badge" class="badge badge-muted">Loading...</span>
+    </div>
+    <div class="controls">
+      <label class="control">
+        <span>Horizon</span>
+        <select id="horizon-select">
+          <option value="all">All Horizons (Full Map)</option>
+        </select>
+      </label>
+      <label class="control">
+        <span>Status</span>
+        <select id="status-select">
+          <option value="all">All Statuses</option>
+          <option value="active_gap">Active Gaps</option>
+          <option value="horizon">Horizon (Untested)</option>
+          <option value="improving">Improving</option>
+          <option value="pass_resolved">Pass / Resolved</option>
+        </select>
+      </label>
+      <label class="control">
+        <span>Search</span>
+        <input id="search-input" type="search" placeholder="Filter label or field..." />
+      </label>
+      <label class="toggle">
+        <input id="show-reinforces" type="checkbox" checked />
+        <span>Reinforces arcs</span>
+      </label>
+      <button id="reset-btn" type="button" class="btn">Reset</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="canvas-pane" aria-label="Dependency graph canvas">
+      <div class="legend-bar">
+        <span class="leg"><i class="dot st-pass"></i>Pass / Resolved</span>
+        <span class="leg"><i class="dot st-improving"></i>Improving</span>
+        <span class="leg"><i class="dot st-active_gap"></i>Active Gap</span>
+        <span class="leg"><i class="dot st-horizon"></i>Horizon</span>
+        <span class="leg"><i class="dot st-target"></i>Target / Long Horizon</span>
+        <span class="leg-sep">|</span>
+        <span class="leg"><span class="line-solid"></span>AND prereq</span>
+        <span class="leg"><span class="line-or"></span>OR prereq</span>
+        <span class="leg"><span class="line-reinf"></span>Reinforces (non-DAG)</span>
+      </div>
+      <div id="graph-scroll" class="graph-scroll">
+        <div id="graph-stage" class="graph-stage">
+          <svg id="edge-layer" class="edge-layer" aria-hidden="true"></svg>
+          <div id="tier-columns" class="tier-columns"></div>
+        </div>
+      </div>
+    </section>
+
+    <aside id="inspector" class="inspector" aria-label="Node details">
+      <div id="inspector-empty" class="inspector-empty">
+        <h2>Click any node</h2>
+        <p>Select a node to highlight its upstream prerequisites and downstream unlocked horizons.</p>
+        <div id="frontier-quick" class="frontier-quick"></div>
+      </div>
+      <div id="inspector-detail" class="inspector-detail hidden"></div>
+    </aside>
+  </main>
+
+  <script src="graph-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

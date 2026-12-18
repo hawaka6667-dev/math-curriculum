@@ -15,10 +15,14 @@ A lightweight local workspace for daily mathematical practice, paper-reading pre
 
 - `profile/preferences.md`: interaction and presentation preferences
 - `training/concept-gaps.md`: evidence-based persistent gaps
+- `training/gap-graph.json`: canonical typed dependency graph (`AND/OR` prerequisites, depth tiers, reinforcement links)
+- `training/gap-dag.md`: auto-generated compact `gap-flow` frontier & blocker tables
 - `training/review-queue.md`: concepts scheduled for later review
 - `training/daily/`: optional concise daily records
 - `notes/terminology.md`: mathematical vocabulary encountered during training
-- `artifacts/`: self-contained interactive demos and tools
+- `notes/notation.md`: LaTeX font and symbol conventions for reading papers
+- `scripts/validate_dag.py`: zero-dep DAG cycle, sync-integrity, and frontier calculator (`python scripts/validate_dag.py --sync`)
+- `artifacts/`: self-contained interactive demos and tools (including `artifacts/gap-explorer/` for visual DAG navigation)
 
 ## Recommended Session Start
 
@@ -26,7 +30,8 @@ Read only:
 
 1. `profile/preferences.md`
 2. `training/concept-gaps.md`
-3. `training/review-queue.md`
-4. the latest file in `training/daily/`, if any
+3. `training/gap-dag.md`
+4. `training/review-queue.md`
+5. the latest file in `training/daily/`, if any
 
 Then continue in chat.
