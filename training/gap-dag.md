@@ -27,7 +27,7 @@
 | --- | --- | --- |
 | `quantifier_maps` (Quantifiers (∀/∃) & Inj/Surj/Bij) | `active_gap` | frontier_arxiv, godel_incompleteness, hodge_conjecture, lean4_mathlib, navier_stokes, poincare_conjecture, wiles_flt |
 | `topological_space` (Topological Space & Open Set Axioms) | `active_gap` | frontier_arxiv, hodge_conjecture, lean4_mathlib, navier_stokes, poincare_conjecture, wiles_flt |
-| `abs_value` (Absolute Value |a - b| & Case Splits) | `active_gap` | frontier_arxiv, hodge_conjecture, navier_stokes, poincare_conjecture, wiles_flt |
+| `abs_value` (Absolute Value \|a - b\| & Case Splits) | `active_gap` | frontier_arxiv, hodge_conjecture, navier_stokes, poincare_conjecture, wiles_flt |
 | `ivt_auxiliary` (IVT & Auxiliary Reduction g(x) = f(x) - x) | `active_gap` | frontier_arxiv, hodge_conjecture, navier_stokes, poincare_conjecture, wiles_flt |
 | `calc_power_rule` (Power Rule & Stationary Points) | `improving` | frontier_arxiv, hodge_conjecture, navier_stokes, poincare_conjecture |
 | `divisibility_prt` (Divisibility Reduction & PRT) | `active_gap` | godel_incompleteness, hodge_conjecture, wiles_flt |

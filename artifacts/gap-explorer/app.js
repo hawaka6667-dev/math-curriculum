@@ -23,6 +23,15 @@
     long_horizon: "LONG HORIZON",
   };
 
+  function escapeHtml(value) {
+    return String(value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
   const nodes = data.nodes;
   const byId = new Map(nodes.map((n) => [n.id, n]));
   const childrenMap = new Map(nodes.map((n) => [n.id, []]));
@@ -97,8 +106,10 @@
     return seen;
   }
 
-  function isUnblocked(node) {
-    const ok = new Set(["pass", "resolved"]);
+  function isUnblocked(node, allowImproving = false) {
+    const ok = allowImproving
+      ? new Set(["pass", "resolved", "improving"])
+      : new Set(["pass", "resolved"]);
     if ((node.requires_all || []).some((p) => !ok.has(byId.get(p)?.status))) return false;
     for (const grp of node.requires_any || []) {
       if (!grp.some((p) => ok.has(byId.get(p)?.status))) return false;
@@ -132,13 +143,22 @@
   }
 
   function renderFrontierQuick() {
-    const readyH = nodes.filter((n) => n.status === "horizon" && isUnblocked(n));
-    const readyG = nodes.filter((n) => n.status === "active_gap" && isUnblocked(n));
+    const readyH = nodes.filter((n) => n.status === "horizon" && isUnblocked(n, false));
+    const nearH = nodes.filter(
+      (n) => n.status === "horizon" && !isUnblocked(n, false) && isUnblocked(n, true)
+    );
+    const readyG = nodes.filter((n) => n.status === "active_gap" && isUnblocked(n, false));
+    const chip = (n, suffix = "") =>
+      `<button class="chip" data-jump="${escapeHtml(n.id)}">${escapeHtml(n.label)}${suffix ? ` <small>(${escapeHtml(suffix)})</small>` : ""}</button>`;
+    const horizonChips = [
+      ...readyH.map((n) => chip(n)),
+      ...nearH.map((n) => chip(n, "improving deps")),
+    ].join("");
     frontierQuick.innerHTML = `
-      <h3>Unblocked Horizon (${readyH.length})</h3>
-      <div class="chip-list">${readyH.map((n) => `<button class="chip" data-jump="${n.id}">${n.label}</button>`).join("") || '<span class="kv">None strictly unblocked</span>'}</div>
+      <h3>Unblocked Horizon (${readyH.length + nearH.length})</h3>
+      <div class="chip-list">${horizonChips || '<span class="kv">None strictly unblocked</span>'}</div>
       <h3>Unblocked Active Gaps (${readyG.length})</h3>
-      <div class="chip-list">${readyG.map((n) => `<button class="chip" data-jump="${n.id}">${n.label}</button>`).join("")}</div>
+      <div class="chip-list">${readyG.map((n) => chip(n)).join("")}</div>
     `;
   }
 
@@ -151,6 +171,7 @@
     const n = byId.get(state.selectedId);
     const ups = [...getAncestors(n.id)];
     const downs = [...getDescendants(n.id)];
+    const directDowns = childrenMap.get(n.id) || [];
     const targets = downs.filter((id) => {
       const st = byId.get(id)?.status;
       return st === "target" || st === "long_horizon";
@@ -158,8 +179,13 @@
 
     const chipRow = (ids, emptyText) =>
       ids.length
-        ? `<div class="chip-list">${ids.map((id) => `<button class="chip" data-jump="${id}">${byId.get(id)?.label || id}</button>`).join("")}</div>`
-        : `<p>${emptyText}</p>`;
+        ? `<div class="chip-list">${ids
+            .map((id) => {
+              const label = byId.get(id)?.label || id;
+              return `<button class="chip" data-jump="${escapeHtml(id)}">${escapeHtml(label)}</button>`;
+            })
+            .join("")}</div>`
+        : `<p>${escapeHtml(emptyText)}</p>`;
 
     const orHtml = (n.requires_any || []).length
       ? (n.requires_any || [])
@@ -170,15 +196,17 @@
     inspectorEmpty.classList.add("hidden");
     inspectorDetail.classList.remove("hidden");
     inspectorDetail.innerHTML = `
-      <h2>${n.label}</h2>
-      <div class="kv">ID: <code>${n.id}</code></div>
-      <div class="kv">Field: <code>${n.field}</code> · Depth: <code>${n.depth}</code></div>
-      <div class="kv">Status: <span class="badge badge-${n.status}">${STATUS_LABEL[n.status]}</span></div>
-      ${n.gap_ref ? `<div class="kv">Gap Ref: <code>${n.gap_ref}</code></div>` : ""}
-      ${n.evidence_ref ? `<div class="kv">Evidence: <code>${n.evidence_ref}</code></div>` : ""}
+      <h2>${escapeHtml(n.label)}</h2>
+      <div class="kv">ID: <code>${escapeHtml(n.id)}</code></div>
+      <div class="kv">Field: <code>${escapeHtml(n.field)}</code> · Depth: <code>${escapeHtml(n.depth)}</code></div>
+      <div class="kv">Status: <span class="badge badge-${escapeHtml(n.status)}">${escapeHtml(STATUS_LABEL[n.status] || n.status)}</span></div>
+      ${n.gap_ref ? `<div class="kv">Gap Ref: <code>${escapeHtml(n.gap_ref)}</code></div>` : ""}
+      ${n.evidence_ref ? `<div class="kv">Evidence: <code>${escapeHtml(n.evidence_ref)}</code></div>` : ""}
       <h3>Direct Prerequisites (AND)</h3>
       ${chipRow(n.requires_all || [], "None (root primitive)")}
       ${orHtml ? `<h3>Alternative Prerequisites (OR)</h3>${orHtml}` : ""}
+      <h3>Direct Unlocks (${directDowns.length})</h3>
+      ${chipRow(directDowns, "None (terminal node)")}
       <h3>Reinforces (Non-DAG)</h3>
       ${chipRow(n.reinforces || [], "None")}
       <h3>Reachable Target Horizons (${targets.length})</h3>
@@ -211,15 +239,31 @@
       const a = coords.get(fromId);
       const b = coords.get(toId);
       if (!a || !b) return;
-      const x1 = kind === "reinforces" ? a.left : a.right;
+      const sameColumn = Math.abs(a.left - b.left) < 10;
       const y1 = a.cy;
-      const x2 = kind === "reinforces" ? b.right : b.left;
       const y2 = b.cy;
-      const dx = Math.max(40, Math.abs(x2 - x1) * 0.45);
-      const d =
-        kind === "reinforces"
-          ? `M ${x1} ${y1} C ${x1 - dx} ${y1 - 24}, ${x2 + dx} ${y2 - 24}, ${x2} ${y2}`
-          : `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`;
+      let d;
+
+      if (sameColumn) {
+        const arcOut = Math.min(30, 14 + Math.abs(y2 - y1) * 0.08);
+        if (kind === "reinforces") {
+          const x1 = a.left;
+          const x2 = b.left;
+          d = `M ${x1} ${y1} C ${x1 - arcOut} ${y1}, ${x2 - arcOut} ${y2}, ${x2} ${y2}`;
+        } else {
+          const x1 = a.right;
+          const x2 = b.right;
+          d = `M ${x1} ${y1} C ${x1 + arcOut} ${y1}, ${x2 + arcOut} ${y2}, ${x2} ${y2}`;
+        }
+      } else {
+        const x1 = kind === "reinforces" ? a.left : a.right;
+        const x2 = kind === "reinforces" ? b.right : b.left;
+        const dx = Math.max(40, Math.abs(x2 - x1) * 0.45);
+        d =
+          kind === "reinforces"
+            ? `M ${x1} ${y1} C ${x1 - dx} ${y1 - 24}, ${x2 + dx} ${y2 - 24}, ${x2} ${y2}`
+            : `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`;
+      }
 
       const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
       path.setAttribute("d", d);
@@ -237,16 +281,23 @@
       }
 
       if (state.selectedId) {
-        const activeUp = toId === state.selectedId || (upstreamSet.has(toId) && upstreamSet.has(fromId));
-        const activeDown = fromId === state.selectedId || (downstreamSet.has(fromId) && downstreamSet.has(toId));
-        if (activeUp) {
-          stroke = "#38bdf8";
-          opacity = "0.95";
-          width = "2.2";
-        } else if (activeDown) {
-          stroke = "#4ade80";
-          opacity = "0.95";
-          width = "2.2";
+        if (kind === "reinforces") {
+          if (fromId === state.selectedId || toId === state.selectedId) {
+            opacity = "0.95";
+            width = "2.2";
+          }
+        } else {
+          const activeUp = toId === state.selectedId || (upstreamSet.has(toId) && upstreamSet.has(fromId));
+          const activeDown = fromId === state.selectedId || (downstreamSet.has(fromId) && downstreamSet.has(toId));
+          if (activeUp) {
+            stroke = "#38bdf8";
+            opacity = "0.95";
+            width = "2.2";
+          } else if (activeDown) {
+            stroke = "#4ade80";
+            opacity = "0.95";
+            width = "2.2";
+          }
         }
       }
 
@@ -306,10 +357,10 @@
         }
 
         card.innerHTML = `
-          <div class="node-title">${n.label}</div>
+          <div class="node-title">${escapeHtml(n.label)}</div>
           <div class="node-meta">
-            <span class="badge badge-${n.status}">${STATUS_LABEL[n.status]}</span>
-            <span class="badge">${n.depth}</span>
+            <span class="badge badge-${escapeHtml(n.status)}">${escapeHtml(STATUS_LABEL[n.status] || n.status)}</span>
+            <span class="badge">${escapeHtml(n.depth)}</span>
           </div>
         `;
         card.addEventListener("click", () => {

@@ -38,6 +38,11 @@ def strip_html(text: str) -> str:
     return re.sub(r"<[^>]+>", "", text).strip()
 
 
+def escape_md_cell(text: str) -> str:
+    """Escape pipe characters so labels never break Markdown tables."""
+    return text.replace("|", "\\|")
+
+
 def parse_concept_gaps(md_text: str) -> dict[str, list[str]]:
     """Return section -> list of plain-text ### headings in concept-gaps.md."""
     sections: dict[str, list[str]] = defaultdict(list)
@@ -82,6 +87,10 @@ def validate_graph(nodes: list[dict]) -> tuple[dict[str, dict], list[str]]:
             errors.append(f"Duplicate or empty node id: '{nid}'")
             continue
         by_id[nid] = node
+        if not isinstance(node.get("label"), str) or not node["label"].strip():
+            errors.append(f"{nid}: missing or empty 'label'")
+        if not isinstance(node.get("field"), str) or not node["field"].strip():
+            errors.append(f"{nid}: missing or empty 'field'")
         if node.get("status") not in VALID_STATUSES:
             errors.append(f"{nid}: invalid status '{node.get('status')}'")
         if node.get("tier") not in VALID_TIERS:
@@ -125,10 +134,10 @@ def validate_graph(nodes: list[dict]) -> tuple[dict[str, dict], list[str]]:
 
 
 def validate_sync(by_id: dict[str, dict], gaps_by_sec: dict[str, list[str]]) -> list[str]:
-    """Verify 1-to-1 sync between gap-graph.json nodes and concept-gaps.md entries."""
+    """Verify strict 1-to-1 sync between gap-graph.json nodes and concept-gaps.md entries."""
     errors: list[str] = []
     status_to_sec = {"active_gap": "active", "improving": "improving", "resolved": "resolved"}
-    matched_headings: set[tuple[str, str]] = set()
+    claimed_by: dict[tuple[str, str], list[str]] = defaultdict(list)
 
     for nid, node in by_id.items():
         status = node["status"]
@@ -144,13 +153,23 @@ def validate_sync(by_id: dict[str, dict], gaps_by_sec: dict[str, list[str]]) -> 
         matches = [h for h in gaps_by_sec.get(sec, []) if gap_ref.lower() in h.lower()]
         if not matches:
             errors.append(f"{nid}: gap_ref '{gap_ref}' not found under ## {sec.title()} in concept-gaps.md")
+        elif len(matches) > 1:
+            errors.append(
+                f"{nid}: gap_ref '{gap_ref}' is ambiguous under ## {sec.title()} "
+                f"(matched {len(matches)} headings: {', '.join(matches)})"
+            )
         else:
-            for m in matches:
-                matched_headings.add((sec, m))
+            claimed_by[(sec, matches[0])].append(nid)
+
+    for (sec, heading), claimers in claimed_by.items():
+        if len(claimers) > 1:
+            errors.append(
+                f"Multiple nodes claim '{heading}' under ## {sec.title()}: {', '.join(claimers)}"
+            )
 
     for sec, headings in gaps_by_sec.items():
         for h in headings:
-            if (sec, h) not in matched_headings:
+            if (sec, h) not in claimed_by:
                 errors.append(f"Orphaned entry in concept-gaps.md (## {sec.title()}): '{h}'")
 
     return errors
@@ -235,13 +254,13 @@ def render_gap_dag_md(by_id: dict[str, dict]) -> str:
     blockers = [n for n in by_id.values() if n["status"] in {"active_gap", "improving"} and impact[n["id"]]]
     blockers.sort(key=lambda n: (-len(impact[n["id"]]), n["id"]))
     for n in blockers:
-        lines.append(f"| `{n['id']}` ({n['label']}) | `{n['status']}` | {', '.join(impact[n['id']])} |")
+        lines.append(f"| `{n['id']}` ({escape_md_cell(n['label'])}) | `{n['status']}` | {', '.join(impact[n['id']])} |")
 
     # Reinforcement Loops
     lines.extend(["", "## Reinforcement Loops (Non-DAG Backward Insights)", "", "| Source Concept | Reinforces |", "| --- | --- |"])
     for n in by_id.values():
         for rid in n.get("reinforces", []):
-            lines.append(f"| `{n['id']}` ({n['label']}) | `{rid}` ({by_id[rid]['label']}) |")
+            lines.append(f"| `{n['id']}` ({escape_md_cell(n['label'])}) | `{rid}` ({escape_md_cell(by_id[rid]['label'])}) |")
 
     lines.append("")
     return "\n".join(lines)

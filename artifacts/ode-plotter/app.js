@@ -51,14 +51,27 @@
     resultValue: document.querySelector("#result-value")
   };
 
+  const PLOT_PADDING = { left: 64, right: 24, top: 22, bottom: 45 };
+  const MAX_RK4_STEPS = 50000;
+
   let currentModel = null;
   let viewport = null;
   let resizeFrame = 0;
   let dragState = null;
 
+  function getPlotMetrics(width, height) {
+    return {
+      plotWidth: width - PLOT_PADDING.left - PLOT_PADDING.right,
+      plotHeight: height - PLOT_PADDING.top - PLOT_PADDING.bottom
+    };
+  }
+
   function numberFrom(input) {
-    const value = Number(input.value);
-    if (!Number.isFinite(value)) throw new Error(`"${input.labels[0]?.textContent || "value"}" must be a finite number.`);
+    const raw = input.value.trim();
+    const label = input.labels[0]?.textContent || "value";
+    if (!raw) throw new Error(`"${label}" is required.`);
+    const value = Number(raw);
+    if (!Number.isFinite(value)) throw new Error(`"${label}" must be a finite number.`);
     return value;
   }
 
@@ -93,7 +106,15 @@
       if (yMin >= yMax) throw new Error("Y maximum must be greater than Y minimum.");
     }
 
-    return { f, points, tMin: t0, tMax: t0 + duration, yMin, yMax };
+    return {
+      f,
+      points,
+      tMin: t0,
+      tMax: t0 + duration,
+      yMin,
+      yMax,
+      stepsClamped: Math.ceil(duration / stepSize) > MAX_RK4_STEPS
+    };
   }
 
   function draw() {
@@ -109,22 +130,26 @@
   }
 
   function renderPlot(context, width, height, model) {
-    const padding = { left: 64, right: 24, top: 22, bottom: 45 };
-    const plotWidth = width - padding.left - padding.right;
-    const plotHeight = height - padding.top - padding.bottom;
-    const toX = (t) => padding.left + (t - model.tMin) / (model.tMax - model.tMin) * plotWidth;
-    const toY = (y) => padding.top + (model.yMax - y) / (model.yMax - model.yMin) * plotHeight;
+    const { plotWidth, plotHeight } = getPlotMetrics(width, height);
+    if (plotWidth <= 0 || plotHeight <= 0) return;
+    const toX = (t) => PLOT_PADDING.left + (t - model.tMin) / (model.tMax - model.tMin) * plotWidth;
+    const toY = (y) => PLOT_PADDING.top + (model.yMax - y) / (model.yMax - model.yMin) * plotHeight;
 
     context.clearRect(0, 0, width, height);
     context.fillStyle = "#0b1018";
     context.fillRect(0, 0, width, height);
-    drawGrid(context, model, toX, toY, width, height, padding);
+    drawGrid(context, model, toX, toY, width, height, PLOT_PADDING);
 
+    context.save();
+    context.beginPath();
+    context.rect(PLOT_PADDING.left, PLOT_PADDING.top, plotWidth, plotHeight);
+    context.clip();
     if (elements.showField.checked) {
       drawDirectionField(context, model, toX, toY);
     }
     drawSolution(context, model, toX, toY);
     drawInitialPoint(context, model, toX, toY);
+    context.restore();
   }
 
   function niceTicks(min, max, targetCount) {
@@ -266,7 +291,8 @@
       elements.expressionError.textContent = "";
       elements.emptyState.hidden = true;
       elements.resultValue.textContent =
-        `t = ${formatTick(finalPoint.t)}\ny = ${formatTick(finalPoint.y)}`;
+        `t = ${formatTick(finalPoint.t)}\ny = ${formatTick(finalPoint.y)}` +
+        (currentModel.stepsClamped ? "\n(step capped at 50k)" : "");
       elements.resultValue.style.whiteSpace = "pre-line";
       if (elements.preset.value === "custom") {
         elements.plotTitle.textContent = `Custom: y' = ${elements.expression.value}`;
@@ -320,9 +346,8 @@
   function panGraph(clientX, clientY) {
     if (!dragState || !viewport) return;
     const rect = elements.canvas.getBoundingClientRect();
-    const padding = { left: 64, right: 24, top: 22, bottom: 45 };
-    const plotWidth = rect.width - padding.left - padding.right;
-    const plotHeight = rect.height - padding.top - padding.bottom;
+    const { plotWidth, plotHeight } = getPlotMetrics(rect.width, rect.height);
+    if (plotWidth <= 0 || plotHeight <= 0) return;
     const tDelta = (clientX - dragState.clientX) / plotWidth *
       (dragState.viewport.tMax - dragState.viewport.tMin);
     const yDelta = (clientY - dragState.clientY) / plotHeight *
@@ -358,23 +383,23 @@
     if (!currentModel) return;
     event.preventDefault();
     const rect = elements.canvas.getBoundingClientRect();
-    const padding = { left: 64, right: 24, top: 22, bottom: 45 };
+    const { plotWidth, plotHeight } = getPlotMetrics(rect.width, rect.height);
+    if (plotWidth <= 0 || plotHeight <= 0) return;
     const anchorX = Math.max(0, Math.min(1,
-      (event.clientX - rect.left - padding.left) / (rect.width - padding.left - padding.right)));
+      (event.clientX - rect.left - PLOT_PADDING.left) / plotWidth));
     const anchorY = Math.max(0, Math.min(1,
-      (event.clientY - rect.top - padding.top) / (rect.height - padding.top - padding.bottom)));
+      (event.clientY - rect.top - PLOT_PADDING.top) / plotHeight));
     zoomGraph(event.deltaY < 0 ? 0.85 : 1 / 0.85, anchorX, anchorY);
   }, { passive: false });
   elements.canvas.addEventListener("dblclick", (event) => {
     if (!viewport) return;
     const rect = elements.canvas.getBoundingClientRect();
-    const padding = { left: 64, right: 24, top: 22, bottom: 45 };
-    const plotWidth = rect.width - padding.left - padding.right;
-    const plotHeight = rect.height - padding.top - padding.bottom;
+    const { plotWidth, plotHeight } = getPlotMetrics(rect.width, rect.height);
+    if (plotWidth <= 0 || plotHeight <= 0) return;
     const fractionX = Math.max(0, Math.min(1,
-      (event.clientX - rect.left - padding.left) / plotWidth));
+      (event.clientX - rect.left - PLOT_PADDING.left) / plotWidth));
     const fractionY = Math.max(0, Math.min(1,
-      (event.clientY - rect.top - padding.top) / plotHeight));
+      (event.clientY - rect.top - PLOT_PADDING.top) / plotHeight));
     const t = viewport.tMin + fractionX * (viewport.tMax - viewport.tMin);
     const y = viewport.yMax - fractionY * (viewport.yMax - viewport.yMin);
     elements.t0.value = Number(t.toPrecision(7));

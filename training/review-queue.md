@@ -11,14 +11,14 @@ Items enter this queue only after a concept gap has been identified through obse
   - **Next review:** Session 3
   - **Status:** due
 
-- **Concept:** Quantifiers (`∀/∃`) & `injective / surjective / bijective`
-  - **Supporting evidence:** Unfamiliar with quantifier flip, Pigeonhole Principle, and arrow-level meaning of `injective` in Session 2 Probe 3 (2026-12-16).
-  - **Review prompt:** Judge truth of $\forall n \in \mathbb{Z}, \exists m \in \mathbb{Z}, m > n$ vs flipped order; classify a tiny finite map as injective/surjective/bijective.
-  - **Last checked:** 2026-12-16
-  - **Next review:** Session 3
-  - **Status:** due
-
 ## Upcoming
+
+- **Concept:** Quantifiers (`∀/∃`) & `injective / surjective / bijective`
+  - **Supporting evidence:** Unfamiliar with quantifier flip, Pigeonhole Principle, and arrow-level meaning of `injective` in Session 2 Probe 3 (2026-12-16); disproved $\forall x \exists y$ by counterexample $x=0$ in Session 4 Item 3 (2026-12-18) but left negation unpushed (`neg(...)`).
+  - **Review prompt:** Push $\neg$ inward across $\forall x \in \mathbb{R}, \exists y \in \mathbb{R}, (x + y > 0 \land xy > 0)$ via De Morgan's Laws, and classify a tiny finite map as injective/surjective/bijective.
+  - **Last checked:** 2026-12-18
+  - **Next review:** Later rotation
+  - **Status:** upcoming
 
 - **Concept:** Absolute value as unordered difference (`|a - b|`)
   - **Supporting evidence:** Blocked on `|a - b|` and `$a \ge b$` reduction in Problem 3 (2026-12-16).
@@ -37,6 +37,13 @@ Items enter this queue only after a concept gap has been identified through obse
 - **Concept:** Bounded integer compositions (`Stars and Bars` & `Complementary Counting`)
   - **Supporting evidence:** Found `(2,3,3,4)` on Session 3 Item 1 but could not count all solutions (2026-12-17).
   - **Review prompt:** Count nonnegative integer solutions to $a + b + c = 10$ with $a \ge 1$ and $b \le 4$.
+  - **Last checked:** 2026-12-17
+  - **Next review:** Later rotation
+  - **Status:** upcoming
+
+- **Concept:** **<span style="color: #81C784;">Binomial Coefficient</span>** notation ($\binom{n}{k}$ / "$n$ choose $k$")
+  - **Supporting evidence:** Reported not recognizing $\binom{n}{k}$ notation during the Stars-and-Bars explanation in Session 3 Item 1 (2026-12-17).
+  - **Review prompt:** List all $2$-element subsets of $\{A, B, C, D\}$ and compute $\binom{4}{2}$ and $\binom{5}{2}$ from $\frac{n!}{k!(n-k)!}$.
   - **Last checked:** 2026-12-17
   - **Next review:** Later rotation
   - **Status:** upcoming
