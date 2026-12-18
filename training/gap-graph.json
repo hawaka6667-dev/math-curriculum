@@ -545,6 +545,28 @@
       "reinforces": []
     },
     {
+      "id": "analytic_number_theory",
+      "label": "Analytic Number Theory (ζ(s), π(x), Li(x), Big-O)",
+      "field": "Analytic Number Theory / Complex Analysis",
+      "tier": "bridge",
+      "depth": "reading",
+      "status": "horizon",
+      "requires_all": ["calc_integration", "de_moivre_complex", "divisibility_prt", "tele_series"],
+      "requires_any": [],
+      "reinforces": ["hilbert_functional"]
+    },
+    {
+      "id": "riemann_hypothesis",
+      "label": "Riemann Hypothesis (RH/GRH, √x Cancellation & GUE Spectrum)",
+      "field": "Analytic Number Theory",
+      "tier": "long_horizon",
+      "depth": "proof",
+      "status": "long_horizon",
+      "requires_all": ["analytic_number_theory", "sigma_algebra_prob", "hilbert_functional"],
+      "requires_any": [],
+      "reinforces": ["eigen_spectral"]
+    },
+    {
       "id": "lean4_mathlib",
       "label": "Lean 4 & Mathlib Fluency",
       "field": "Formalization",
