@@ -490,6 +490,61 @@
       "reinforces": []
     },
     {
+      "id": "fourier_analysis",
+      "label": "Fourier Series & Transform (Harmonic Analysis)",
+      "field": "Harmonic Analysis / PDEs",
+      "tier": "bridge",
+      "depth": "operational",
+      "status": "horizon",
+      "requires_all": ["calc_integration", "de_moivre_complex"],
+      "requires_any": [],
+      "reinforces": ["hilbert_functional", "pde_core"]
+    },
+    {
+      "id": "quantum_dirac_unitary",
+      "label": "Quantum Linear Algebra (Bra-Ket |ψ⟩, U†U=I, Born Rule)",
+      "field": "Quantum Computing / Linear Algebra",
+      "tier": "bridge",
+      "depth": "reading",
+      "status": "horizon",
+      "requires_all": ["vec_dot_mat", "de_moivre_complex", "eigen_spectral", "ordered_sample_space"],
+      "requires_any": [],
+      "reinforces": ["hilbert_functional"]
+    },
+    {
+      "id": "maxwell_em",
+      "label": "Maxwell's Equations (∇·E, ∇×B, Waves)",
+      "field": "Electromagnetism / Vector Calculus",
+      "tier": "bridge",
+      "depth": "reading",
+      "status": "horizon",
+      "requires_all": ["multivar_calc", "pde_core"],
+      "requires_any": [],
+      "reinforces": ["manifolds_riemann"]
+    },
+    {
+      "id": "schrodinger_qm",
+      "label": "Schrodinger Equation (iℏ ∂ψ/∂t = Hψ)",
+      "field": "Quantum Mechanics / PDEs",
+      "tier": "bridge",
+      "depth": "reading",
+      "status": "horizon",
+      "requires_all": ["pde_core", "hilbert_functional", "quantum_dirac_unitary", "fourier_analysis"],
+      "requires_any": [],
+      "reinforces": ["lie_algebra"]
+    },
+    {
+      "id": "general_relativity",
+      "label": "General Relativity (Metrics, Curvature & Einstein Equations)",
+      "field": "Mathematical Physics / Differential Geometry",
+      "tier": "target",
+      "depth": "reading",
+      "status": "target",
+      "requires_all": ["manifolds_riemann", "pde_core"],
+      "requires_any": [],
+      "reinforces": []
+    },
+    {
       "id": "lean4_mathlib",
       "label": "Lean 4 & Mathlib Fluency",
       "field": "Formalization",

@@ -9,30 +9,30 @@
 - `calc_integration` *(unblocked once `improving` deps finish)* — Integration & Chain Rule
 
 ### Unblocked `ACTIVE GAP` Leaves (Ready for Direct Backfill)
-- `abs_value` — Absolute Value |a - b| & Case Splits $\to$ downstream horizons: `frontier_arxiv, hodge_conjecture, navier_stokes, poincare_conjecture, wiles_flt`
+- `abs_value` — Absolute Value |a - b| & Case Splits $\to$ downstream horizons: `frontier_arxiv, general_relativity, hodge_conjecture, navier_stokes, poincare_conjecture, wiles_flt`
 - `parity_invariant` — Parity & Invariant Proofs $\to$ downstream horizons: `lean4_mathlib`
 - `mod_m_cycles` — Mod-m Power Cycles & FLT $\to$ downstream horizons: `godel_incompleteness, wiles_flt`
 - `divisibility_prt` — Divisibility Reduction & PRT $\to$ downstream horizons: `godel_incompleteness, hodge_conjecture, wiles_flt`
-- `quantifier_maps` — Quantifiers (∀/∃) & Inj/Surj/Bij $\to$ downstream horizons: `frontier_arxiv, godel_incompleteness, hodge_conjecture, lean4_mathlib, navier_stokes, poincare_conjecture, wiles_flt`
+- `quantifier_maps` — Quantifiers (∀/∃) & Inj/Surj/Bij $\to$ downstream horizons: `frontier_arxiv, general_relativity, godel_incompleteness, hodge_conjecture, lean4_mathlib, navier_stokes, poincare_conjecture, wiles_flt`
 - `binomial_coeff` — Binomial Coefficient C(n, k) $\to$ downstream horizons: `none`
 - `ordered_sample_space` — Ordered Equiprobable Sample Space $\to$ downstream horizons: `frontier_arxiv`
 - `am_gm` — AM-GM & Algebraic Bounds $\to$ downstream horizons: `frontier_arxiv`
 - `graph_primitives` — Graph V, E, deg & Handshaking Lemma $\to$ downstream horizons: `frontier_arxiv`
 - `de_moivre_complex` — De Moivre's Theorem & Polar Complex Powers $\to$ downstream horizons: `hodge_conjecture, wiles_flt`
-- `ivt_auxiliary` — IVT & Auxiliary Reduction g(x) = f(x) - x $\to$ downstream horizons: `frontier_arxiv, hodge_conjecture, navier_stokes, poincare_conjecture, wiles_flt`
+- `ivt_auxiliary` — IVT & Auxiliary Reduction g(x) = f(x) - x $\to$ downstream horizons: `frontier_arxiv, general_relativity, hodge_conjecture, navier_stokes, poincare_conjecture, wiles_flt`
 
 ### Highest-Leverage Blockers (Ranked by Target Horizon Reach)
 
 | Blocker Node | Status | Downstream Targets Reached |
 | --- | --- | --- |
-| `quantifier_maps` (Quantifiers (∀/∃) & Inj/Surj/Bij) | `active_gap` | frontier_arxiv, godel_incompleteness, hodge_conjecture, lean4_mathlib, navier_stokes, poincare_conjecture, wiles_flt |
-| `topological_space` (Topological Space & Open Set Axioms) | `active_gap` | frontier_arxiv, hodge_conjecture, lean4_mathlib, navier_stokes, poincare_conjecture, wiles_flt |
-| `abs_value` (Absolute Value \|a - b\| & Case Splits) | `active_gap` | frontier_arxiv, hodge_conjecture, navier_stokes, poincare_conjecture, wiles_flt |
-| `ivt_auxiliary` (IVT & Auxiliary Reduction g(x) = f(x) - x) | `active_gap` | frontier_arxiv, hodge_conjecture, navier_stokes, poincare_conjecture, wiles_flt |
-| `calc_power_rule` (Power Rule & Stationary Points) | `improving` | frontier_arxiv, hodge_conjecture, navier_stokes, poincare_conjecture |
+| `quantifier_maps` (Quantifiers (∀/∃) & Inj/Surj/Bij) | `active_gap` | frontier_arxiv, general_relativity, godel_incompleteness, hodge_conjecture, lean4_mathlib, navier_stokes, poincare_conjecture, wiles_flt |
+| `topological_space` (Topological Space & Open Set Axioms) | `active_gap` | frontier_arxiv, general_relativity, hodge_conjecture, lean4_mathlib, navier_stokes, poincare_conjecture, wiles_flt |
+| `abs_value` (Absolute Value \|a - b\| & Case Splits) | `active_gap` | frontier_arxiv, general_relativity, hodge_conjecture, navier_stokes, poincare_conjecture, wiles_flt |
+| `ivt_auxiliary` (IVT & Auxiliary Reduction g(x) = f(x) - x) | `active_gap` | frontier_arxiv, general_relativity, hodge_conjecture, navier_stokes, poincare_conjecture, wiles_flt |
+| `calc_power_rule` (Power Rule & Stationary Points) | `improving` | frontier_arxiv, general_relativity, hodge_conjecture, navier_stokes, poincare_conjecture |
+| `ode_uniqueness` (ODE Uniqueness & Lipschitz Continuity) | `active_gap` | frontier_arxiv, general_relativity, navier_stokes, poincare_conjecture |
 | `divisibility_prt` (Divisibility Reduction & PRT) | `active_gap` | godel_incompleteness, hodge_conjecture, wiles_flt |
 | `group_subgroup` (Group, Subgroup & Inverse Element) | `active_gap` | hodge_conjecture, lean4_mathlib, wiles_flt |
-| `ode_uniqueness` (ODE Uniqueness & Lipschitz Continuity) | `active_gap` | frontier_arxiv, navier_stokes, poincare_conjecture |
 | `de_moivre_complex` (De Moivre's Theorem & Polar Complex Powers) | `active_gap` | hodge_conjecture, wiles_flt |
 | `mod_m_cycles` (Mod-m Power Cycles & FLT) | `active_gap` | godel_incompleteness, wiles_flt |
 | `am_gm` (AM-GM & Algebraic Bounds) | `active_gap` | frontier_arxiv |
@@ -58,3 +58,8 @@
 | `hilbert_functional` (Hilbert Spaces H & Functional Analysis) | `vec_dot_mat` (Dot Product & 2x2 Matrix Inverse) |
 | `manifolds_riemann` (Manifolds, Pi_1 & Riemannian Geometry) | `plane_geom` (Plane Geometry (Chords, Thales, Heron)) |
 | `lie_algebra` (Lie Groups & Lie Algebras (g, sl_n)) | `eigen_spectral` (Eigenvalues & Spectral Decomposition) |
+| `fourier_analysis` (Fourier Series & Transform (Harmonic Analysis)) | `hilbert_functional` (Hilbert Spaces H & Functional Analysis) |
+| `fourier_analysis` (Fourier Series & Transform (Harmonic Analysis)) | `pde_core` (Partial Differential Equations (PDEs)) |
+| `quantum_dirac_unitary` (Quantum Linear Algebra (Bra-Ket \|ψ⟩, U†U=I, Born Rule)) | `hilbert_functional` (Hilbert Spaces H & Functional Analysis) |
+| `maxwell_em` (Maxwell's Equations (∇·E, ∇×B, Waves)) | `manifolds_riemann` (Manifolds, Pi_1 & Riemannian Geometry) |
+| `schrodinger_qm` (Schrodinger Equation (iℏ ∂ψ/∂t = Hψ)) | `lie_algebra` (Lie Groups & Lie Algebras (g, sl_n)) |
