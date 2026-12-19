@@ -4,7 +4,7 @@
 
 - Starting point: junior secondary mathematics (observed baseline)
 - Problem sourcing: start directly from full-strength upper-level / research-bridging problems across a **broad multi-field rotation** (Algebra, **Group Theory / Abstract Algebra**, Geometry, Number Theory, Combinatorics, **Probability & Statistics**, **Topology**, **Differential Equations (ODEs/PDEs)**, **Game Theory**, Calculus/Analysis, Logic/Foundations) as high-efficiency gap detectors—prioritizing **theorem-audit and paper-slice reading/inference probes** (parsing definitions, tracking hypotheses, finding counterexamples, auditing proof steps) over rote calculation
-- Preferred quantity: 1–3 self-contained items per turn (assume the user may step away after any reply)
+- Preferred quantity: 4 self-contained items per turn (assume the user may step away after any reply)
 - Progression: unabridged canonical theorems + gap-driven micro-drill backfilling (prioritize exposing real upper-level gaps directly over comfort-zone drills)
 - Main focus: building English mathematical semantics (`EN math semantics`) rapidly, mapping named concepts/fields, and spotting concept gaps
 - Long-term direction: Lean 4 mathematical fluency, reading/reviewing research papers, and competition problem sets (inspired by daily study discipline)
@@ -21,7 +21,7 @@ A previous competency profile claiming advanced strengths in calculus, numerical
 - Use **English mathematical terminology** (do **not** append Chinese translations after terms—user studies EN vocabulary independently and will ask if a term is unknown, which can then be added to `notes/terminology.md`)
 - Write mathematics with LaTeX
 - Use restrained colored text for hierarchy or diagnostic emphasis
-- Highlight canonical theorem and concept names with **bold + heuristic color** in both chat and `.md` records based on scope, difficulty, and historical significance (rather than one flat color), so key ideas stand out by weight; whenever a theorem or technique has a standard abbreviation, include it in parentheses (e.g., **<span style="color: #FFB74D;">Arithmetic Mean–Geometric Mean Inequality (AM-GM)</span>**, **<span style="color: #CE93D8;">Fermat's Little Theorem (FLT)</span>**)
+- Highlight canonical theorem and concept names with **bold + heuristic color** in both chat and `.md` records based on scope, difficulty, and historical significance (rather than one flat color), so key ideas stand out by weight; whenever a theorem or technique has a standard abbreviation, include it in parentheses, and append an **approximate origin year / era** (e.g., **<span style="color: #CE93D8;">Ptolemy's Theorem</span>** *(c. 150 CE)*, **<span style="color: #CE93D8;">Fermat's Little Theorem (FLT)</span>** *(1640)*, **<span style="color: #CE93D8;">Shannon Entropy</span>** *(1948)*) to build a historical age index for future deep dives
 - Do not rely on color alone for meaning
 
 Suggested emphasis:
@@ -41,10 +41,14 @@ Suggested emphasis:
 - **User shorthand:** `re` / `re:` denotes user self-review/retrospective (`复盘`).
 - **Drop-off resilient turns:** Assume the user may leave after any single reply. Keep every prompt self-contained, avoid multi-turn guessing cliffhangers, and persist observed gaps/progress (`concept-gaps.md`, `review-queue.md`, `training/daily/`) immediately rather than waiting for an end-of-session wrap-up.
 - **Minimal prompt framing:** Deliver problems stripped down to field/concept tags and the problem statement only—no pre-hints, anchor lectures, or verbose preamble. Tag diagram-free geometry/graph problems `[No figure needed]` when solved purely via invariants; **always generate a compact diagram when explaining unfamiliar structural, geometric, graph, or probability concepts**.
+- **Decouple theorem audits from unsteady computation:** Avoid stacking multi-clause English prose audits on top of an unfamiliar Part 1 calculation (which confounds reading/logic gaps with computation gaps). Use short, bulleted premises when auditing implications, or anchor prose audits on already-passing primitives.
 - **Randomized fresh rotation:** Draw fresh, varied problems across the multi-field rotation (**Algebra, Geometry, Number Theory, Combinatorics, Probability & Statistics, Topology, Calculus/Analysis, Logic/Foundations**) by default without repeating fields or problem types from the immediately preceding set; surface review items only occasionally or when explicitly requested.
 - **Clarify ambiguity before proceeding:** When user phrasing, notation, or shorthand is ambiguous or non-standard (e.g., `"k trick"`), ask directly to disambiguate before explaining or proceeding, ensuring accurate alignment to **standard phrasing**.
 - **Unprompted uploads = gap-exposure inputs:** When the user pastes or uploads unfamiliar notation, theorem excerpts, or terminology tables without a separate prompt, extract the unfamiliar concepts into `training/gap-dag.md` (and save reference tables in `notes/` when appropriate) as `HORIZON` / `gap pass` nodes.
-- **Gap pass & true pass escalation:** Saying `pass`, giving no answer (unless purely a missed reading), not replying to a follow-up, or replying off-topic all default to **`gap pass`** (log the gap and move on without further lecturing), unless the user explicitly declares mastery. Items solved cleanly count as **`true pass`** (mastered)—escalate difficulty or expand into cross-field extensions on the next rotation.
+- **3-tier verdict DSL (`pass` / `jit` / `gap pass`):**
+  - **`pass`** — solved unaided from memory (operational fluency only, **not** deep first-principles/axiom-level mastery, which is `postponed`); eligible for `pass` / `resolved` and escalates difficulty or cross-field extensions on the next rotation.
+  - **`jit`** *(just-in-time)* — first exposure to an unfamiliar concept: looked up a tutorial/reference on the fly, **worked out by hand without calculators/apps/solvers**, and cached to notes afterward. Counts as **exposure / `improving`**, **never `resolved`**, and stays queued for one cold unaided check later.
+  - **`gap pass`** — saying `pass`, giving no answer (unless purely a missed reading), not replying to a follow-up, guessing wrong, or replying off-topic; logs the gap as `active_gap` and moves on without further lecturing unless mastery is explicitly declared.
 - **Light prompts otherwise:** Keep hints minimal (1. named concept/tool -> 2. direct step -> 3. full solution).
 
 Keep the curriculum flexible. The user's energy, mistakes, imported problem sets, and paper-reading goals may change the next session.

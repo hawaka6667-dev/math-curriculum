@@ -35,7 +35,7 @@
       "requires_all": ["alg_manip"],
       "requires_any": [],
       "reinforces": [],
-      "evidence_ref": "training/daily/2026-12-17.md#2, training/daily/2026-12-18.md#2,4"
+      "evidence_ref": "training/daily/2026-12-17.md#2, training/daily/2026-12-18.md#2,4, training/daily/2026-12-19.md#Set3-2"
     },
     {
       "id": "vec_dot_mat",
@@ -91,11 +91,12 @@
       "field": "Algebra",
       "tier": "primitive",
       "depth": "operational",
-      "status": "active_gap",
+      "status": "resolved",
       "requires_all": [],
       "requires_any": [],
       "reinforces": [],
-      "gap_ref": "Absolute value as unordered difference"
+      "gap_ref": "Absolute value as unordered difference",
+      "evidence_ref": "training/daily/2026-12-19.md#Set2-2"
     },
     {
       "id": "parity_invariant",
@@ -115,11 +116,12 @@
       "field": "Number Theory",
       "tier": "core",
       "depth": "operational",
-      "status": "active_gap",
+      "status": "improving",
       "requires_all": ["mod_solve"],
       "requires_any": [],
       "reinforces": [],
-      "gap_ref": "Modular arithmetic base"
+      "gap_ref": "Modular arithmetic base",
+      "evidence_ref": "training/daily/2026-12-19.md#2"
     },
     {
       "id": "divisibility_prt",
@@ -187,11 +189,12 @@
       "field": "Probability",
       "tier": "primitive",
       "depth": "operational",
-      "status": "active_gap",
+      "status": "resolved",
       "requires_all": [],
       "requires_any": [],
       "reinforces": [],
-      "gap_ref": "Ordered vs. unordered equiprobable sample spaces"
+      "gap_ref": "Ordered vs. unordered equiprobable sample spaces",
+      "evidence_ref": "training/daily/2026-12-19.md#Set2-3"
     },
     {
       "id": "expectation_linearity",
@@ -235,11 +238,12 @@
       "field": "Graph Theory",
       "tier": "primitive",
       "depth": "reading",
-      "status": "active_gap",
+      "status": "improving",
       "requires_all": ["alg_manip"],
       "requires_any": [],
       "reinforces": [],
-      "gap_ref": "Formal graph-theory definitions"
+      "gap_ref": "Formal graph-theory definitions",
+      "evidence_ref": "training/daily/2026-12-19.md#Set3-1"
     },
     {
       "id": "de_moivre_complex",
@@ -271,11 +275,12 @@
       "field": "Real Analysis / Topology",
       "tier": "core",
       "depth": "proof",
-      "status": "active_gap",
+      "status": "resolved",
       "requires_all": ["alg_manip"],
       "requires_any": [],
       "reinforces": ["topological_space"],
-      "gap_ref": "Auxiliary-function reduction"
+      "gap_ref": "Auxiliary-function reduction",
+      "evidence_ref": "training/daily/2026-12-19.md#Set3-3"
     },
     {
       "id": "group_subgroup",
@@ -352,10 +357,11 @@
       "field": "Linear Algebra",
       "tier": "core",
       "depth": "operational",
-      "status": "horizon",
+      "status": "active_gap",
       "requires_all": ["vec_dot_mat"],
       "requires_any": [],
-      "reinforces": []
+      "reinforces": [],
+      "gap_ref": "Eigenvalues, Eigenvectors & Diagonalizability"
     },
     {
       "id": "calc_integration",
@@ -363,10 +369,11 @@
       "field": "Calculus",
       "tier": "core",
       "depth": "operational",
-      "status": "horizon",
+      "status": "pass",
       "requires_all": ["calc_power_rule", "tele_series"],
       "requires_any": [],
-      "reinforces": []
+      "reinforces": [],
+      "evidence_ref": "training/daily/2026-12-19.md#3"
     },
     {
       "id": "multivar_calc",
@@ -534,6 +541,116 @@
       "reinforces": ["lie_algebra"]
     },
     {
+      "id": "newton_kepler",
+      "label": "Newton-Kepler Orbital Derivation (1609-1687, Central Force)",
+      "field": "Classical Mechanics / ODEs",
+      "tier": "bridge",
+      "depth": "proof",
+      "status": "horizon",
+      "requires_all": ["calc_integration", "ode_uniqueness", "plane_geom"],
+      "requires_any": [],
+      "reinforces": ["general_relativity"]
+    },
+    {
+      "id": "brachistochrone_variations",
+      "label": "Brachistochrone (Cycloid) & Calculus of Variations (1696)",
+      "field": "Calculus of Variations / Mechanics",
+      "tier": "bridge",
+      "depth": "proof",
+      "status": "horizon",
+      "requires_all": ["calc_integration", "ode_uniqueness"],
+      "requires_any": [],
+      "reinforces": ["newton_kepler"]
+    },
+    {
+      "id": "euler_characteristic",
+      "label": "Euler Polyhedron Formula V-E+F=2 & χ (1752)",
+      "field": "Graph Theory / Topology",
+      "tier": "core",
+      "depth": "proof",
+      "status": "horizon",
+      "requires_all": ["graph_primitives", "topological_space"],
+      "requires_any": [],
+      "reinforces": ["manifolds_riemann"]
+    },
+    {
+      "id": "konigsberg_eulerian",
+      "label": "Seven Bridges of Konigsberg & Eulerian Paths (1736, Euler)",
+      "field": "Graph Theory",
+      "tier": "core",
+      "depth": "proof",
+      "status": "horizon",
+      "requires_all": ["graph_primitives"],
+      "requires_any": [],
+      "reinforces": ["parity_invariant", "euler_characteristic"]
+    },
+    {
+      "id": "classical_constructions_impossibility",
+      "label": "Angle Trisection, Doubling Cube & Squaring Circle (1837/1882)",
+      "field": "Field Theory / Galois Theory",
+      "tier": "bridge",
+      "depth": "proof",
+      "status": "horizon",
+      "requires_all": ["ring_axioms", "plane_geom"],
+      "requires_any": [],
+      "reinforces": ["wiles_flt"]
+    },
+    {
+      "id": "abel_ruffini_galois",
+      "label": "Abel-Ruffini Theorem & Galois Theory (1824/1832, Quintic)",
+      "field": "Abstract Algebra / Galois Theory",
+      "tier": "bridge",
+      "depth": "proof",
+      "status": "horizon",
+      "requires_all": ["group_subgroup", "ring_axioms"],
+      "requires_any": [],
+      "reinforces": ["wiles_flt", "classical_constructions_impossibility"]
+    },
+    {
+      "id": "goldbach_chen",
+      "label": "Goldbach Conjecture & Chen's Theorem (1742/1966, Sieve Method)",
+      "field": "Analytic Number Theory",
+      "tier": "long_horizon",
+      "depth": "proof",
+      "status": "long_horizon",
+      "requires_all": ["analytic_number_theory", "divisibility_prt"],
+      "requires_any": [],
+      "reinforces": ["riemann_hypothesis"]
+    },
+    {
+      "id": "order_lattice_theory",
+      "label": "Order-Theoretic Lattice Theory (1890s-1930s, Join/Meet, Posets)",
+      "field": "Order Theory / Logic",
+      "tier": "bridge",
+      "depth": "reading",
+      "status": "horizon",
+      "requires_all": ["quantifier_maps", "first_order_logic"],
+      "requires_any": [],
+      "reinforces": ["lean4_mathlib", "topological_space"]
+    },
+    {
+      "id": "euclidean_lattice_theory",
+      "label": "Euclidean Lattice Theory & Geometry of Numbers (1896/1982, LLL/SVP)",
+      "field": "Geometry of Numbers / Crypto",
+      "tier": "bridge",
+      "depth": "reading",
+      "status": "horizon",
+      "requires_all": ["vec_dot_mat", "group_subgroup", "eigen_spectral"],
+      "requires_any": [],
+      "reinforces": ["analytic_number_theory"]
+    },
+    {
+      "id": "fractal_geometry",
+      "label": "Fractal Geometry & Hausdorff Dimension (1918/1975, Self-Similarity)",
+      "field": "Geometry / Measure / Dynamics",
+      "tier": "bridge",
+      "depth": "reading",
+      "status": "horizon",
+      "requires_all": ["metric_compactness", "de_moivre_complex"],
+      "requires_any": [],
+      "reinforces": ["plane_geom", "sigma_algebra_prob"]
+    },
+    {
       "id": "general_relativity",
       "label": "General Relativity (Metrics, Curvature & Einstein Equations)",
       "field": "Mathematical Physics / Differential Geometry",
@@ -653,6 +770,50 @@
       "requires_all": ["commutative_ring_ideals", "mod_m_cycles", "de_moivre_complex", "metric_compactness"],
       "requires_any": [],
       "reinforces": []
+    },
+    {
+      "id": "p_vs_np",
+      "label": "P vs NP Problem (1971, Cook-Levin, Complexity)",
+      "field": "Theoretical CS / Logic",
+      "tier": "long_horizon",
+      "depth": "proof",
+      "status": "long_horizon",
+      "requires_all": ["diagonalization", "graph_primitives", "first_order_logic"],
+      "requires_any": [],
+      "reinforces": ["godel_incompleteness"]
+    },
+    {
+      "id": "yang_mills_mass_gap",
+      "label": "Yang-Mills Existence & Mass Gap (1954, Gauge QFT)",
+      "field": "Mathematical Physics / QFT",
+      "tier": "long_horizon",
+      "depth": "proof",
+      "status": "long_horizon",
+      "requires_all": ["lie_algebra", "hilbert_functional", "pde_core"],
+      "requires_any": [],
+      "reinforces": ["schrodinger_qm", "general_relativity"]
+    },
+    {
+      "id": "bsd_conjecture",
+      "label": "Birch and Swinnerton-Dyer (BSD) Conjecture (1965, Elliptic Curves)",
+      "field": "Arithmetic Geometry",
+      "tier": "long_horizon",
+      "depth": "proof",
+      "status": "long_horizon",
+      "requires_all": ["analytic_number_theory", "commutative_ring_ideals", "de_moivre_complex"],
+      "requires_any": [],
+      "reinforces": ["wiles_flt", "riemann_hypothesis"]
+    },
+    {
+      "id": "hilbert_23_problems",
+      "label": "Hilbert's 23 Problems (1900, Umbrella Index -> notes/hilbert-23.md)",
+      "field": "Cross-Field Foundations",
+      "tier": "long_horizon",
+      "depth": "reading",
+      "status": "long_horizon",
+      "requires_all": ["zfc_set_theory", "godel_incompleteness", "riemann_hypothesis", "euclidean_lattice_theory", "brachistochrone_variations"],
+      "requires_any": [],
+      "reinforces": ["lean4_mathlib"]
     }
   ]
 }

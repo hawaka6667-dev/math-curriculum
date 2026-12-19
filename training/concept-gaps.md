@@ -4,13 +4,6 @@ Record only persistent, evidence-based gaps.
 
 ## Active
 
-### Absolute value as unordered difference (`|a - b|`)
-
-- **Evidence:** Blocked on Problem 3's `|a - b|` rule and reported unfamiliarity with absolute value in the direct proof (`a >= b` reduction).
-- **Diagnosis:** Not yet fluent in reading `|a - b|` as **"larger minus smaller"** (distance on the number line) or splitting by $a \ge b$ vs. $a < b$.
-- **Repair:** Short number-line distance & bar-removal drills (rewriting `|a - b|` without bars).
-- **Next check:** Next session warm-up (1 quick `|x - y|` rewrite drill).
-
 ### Universal impossibility proof (`invariant` / `parity`)
 
 - **Evidence:** Found a valid construction (`→ 11111 → 1`) on Problem 3, but could not follow the 4-step parity-invariant proof ruling out `0` for all move sequences.
@@ -18,19 +11,12 @@ Record only persistent, evidence-based gaps.
 - **Repair:** Small-step contrast between *existence by example* and *impossibility by invariant* on 3-number boards.
 - **Next check:** Next session (1 short parity/invariant proof drill).
 
-### Modular arithmetic base (`mod m` vs `mod 10` last-digit cycles)
-
-- **Evidence:** On Probe 2 (`2^2026 mod 7`), used the `mod 10` last-digit cycle `2, 4, 8, 6` (`2026 ≡ 2 mod 4 -> tail 4`) and stopped.
-- **Diagnosis:** Has periodicity intuition for base-10 units digits, but did not generalize modular reduction to an arbitrary modulus `m` (`mod 7` cycle of length 3).
-- **Repair:** Contrast `mod 10` cycle vs `mod 7` cycle; drill reducing powers modulo `5` or `7`.
-- **Next check:** Session 3 (1 quick `a^n mod m` probe).
-
 ### Quantifier order (`∀` vs `∃`) & `injective / surjective / bijective`
 
-- **Evidence:** Reported not understanding Probe 3 (`∀x ∃y` vs `∃y ∀x`, **<span style="color: #FFB74D;">Pigeonhole Principle</span>**, and surface-level familiarity with **<span style="color: #81C784;">injective / surjective / bijective</span>**). On Session 4 Item 3 (2026-12-18), correctly disproved $\forall x \exists y$ via counterexample $x = 0$, but left negation as outer `neg(...)` instead of pushing $\neg$ inward.
-- **Diagnosis:** Improving on reading $\forall x \exists y$ counterexamples, but still needs mechanical **<span style="color: #64B5F6;">De Morgan's Laws</span>** push-in ($\neg\forall \equiv \exists\neg$, $\neg(A \land B) \equiv \neg A \lor \neg B$) and `injective / surjective / bijective` arrow check.
-- **Repair:** Show 3-step quantifier-negation push-in; drill `injective / surjective / bijective` on a finite map.
-- **Next check:** Later Logic rotation (`∃/∀` negation push-in + finite map check).
+- **Evidence:** Reported not understanding Probe 3 (`∀x ∃y` vs `∃y ∀x`, **<span style="color: #FFB74D;">Pigeonhole Principle</span>**, and surface-level familiarity with **<span style="color: #81C784;">injective / surjective / bijective</span>**). On Session 4 Item 3 (2026-12-18), correctly disproved $\forall x \exists y$ via counterexample $x = 0$, but left negation as outer `neg(...)`. On Session 5 Set 2 Item 1 (2026-12-19), blind-guessed `injective` on $f(1)=f(2)=x, f(3)=y$ (`No / No / No`).
+- **Diagnosis:** Improving on reading $\forall x \exists y$ counterexamples, but still needs mechanical **<span style="color: #64B5F6;">De Morgan's Laws</span>** push-in ($\neg\forall \equiv \exists\neg$, $\neg(A \land B) \equiv \neg A \lor \neg B$) and arrow-level `injective / surjective / bijective` mastery.
+- **Repair:** Arrow-diagram contrast of collisions (fails injective) vs. unhit targets (fails surjective), plus 3-step quantifier-negation push-in.
+- **Next check:** Later Logic rotation (`∃/∀` negation push-in + fresh 3-element map classification).
 
 ### Bounded integer compositions (`Stars and Bars` & `Complementary Counting`)
 
@@ -46,13 +32,6 @@ Record only persistent, evidence-based gaps.
 - **Repair:** Concrete small-set subset counting ("pick 2 from $\{A, B, C, D\}$") linked to $\binom{n}{k} = \frac{n(n-1)\cdots(n-k+1)}{k!}$.
 - **Next check:** Future combinatorics micro-drill before revisiting Stars and Bars.
 
-### Ordered vs. unordered equiprobable sample spaces (dice / multi-object probability)
-
-- **Evidence:** On Session 3 Set 2 Item 2 (two fair dice, $P(\text{at least one } 3 \mid \text{sum}=8)$), answered `2/3` instead of `2/5` (2026-12-17).
-- **Diagnosis:** Treated unordered sum partitions ($\{2,6\}, \{3,5\}, \{4,4\}$) as equally likely outcomes rather than **<span style="color: #64B5F6;">Ordered Equiprobable Sample Space</span>** pairs $(d_1, d_2)$ where $(3,5)$ and $(5,3)$ each have probability $\frac{1}{36}$ while $(4,4)$ has $\frac{1}{36}$.
-- **Repair:** Explicitly list ordered pairs $(d_1, d_2)$ for small dice events and verify unequal weights of unordered pairs.
-- **Next check:** Future probability probe with two dice or two coin flips.
-
 ### Algebraic divisibility reduction ($(ax+b) \mid P(x)$)
 
 - **Evidence:** On Session 3 Set 3 Item 1 ($(n+4) \mid (n^2+10)$), tested $n = 1 \dots 10$ brute-force (missed $n=9$ via $91 = 7 \times 13$) and asked how $n \equiv -4 \pmod{n+4}$ is derived (2026-12-17).
@@ -66,13 +45,6 @@ Record only persistent, evidence-based gaps.
 - **Diagnosis:** Assumes extrema require differentiation; unfamiliar with **<span style="color: #FFB74D;">Arithmetic Mean–Geometric Mean Inequality (AM-GM)</span>** and confused `rational function` with `elliptic function` / `local extremum` with `saddle point`.
 - **Repair:** Clarify AM-GM ($\frac{a+b}{2} \ge \sqrt{ab}$) as a lightweight proof bound while acknowledging derivatives as the primary industrial optimization tool.
 - **Next check:** Future Algebra optimization probe (`a x + b / x`).
-
-### Formal graph-theory definitions (`degree`, `Handshaking Lemma`, $E = V - 1$)
-
-- **Evidence:** On Session 3 Set 3 Item 3 (tree with given vertex degrees), reported algorithm background but could not parse the problem and noted `V, E` geometric concepts felt tangled (`听不懂，v e几何概念都很乱`) (2026-12-17).
-- **Diagnosis:** Confused Euclidean geometry corners/segments with abstract graph **<span style="color: #81C784;">Vertex / Edge / Degree</span>**, and lacks a concrete small-tree ($4$-node) anchor for **<span style="color: #64B5F6;">Handshaking Lemma</span>** ($\sum \deg(v) = 2E$) and **<span style="color: #81C784;">Tree Edge-Vertex Identity</span>** ($E = V - 1$).
-- **Repair:** Contrast geometric vs. abstract network graphs using a $4$-node `Y`-shaped tree ($V=4, E=3, \sum \deg = 6$).
-- **Next check:** Future $4$-to-$6$ node concrete tree degree-count micro-drill.
 
 ### Expected value & **<span style="color: #64B5F6;">Linearity of Expectation</span>** ($\mathbb{E}[X]$, **<span style="color: #81C784;">Indicator Random Variable</span>**)
 
@@ -102,13 +74,6 @@ Record only persistent, evidence-based gaps.
 - **Repair:** Argand rotation diagram ($+60^\circ$ and $\times 2$ per power) + $z^6 = (z^3)^2$.
 - **Next check:** Future Complex Algebra rotation (`(1+i)^n` or polar power).
 
-### Auxiliary-function reduction ($g(x) = f(x) - x$) & **<span style="color: #64B5F6;">Intermediate Value Theorem (IVT)</span>**
-
-- **Evidence:** On Session 4 Set 4 Item 3 (1D **<span style="color: #CE93D8;">Brouwer Fixed-Point Theorem</span>** on $f: [0,1] \to [0,1]$), asked why `let f(x)=x` fails and why an extra $g(x) = f(x) - x$ is not redundant, then called `pass` (`gap pass`) (2026-12-18).
-- **Diagnosis:** Unfamiliar with turning an existence equation $f(c) = c$ into a root-finding problem $g(c) = 0$ so **<span style="color: #64B5F6;">IVT</span>** applies to a constant target $0$.
-- **Repair:** Small concrete check finding $c$ where $f(x) = 2x$ or $f(x) = x^2$ on $[a,b]$ via $g(x) = f(x) - h(x)$ sign change.
-- **Next check:** Future Topology / Analysis rotation (`IVT` auxiliary-difference check).
-
 ### **<span style="color: #64B5F6;">Group</span>**, **<span style="color: #64B5F6;">Subgroup</span>** & **<span style="color: #81C784;">Inverse Element ($a^{-1}$)</span>**
 
 - **Evidence:** On Session 4 Set 5 Item 1 (subgroup closure audit), reported unfamiliarity with subgroups and asked what $a^{-1}$ means (`a^-1是啥东西`) (`gap pass`, 2026-12-18).
@@ -130,7 +95,28 @@ Record only persistent, evidence-based gaps.
 - **Repair:** Compute best responses directly on a $2 \times 2$ matrix to separate **<span style="color: #CE93D8;">NE</span>**, **<span style="color: #64B5F6;">Pareto Efficiency</span>**, and **<span style="color: #64B5F6;">Minimax</span>**.
 - **Next check:** Future Game Theory matrix-audit probe.
 
+### **<span style="color: #64B5F6;">Eigenvalues, Eigenvectors & Diagonalizability</span>** (and **<span style="color: #81C784;">Matrix Multiplication</span>**)
+
+- **Evidence:** On Session 5 Item 1 ($A = \begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix}$), answered `1 3?` for eigenvalues, self-reported rusty matrix multiplication, produced `(0, 0)` (trivial vector), and skipped the diagonalizability audit (`gap pass`, 2026-12-19).
+- **Diagnosis:** Has not yet practiced solving $\det(A - \lambda I) = 0$ and $(A - \lambda I)v = \mathbf{0}$ with $v \ne \mathbf{0}$; unfamiliar with algebraic vs. geometric multiplicity determining **<span style="color: #64B5F6;">Diagonalizability</span>**.
+- **Repair:** Show row-by-column dot-product picture for $Av$, emphasize $v \ne \mathbf{0}$ condition, and contrast diagonalizable vs. defective $2 \times 2$ Jordan block.
+- **Next check:** Future Linear Algebra micro-drill (matrix-vector product + $2 \times 2$ eigenpair).
+
 ## Improving
+
+### Formal graph-theory definitions (`degree`, `Handshaking Lemma`, $E = V - 1$)
+
+- **Evidence:** Initially tangled on `V, E` geometry vs. graph concepts (2026-12-17). On Session 5 Set 3 Item 1 ($V=11$, deg $\in \{1, 4\}$), mentally constructed the 3-hub tree and got $3$ degree-$4$ vertices right, but miscounted leaves (`2` instead of `8`) without using the formula (2026-12-19).
+- **Diagnosis:** Concrete tree visualization is working; still needs fluency with the 2-equation algebraic system ($\sum v_i = V$, $\sum d_i v_i = 2(V - 1)$) to avoid manual leaf-counting errors.
+- **Repair:** Side-by-side comparison of drawn 3-hub tree (`3 + 2 + 3 = 8` leaves) with $a + b = 11,\; a + 4b = 20$.
+- **Next check:** Future Graph Theory rotation (larger $V$ forcing formula use).
+
+### Modular arithmetic base (`mod m` vs `mod 10` last-digit cycles)
+
+- **Evidence:** On Probe 2 (`2^2026 mod 7`, 2026-12-16), used `mod 10` last-digit cycle `2, 4, 8, 6`. On Session 5 Item 2 (`3^100 mod 5`, 2026-12-19), correctly worked in `mod 5` (`3, 4, 2, ...`), slipped on $3^4 \equiv 2\times 3 = 6 \equiv 1$ (wrote `4,2,4,2... -> 4`), and skipped the **<span style="color: #CE93D8;">FLT</span>** converse ($341 = 11 \times 31$) audit.
+- **Diagnosis:** Conceptually switched from base-10 tails to arbitrary modulus `m`; still needs multiplication discipline on each step of the cycle and exposure to **<span style="color: #FFB74D;">Fermat Pseudoprime</span>** counterexamples.
+- **Repair:** Verify each step multiplies the *previous* remainder by the base ($a \cdot r_k \bmod m$) and contrast forward **<span style="color: #CE93D8;">FLT</span>** with its invalid converse ($341$).
+- **Next check:** Later Number Theory rotation (`a^n mod m` + **<span style="color: #CE93D8;">FLT</span>** converse check).
 
 ### Differentiation & calculus optimization (`power rule`, `stationary points`)
 
@@ -140,6 +126,21 @@ Record only persistent, evidence-based gaps.
 - **Next check:** Future Calculus rotation (`Chain Rule` + classification).
 
 ## Resolved
+
+### Auxiliary-function reduction ($g(x) = f(x) - x$) & **<span style="color: #64B5F6;">Intermediate Value Theorem (IVT)</span>**
+
+- **Evidence:** Marked `gap pass` on constructing $g(x) = f(x) - x$ in 1D **<span style="color: #CE93D8;">Brouwer Fixed-Point Theorem</span>** (2026-12-18); cleanly constructed $g(x) = x^3 + x - 1$, evaluated $g(0)=-1, g(1)=1$, and applied continuity + **<span style="color: #64B5F6;">IVT</span>** in Session 5 Set 3 Item 3 (2026-12-19).
+- **Outcome:** Resolved; clears `ivt_auxiliary` (7 downstream targets in `gap-dag.md`). Revisit on general $f(x) - x$ fixed-point proofs later.
+
+### Absolute value as unordered difference (`|a - b|`)
+
+- **Evidence:** Blocked on Problem 3's `|a - b|` proof step (2026-12-16); cleanly solved $|a - b| = b - a$ ($a < b$) and $|x - 3| = 5 \implies x \in \{8, -2\}$ in Session 5 Set 2 Item 2 (2026-12-19).
+- **Outcome:** Resolved; escalate to upper-level uses of $|a - b|$ (triangle inequality, Lipschitz / $\varepsilon$-$\delta$ distance bounds).
+
+### Ordered vs. unordered equiprobable sample spaces (dice / multi-object probability)
+
+- **Evidence:** Answered `2/3` instead of `2/5` on two dice (2026-12-17); cleanly solved $P(\text{doubles} \mid \text{sum}=6) = 1/5$ in Session 5 Set 2 Item 3 (2026-12-19).
+- **Outcome:** Resolved; unblocks **<span style="color: #64B5F6;">Linearity of Expectation</span>** (`expectation_linearity`) in `gap-dag.md`.
 
 ### **<span style="color: #64B5F6;">Vieta's Formulas</span>** (cubic / degree-$n$ **<span style="color: #64B5F6;">Elementary Symmetric Polynomials ($e_k$)</span>**)
 

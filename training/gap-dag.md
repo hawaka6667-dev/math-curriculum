@@ -5,42 +5,37 @@
 ## Computed `gap-flow` Frontier
 
 ### Unblocked `HORIZON` Nodes (Ready for Broad Scan)
-- `eigen_spectral` — Eigenvalues & Spectral Decomposition (`Linear Algebra`)
-- `calc_integration` *(unblocked once `improving` deps finish)* — Integration & Chain Rule
+- `multivar_calc` — Multivariable Calculus & Partial Derivatives (`Calculus / Analysis`)
+- `konigsberg_eulerian` *(unblocked once `improving` deps finish)* — Seven Bridges of Konigsberg & Eulerian Paths (1736, Euler)
 
 ### Unblocked `ACTIVE GAP` Leaves (Ready for Direct Backfill)
-- `abs_value` — Absolute Value |a - b| & Case Splits $\to$ downstream horizons: `frontier_arxiv, general_relativity, hodge_conjecture, navier_stokes, poincare_conjecture, riemann_hypothesis, wiles_flt`
 - `parity_invariant` — Parity & Invariant Proofs $\to$ downstream horizons: `lean4_mathlib`
-- `mod_m_cycles` — Mod-m Power Cycles & FLT $\to$ downstream horizons: `godel_incompleteness, wiles_flt`
-- `divisibility_prt` — Divisibility Reduction & PRT $\to$ downstream horizons: `godel_incompleteness, hodge_conjecture, riemann_hypothesis, wiles_flt`
-- `quantifier_maps` — Quantifiers (∀/∃) & Inj/Surj/Bij $\to$ downstream horizons: `frontier_arxiv, general_relativity, godel_incompleteness, hodge_conjecture, lean4_mathlib, navier_stokes, poincare_conjecture, riemann_hypothesis, wiles_flt`
+- `divisibility_prt` — Divisibility Reduction & PRT $\to$ downstream horizons: `bsd_conjecture, godel_incompleteness, goldbach_chen, hilbert_23_problems, hodge_conjecture, p_vs_np, riemann_hypothesis, wiles_flt`
+- `quantifier_maps` — Quantifiers (∀/∃) & Inj/Surj/Bij $\to$ downstream horizons: `bsd_conjecture, frontier_arxiv, general_relativity, godel_incompleteness, hilbert_23_problems, hodge_conjecture, lean4_mathlib, navier_stokes, p_vs_np, poincare_conjecture, riemann_hypothesis, wiles_flt, yang_mills_mass_gap`
 - `binomial_coeff` — Binomial Coefficient C(n, k) $\to$ downstream horizons: `none`
-- `ordered_sample_space` — Ordered Equiprobable Sample Space $\to$ downstream horizons: `frontier_arxiv, riemann_hypothesis`
-- `am_gm` — AM-GM & Algebraic Bounds $\to$ downstream horizons: `frontier_arxiv, riemann_hypothesis`
-- `graph_primitives` — Graph V, E, deg & Handshaking Lemma $\to$ downstream horizons: `frontier_arxiv`
-- `de_moivre_complex` — De Moivre's Theorem & Polar Complex Powers $\to$ downstream horizons: `hodge_conjecture, riemann_hypothesis, wiles_flt`
-- `ivt_auxiliary` — IVT & Auxiliary Reduction g(x) = f(x) - x $\to$ downstream horizons: `frontier_arxiv, general_relativity, hodge_conjecture, navier_stokes, poincare_conjecture, riemann_hypothesis, wiles_flt`
+- `expectation_linearity` — Random Variables & E[X] Linearity $\to$ downstream horizons: `frontier_arxiv, hilbert_23_problems, riemann_hypothesis`
+- `am_gm` — AM-GM & Algebraic Bounds $\to$ downstream horizons: `frontier_arxiv, hilbert_23_problems, riemann_hypothesis`
+- `de_moivre_complex` — De Moivre's Theorem & Polar Complex Powers $\to$ downstream horizons: `bsd_conjecture, goldbach_chen, hilbert_23_problems, hodge_conjecture, riemann_hypothesis, wiles_flt`
+- `eigen_spectral` — Eigenvalues & Spectral Decomposition $\to$ downstream horizons: `frontier_arxiv, hilbert_23_problems, navier_stokes, riemann_hypothesis, yang_mills_mass_gap`
 
 ### Highest-Leverage Blockers (Ranked by Target Horizon Reach)
 
 | Blocker Node | Status | Downstream Targets Reached |
 | --- | --- | --- |
-| `quantifier_maps` (Quantifiers (∀/∃) & Inj/Surj/Bij) | `active_gap` | frontier_arxiv, general_relativity, godel_incompleteness, hodge_conjecture, lean4_mathlib, navier_stokes, poincare_conjecture, riemann_hypothesis, wiles_flt |
-| `topological_space` (Topological Space & Open Set Axioms) | `active_gap` | frontier_arxiv, general_relativity, hodge_conjecture, lean4_mathlib, navier_stokes, poincare_conjecture, riemann_hypothesis, wiles_flt |
-| `abs_value` (Absolute Value \|a - b\| & Case Splits) | `active_gap` | frontier_arxiv, general_relativity, hodge_conjecture, navier_stokes, poincare_conjecture, riemann_hypothesis, wiles_flt |
-| `ivt_auxiliary` (IVT & Auxiliary Reduction g(x) = f(x) - x) | `active_gap` | frontier_arxiv, general_relativity, hodge_conjecture, navier_stokes, poincare_conjecture, riemann_hypothesis, wiles_flt |
-| `calc_power_rule` (Power Rule & Stationary Points) | `improving` | frontier_arxiv, general_relativity, hodge_conjecture, navier_stokes, poincare_conjecture, riemann_hypothesis |
-| `divisibility_prt` (Divisibility Reduction & PRT) | `active_gap` | godel_incompleteness, hodge_conjecture, riemann_hypothesis, wiles_flt |
-| `ode_uniqueness` (ODE Uniqueness & Lipschitz Continuity) | `active_gap` | frontier_arxiv, general_relativity, navier_stokes, poincare_conjecture |
-| `de_moivre_complex` (De Moivre's Theorem & Polar Complex Powers) | `active_gap` | hodge_conjecture, riemann_hypothesis, wiles_flt |
-| `group_subgroup` (Group, Subgroup & Inverse Element) | `active_gap` | hodge_conjecture, lean4_mathlib, wiles_flt |
-| `am_gm` (AM-GM & Algebraic Bounds) | `active_gap` | frontier_arxiv, riemann_hypothesis |
-| `expectation_linearity` (Random Variables & E[X] Linearity) | `active_gap` | frontier_arxiv, riemann_hypothesis |
-| `inclusion_exclusion` (Inclusion-Exclusion Principle (IEP)) | `active_gap` | frontier_arxiv, riemann_hypothesis |
-| `mod_m_cycles` (Mod-m Power Cycles & FLT) | `active_gap` | godel_incompleteness, wiles_flt |
-| `ordered_sample_space` (Ordered Equiprobable Sample Space) | `active_gap` | frontier_arxiv, riemann_hypothesis |
+| `quantifier_maps` (Quantifiers (∀/∃) & Inj/Surj/Bij) | `active_gap` | bsd_conjecture, frontier_arxiv, general_relativity, godel_incompleteness, hilbert_23_problems, hodge_conjecture, lean4_mathlib, navier_stokes, p_vs_np, poincare_conjecture, riemann_hypothesis, wiles_flt, yang_mills_mass_gap |
+| `calc_power_rule` (Power Rule & Stationary Points) | `improving` | bsd_conjecture, frontier_arxiv, general_relativity, goldbach_chen, hilbert_23_problems, hodge_conjecture, navier_stokes, poincare_conjecture, riemann_hypothesis, yang_mills_mass_gap |
+| `topological_space` (Topological Space & Open Set Axioms) | `active_gap` | frontier_arxiv, general_relativity, hilbert_23_problems, hodge_conjecture, lean4_mathlib, navier_stokes, poincare_conjecture, riemann_hypothesis, wiles_flt, yang_mills_mass_gap |
+| `divisibility_prt` (Divisibility Reduction & PRT) | `active_gap` | bsd_conjecture, godel_incompleteness, goldbach_chen, hilbert_23_problems, hodge_conjecture, p_vs_np, riemann_hypothesis, wiles_flt |
+| `de_moivre_complex` (De Moivre's Theorem & Polar Complex Powers) | `active_gap` | bsd_conjecture, goldbach_chen, hilbert_23_problems, hodge_conjecture, riemann_hypothesis, wiles_flt |
+| `group_subgroup` (Group, Subgroup & Inverse Element) | `active_gap` | bsd_conjecture, hilbert_23_problems, hodge_conjecture, lean4_mathlib, wiles_flt, yang_mills_mass_gap |
+| `ode_uniqueness` (ODE Uniqueness & Lipschitz Continuity) | `active_gap` | frontier_arxiv, general_relativity, hilbert_23_problems, navier_stokes, poincare_conjecture, yang_mills_mass_gap |
+| `eigen_spectral` (Eigenvalues & Spectral Decomposition) | `active_gap` | frontier_arxiv, hilbert_23_problems, navier_stokes, riemann_hypothesis, yang_mills_mass_gap |
+| `mod_m_cycles` (Mod-m Power Cycles & FLT) | `improving` | godel_incompleteness, hilbert_23_problems, p_vs_np, wiles_flt |
+| `am_gm` (AM-GM & Algebraic Bounds) | `active_gap` | frontier_arxiv, hilbert_23_problems, riemann_hypothesis |
+| `expectation_linearity` (Random Variables & E[X] Linearity) | `active_gap` | frontier_arxiv, hilbert_23_problems, riemann_hypothesis |
+| `inclusion_exclusion` (Inclusion-Exclusion Principle (IEP)) | `active_gap` | frontier_arxiv, hilbert_23_problems, riemann_hypothesis |
+| `graph_primitives` (Graph V, E, deg & Handshaking Lemma) | `improving` | frontier_arxiv, p_vs_np |
 | `game_equilibria` (Nash Equilibrium, Pareto, Minimax) | `active_gap` | frontier_arxiv |
-| `graph_primitives` (Graph V, E, deg & Handshaking Lemma) | `active_gap` | frontier_arxiv |
 | `parity_invariant` (Parity & Invariant Proofs) | `active_gap` | lean4_mathlib |
 
 ## Reinforcement Loops (Non-DAG Backward Insights)
@@ -63,7 +58,27 @@
 | `quantum_dirac_unitary` (Quantum Linear Algebra (Bra-Ket \|ψ⟩, U†U=I, Born Rule)) | `hilbert_functional` (Hilbert Spaces H & Functional Analysis) |
 | `maxwell_em` (Maxwell's Equations (∇·E, ∇×B, Waves)) | `manifolds_riemann` (Manifolds, Pi_1 & Riemannian Geometry) |
 | `schrodinger_qm` (Schrodinger Equation (iℏ ∂ψ/∂t = Hψ)) | `lie_algebra` (Lie Groups & Lie Algebras (g, sl_n)) |
+| `newton_kepler` (Newton-Kepler Orbital Derivation (1609-1687, Central Force)) | `general_relativity` (General Relativity (Metrics, Curvature & Einstein Equations)) |
+| `brachistochrone_variations` (Brachistochrone (Cycloid) & Calculus of Variations (1696)) | `newton_kepler` (Newton-Kepler Orbital Derivation (1609-1687, Central Force)) |
+| `euler_characteristic` (Euler Polyhedron Formula V-E+F=2 & χ (1752)) | `manifolds_riemann` (Manifolds, Pi_1 & Riemannian Geometry) |
+| `konigsberg_eulerian` (Seven Bridges of Konigsberg & Eulerian Paths (1736, Euler)) | `parity_invariant` (Parity & Invariant Proofs) |
+| `konigsberg_eulerian` (Seven Bridges of Konigsberg & Eulerian Paths (1736, Euler)) | `euler_characteristic` (Euler Polyhedron Formula V-E+F=2 & χ (1752)) |
+| `classical_constructions_impossibility` (Angle Trisection, Doubling Cube & Squaring Circle (1837/1882)) | `wiles_flt` (Wiles's FLT: Galois, Elliptic Curves, Modular Forms) |
+| `abel_ruffini_galois` (Abel-Ruffini Theorem & Galois Theory (1824/1832, Quintic)) | `wiles_flt` (Wiles's FLT: Galois, Elliptic Curves, Modular Forms) |
+| `abel_ruffini_galois` (Abel-Ruffini Theorem & Galois Theory (1824/1832, Quintic)) | `classical_constructions_impossibility` (Angle Trisection, Doubling Cube & Squaring Circle (1837/1882)) |
+| `goldbach_chen` (Goldbach Conjecture & Chen's Theorem (1742/1966, Sieve Method)) | `riemann_hypothesis` (Riemann Hypothesis (RH/GRH, √x Cancellation & GUE Spectrum)) |
+| `order_lattice_theory` (Order-Theoretic Lattice Theory (1890s-1930s, Join/Meet, Posets)) | `lean4_mathlib` (Lean 4 & Mathlib Fluency) |
+| `order_lattice_theory` (Order-Theoretic Lattice Theory (1890s-1930s, Join/Meet, Posets)) | `topological_space` (Topological Space & Open Set Axioms) |
+| `euclidean_lattice_theory` (Euclidean Lattice Theory & Geometry of Numbers (1896/1982, LLL/SVP)) | `analytic_number_theory` (Analytic Number Theory (ζ(s), π(x), Li(x), Big-O)) |
+| `fractal_geometry` (Fractal Geometry & Hausdorff Dimension (1918/1975, Self-Similarity)) | `plane_geom` (Plane Geometry (Chords, Thales, Heron)) |
+| `fractal_geometry` (Fractal Geometry & Hausdorff Dimension (1918/1975, Self-Similarity)) | `sigma_algebra_prob` (Sigma-Algebra F, Measure & Tail Bounds) |
 | `analytic_number_theory` (Analytic Number Theory (ζ(s), π(x), Li(x), Big-O)) | `hilbert_functional` (Hilbert Spaces H & Functional Analysis) |
 | `riemann_hypothesis` (Riemann Hypothesis (RH/GRH, √x Cancellation & GUE Spectrum)) | `eigen_spectral` (Eigenvalues & Spectral Decomposition) |
 | `zfc_set_theory` (ZFC Set Theory (Separation, AC/Zorn, Cardinals/Ordinals, CH)) | `diagonalization` (Self-Reference & Diagonalization) |
 | `zfc_set_theory` (ZFC Set Theory (Separation, AC/Zorn, Cardinals/Ordinals, CH)) | `topological_space` (Topological Space & Open Set Axioms) |
+| `p_vs_np` (P vs NP Problem (1971, Cook-Levin, Complexity)) | `godel_incompleteness` (Godel's Incompleteness Theorems) |
+| `yang_mills_mass_gap` (Yang-Mills Existence & Mass Gap (1954, Gauge QFT)) | `schrodinger_qm` (Schrodinger Equation (iℏ ∂ψ/∂t = Hψ)) |
+| `yang_mills_mass_gap` (Yang-Mills Existence & Mass Gap (1954, Gauge QFT)) | `general_relativity` (General Relativity (Metrics, Curvature & Einstein Equations)) |
+| `bsd_conjecture` (Birch and Swinnerton-Dyer (BSD) Conjecture (1965, Elliptic Curves)) | `wiles_flt` (Wiles's FLT: Galois, Elliptic Curves, Modular Forms) |
+| `bsd_conjecture` (Birch and Swinnerton-Dyer (BSD) Conjecture (1965, Elliptic Curves)) | `riemann_hypothesis` (Riemann Hypothesis (RH/GRH, √x Cancellation & GUE Spectrum)) |
+| `hilbert_23_problems` (Hilbert's 23 Problems (1900, Umbrella Index -> notes/hilbert-23.md)) | `lean4_mathlib` (Lean 4 & Mathlib Fluency) |
