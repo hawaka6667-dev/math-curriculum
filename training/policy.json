@@ -1,0 +1,41 @@
+{
+  "version": "1.0",
+  "phase": 1,
+  "phases": {
+    "1": {
+      "name": "Survey (gap exposure first)",
+      "status": "active",
+      "goal": "Expose as many real gaps as possible across the whole graph. A probe is a detector, not a lesson.",
+      "on_gap": "log evidence once, give one direct explanation, move on; no repeat drilling loop",
+      "exit_when": {"exposed_share_at_least": 0.8, "over": "scoring_nodes"}
+    },
+    "2": {
+      "name": "Closure (efficient gap solving)",
+      "status": "postponed",
+      "goal": "Close logged gaps with the fewest sessions, highest downstream reach first.",
+      "notes": "Not started. Design is intentionally frozen until Phase 1 exits."
+    }
+  },
+  "selection": {
+    "items_per_set": 4,
+    "max_per_field": 1,
+    "avoid_fields_of_last_set": true,
+    "exclude_statuses": ["target", "long_horizon", "pass", "resolved"],
+    "phase1_statuses": ["horizon"],
+    "weights": {"downstream_reach": 1.0, "prereqs_exposed": 3.0}
+  },
+  "probe_kinds": {
+    "read": "Quote a statement in canonical wording (definition or theorem). Ask: hypotheses, conclusion, quantifier structure, and what breaks if one hypothesis is dropped.",
+    "audit": "Show a short proof slice with one unjustified or false step. Ask which step fails and why.",
+    "jit": "Use an unfamiliar term. Allow lookup. Ask for a small hand-derived instance with no calculator, then cache the term in notes/terminology.md.",
+    "force": "Give a case where small-case checking is impractical so that only the theorem works (scaled re-test after an `empirical` verdict).",
+    "pitfall": "State a popular claim next to the standard statement. Ask which is correct and where they differ."
+  },
+  "kind_by_depth": {
+    "exposure": ["read"],
+    "reading": ["read", "audit"],
+    "operational": ["jit", "force"],
+    "proof": ["audit", "read"]
+  },
+  "pitfall_rule": "If a node has a `pitfall` field, one of the items on that node must be a `pitfall` probe."
+}

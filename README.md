@@ -7,7 +7,9 @@ A lightweight local workspace for daily mathematical practice, paper-reading pre
 - Daily work primarily happens in chat.
 - Markdown records retain only useful long-term state.
 - Mathematical competency is inferred only from observed attempts.
-- Problems and explanations use English mathematical terminology, with Chinese clarification when helpful.
+- Problems and explanations use English mathematical terminology, aligned to standard references (no personal terms or DSL growth).
+- Problems are selected from the graph, not hand-picked: Phase 1 exposes gaps first, Phase 2 (efficient closure) is postponed.
+- Reading statements comes first; quick lookup (`jit`) is encouraged; small-case constructions must be followed by the theorem.
 - Mathematics is written in LaTeX.
 - Colors are restrained and never carry essential meaning alone.
 
@@ -16,12 +18,14 @@ A lightweight local workspace for daily mathematical practice, paper-reading pre
 - `profile/preferences.md`: interaction and presentation preferences
 - `training/concept-gaps.md`: evidence-based persistent gaps
 - `training/gap-graph.json`: canonical typed dependency graph (`AND/OR` prerequisites, a data-driven `tiers` ladder L0–L8, `collections` such as Hilbert's 23 problems, reinforcement links)
+- `training/policy.json`: phase (1 Survey active, 2 Closure postponed), selection knobs, probe kinds; the only place such numbers live
 - `training/gap-dag.md`: auto-generated compact `gap-flow` frontier & blocker tables
 - `training/review-queue.md`: concepts scheduled for later review
 - `training/daily/`: optional concise daily records
 - `notes/terminology.md`: mathematical vocabulary encountered during training
 - `notes/notation.md`: LaTeX font and symbol conventions for reading papers
 - `notes/hilbert-23.md`: auto-generated readiness table and outcomes for Hilbert's 23 problems (do not edit by hand)
+- `scripts/probe_menu.py`: graph-driven probe menu for the next set (`--check` validates `policy.json`)
 - `scripts/validate_dag.py`: zero-dep DAG cycle, tier-order, sync-integrity, and frontier calculator (`python scripts/validate_dag.py --sync`)
 - `artifacts/`: self-contained interactive demos and tools (including `artifacts/gap-explorer/` for visual DAG navigation)
 
@@ -35,4 +39,4 @@ Read only:
 4. `training/review-queue.md`
 5. the latest file in `training/daily/`, if any
 
-Then continue in chat.
+Then run `python scripts/probe_menu.py` to choose the next set, and continue in chat.

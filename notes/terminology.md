@@ -2,6 +2,20 @@
 
 Add terms only when they appear in training. Prefer contextual meanings and examples over a large raw glossary.
 
+## Alignment rules
+
+- Use the name and definition a standard reference uses (textbook, Encyclopedia of Mathematics, Wikipedia/nLab article title). Do not coin names.
+- If a non-standard word or personal shorthand shows up, add one row to *User shorthand → standard term* below and use only the standard term from then on.
+- If the term has a well-known popular misuse, put it in `pitfall` on the matching node in `training/gap-graph.json` so a probe can correct it.
+
+## User shorthand → standard term
+
+| Shorthand | Standard term | Note |
+| --- | --- | --- |
+| `re` / `re:` | *(workflow word, not mathematics)* | user retrospective after an attempt |
+
+## Terms
+
 | English term | 中文 | Context |
 | --- | --- | --- |
 | absolute value | 绝对值 | distance from zero |

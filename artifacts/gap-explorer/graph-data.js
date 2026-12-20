@@ -292,7 +292,8 @@ window.GAP_GRAPH_DATA = {
       "requires_any": [],
       "reinforces": [],
       "gap_ref": "Expected value",
-      "evidence_ref": "training/daily/2026-12-20.md#Set6-4"
+      "evidence_ref": "training/daily/2026-12-20.md#Set6-4",
+      "pitfall": "Popular: 'expectations add only for independent variables'. Standard: E[X+Y]=E[X]+E[Y] always; independence is needed for E[XY]=E[X]E[Y] and for additivity of variance."
     },
     {
       "id": "am_gm",
@@ -370,7 +371,8 @@ window.GAP_GRAPH_DATA = {
       "requires_any": [],
       "reinforces": [],
       "gap_ref": "Topological Space",
-      "evidence_ref": "training/daily/2026-12-20.md#Set2-1"
+      "evidence_ref": "training/daily/2026-12-20.md#Set2-1",
+      "pitfall": "Popular: 'an open set is one without its boundary'. Standard: open sets are exactly the members of the chosen collection T; a set can be both open and closed, or neither."
     },
     {
       "id": "ivt_auxiliary",
@@ -433,7 +435,8 @@ window.GAP_GRAPH_DATA = {
       "requires_any": [],
       "reinforces": [],
       "gap_ref": "Game-theoretic equilibrium concepts",
-      "evidence_ref": "training/daily/2026-12-20.md#Set3-3"
+      "evidence_ref": "training/daily/2026-12-20.md#Set3-3",
+      "pitfall": "Popular: 'a Nash equilibrium is the best outcome'. Standard: no player gains by deviating unilaterally; it can be Pareto-dominated (Prisoner's Dilemma)."
     },
     {
       "id": "first_order_logic",
@@ -536,7 +539,8 @@ window.GAP_GRAPH_DATA = {
         "ivt_auxiliary"
       ],
       "requires_any": [],
-      "reinforces": []
+      "reinforces": [],
+      "pitfall": "Popular: 'compact means closed and bounded'. Standard: that is Heine-Borel in R^n; compact means every open cover has a finite subcover, and closed bounded sets need not be compact in general metric spaces."
     },
     {
       "id": "sigma_algebra_prob",
@@ -557,7 +561,8 @@ window.GAP_GRAPH_DATA = {
       ],
       "reinforces": [
         "topological_space"
-      ]
+      ],
+      "pitfall": "Popular: 'probability 0 means impossible, probability 1 means certain'. Standard: these mean 'almost never / almost surely'; in infinite sample spaces events of probability 0 can occur."
     },
     {
       "id": "pde_core",
@@ -721,7 +726,8 @@ window.GAP_GRAPH_DATA = {
       "requires_any": [],
       "reinforces": [
         "hilbert_functional"
-      ]
+      ],
+      "pitfall": "Popular: 'a qubit is 0 and 1 at the same time' or 'a conscious observer collapses the state'. Standard: a state is a unit vector in C^2; measurement gives outcome i with probability |alpha_i|^2 (Born rule)."
     },
     {
       "id": "maxwell_em",
@@ -838,7 +844,8 @@ window.GAP_GRAPH_DATA = {
       "requires_any": [],
       "reinforces": [
         "wiles_flt"
-      ]
+      ],
+      "pitfall": "Popular: 'trisecting an angle is impossible'. Standard: impossible for a general angle with unmarked straightedge and compass only (Wantzel, 1837)."
     },
     {
       "id": "abel_ruffini_galois",
@@ -1028,7 +1035,8 @@ window.GAP_GRAPH_DATA = {
       "reinforces": [
         "diagonalization",
         "topological_space"
-      ]
+      ],
+      "pitfall": "Popular: 'undecidable means nobody can ever know'. Standard: CH is independent of ZFC (Goedel 1940, Cohen 1963); this is a statement about the axioms, not about knowability."
     },
     {
       "id": "godel_incompleteness",
@@ -1042,7 +1050,8 @@ window.GAP_GRAPH_DATA = {
         "zfc_set_theory"
       ],
       "requires_any": [],
-      "reinforces": []
+      "reinforces": [],
+      "pitfall": "Popular: 'Goedel proved some truths can never be known' or 'math is inconsistent'. Standard: a consistent, effectively axiomatized theory interpreting enough arithmetic cannot prove all true arithmetic sentences (first theorem) and cannot prove its own consistency (second theorem)."
     },
     {
       "id": "navier_stokes",
@@ -1116,7 +1125,8 @@ window.GAP_GRAPH_DATA = {
       "requires_any": [],
       "reinforces": [
         "godel_incompleteness"
-      ]
+      ],
+      "pitfall": "Popular: 'NP means not polynomial'. Standard: NP = decision problems whose yes-instances have certificates verifiable in polynomial time (nondeterministic polynomial time)."
     },
     {
       "id": "yang_mills_mass_gap",

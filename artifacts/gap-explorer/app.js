@@ -288,6 +288,10 @@
         </div>`
       : "";
 
+    const pitfallHtml = n.pitfall
+      ? `<div class="landmark-block"><div class="kv">Common misconception</div><p>${escapeHtml(n.pitfall)}</p></div>`
+      : "";
+
     let nextHtml;
     if (SATISFIED.has(n.status)) {
       nextHtml = `<p>Already ${escapeHtml(n.status)}.</p>`;
@@ -311,6 +315,7 @@
       ${n.evidence_ref ? `<div class="kv">Evidence: <code>${escapeHtml(n.evidence_ref)}</code></div>` : ""}
       ${n.scoring === false ? '<p class="note">Index node: not counted in the leverage ranking.</p>' : ""}
       ${landmarkHtml}
+      ${pitfallHtml}
       <h3>Prerequisites Met (${prog.done}/${prog.total} · ${prog.pct}%)</h3>
       <div class="prog"><div class="prog-bar"><i style="width:${prog.pct}%"></i></div></div>
       <h3>Learn Next (${steps.length})</h3>
