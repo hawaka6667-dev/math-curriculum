@@ -38,13 +38,8 @@ window.GAP_GRAPH_DATA = {
       "blurb": "Research-reading and formalization goals"
     },
     {
-      "key": "landmark",
-      "title": "L7 · Landmark Problems",
-      "blurb": "Hilbert's 23 and other famous problems, read at reading depth"
-    },
-    {
       "key": "grand",
-      "title": "L8 · Grand Challenges",
+      "title": "L7 · Grand Challenges",
       "blurb": "Millennium problems and capstone indexes"
     }
   ],
@@ -845,7 +840,7 @@ window.GAP_GRAPH_DATA = {
       "id": "goldbach_chen",
       "label": "Goldbach Conjecture & Chen's Theorem (1742/1966, Sieve Method)",
       "field": "Analytic Number Theory",
-      "tier": "landmark",
+      "tier": "graduate",
       "depth": "proof",
       "status": "long_horizon",
       "requires_all": [
@@ -1069,7 +1064,7 @@ window.GAP_GRAPH_DATA = {
       "id": "wiles_flt",
       "label": "Wiles's FLT: Galois, Elliptic Curves, Modular Forms",
       "field": "Arithmetic Geometry",
-      "tier": "landmark",
+      "tier": "bridge",
       "depth": "proof",
       "status": "long_horizon",
       "requires_all": [
@@ -1175,9 +1170,9 @@ window.GAP_GRAPH_DATA = {
     },
     {
       "id": "hp01_continuum_hypothesis",
-      "label": "H1 · Continuum Hypothesis (CH) & Well-Ordering of ℝ",
+      "label": "Continuum Hypothesis (CH) & Well-Ordering of ℝ",
       "field": "Set Theory",
-      "tier": "landmark",
+      "tier": "bridge",
       "depth": "reading",
       "status": "horizon",
       "requires_all": [
@@ -1196,9 +1191,9 @@ window.GAP_GRAPH_DATA = {
     },
     {
       "id": "hp02_arithmetic_consistency",
-      "label": "H2 · Consistency of the Axioms of Arithmetic",
+      "label": "Consistency of the Axioms of Arithmetic",
       "field": "Logic / Foundations",
-      "tier": "landmark",
+      "tier": "graduate",
       "depth": "reading",
       "status": "horizon",
       "requires_all": [
@@ -1218,9 +1213,9 @@ window.GAP_GRAPH_DATA = {
     },
     {
       "id": "hp03_dehn_invariant",
-      "label": "H3 · Equal-Volume Polyhedra & the Dehn Invariant",
+      "label": "Equal-Volume Polyhedra & the Dehn Invariant",
       "field": "Geometry",
-      "tier": "landmark",
+      "tier": "intermediate",
       "depth": "reading",
       "status": "horizon",
       "requires_all": [
@@ -1240,9 +1235,9 @@ window.GAP_GRAPH_DATA = {
     },
     {
       "id": "hp04_straight_line_geometries",
-      "label": "H4 · Geometries Where the Straight Line Is the Shortest Path",
+      "label": "Geometries Where the Straight Line Is the Shortest Path",
       "field": "Geometry",
-      "tier": "landmark",
+      "tier": "graduate",
       "depth": "reading",
       "status": "horizon",
       "requires_all": [
@@ -1261,9 +1256,9 @@ window.GAP_GRAPH_DATA = {
     },
     {
       "id": "hp05_lie_groups_continuous",
-      "label": "H5 · Lie Groups Without Differentiability Assumptions",
+      "label": "Lie Groups Without Differentiability Assumptions",
       "field": "Topological Groups / Lie Theory",
-      "tier": "landmark",
+      "tier": "frontier",
       "depth": "reading",
       "status": "horizon",
       "requires_all": [
@@ -1282,9 +1277,9 @@ window.GAP_GRAPH_DATA = {
     },
     {
       "id": "hp06_axioms_of_physics",
-      "label": "H6 · Mathematical Axiomatization of Physics",
+      "label": "Mathematical Axiomatization of Physics",
       "field": "Mathematical Physics",
-      "tier": "landmark",
+      "tier": "graduate",
       "depth": "reading",
       "status": "horizon",
       "requires_all": [
@@ -1306,9 +1301,9 @@ window.GAP_GRAPH_DATA = {
     },
     {
       "id": "hp07_transcendence_gelfond_schneider",
-      "label": "H7 · Irrationality & Transcendence of a^b",
+      "label": "Irrationality & Transcendence of a^b",
       "field": "Number Theory",
-      "tier": "landmark",
+      "tier": "bridge",
       "depth": "reading",
       "status": "horizon",
       "requires_all": [
@@ -1328,9 +1323,9 @@ window.GAP_GRAPH_DATA = {
     },
     {
       "id": "hp08_prime_number_problems",
-      "label": "H8 · Prime Number Problems (Riemann Hypothesis, Goldbach, Twin Primes)",
+      "label": "Prime Number Problems (Riemann Hypothesis, Goldbach, Twin Primes)",
       "field": "Number Theory",
-      "tier": "landmark",
+      "tier": "graduate",
       "depth": "reading",
       "status": "horizon",
       "requires_all": [
@@ -1352,9 +1347,9 @@ window.GAP_GRAPH_DATA = {
     },
     {
       "id": "hp09_reciprocity_laws",
-      "label": "H9 · Most General Law of Reciprocity in Number Fields",
+      "label": "Most General Law of Reciprocity in Number Fields",
       "field": "Algebraic Number Theory",
-      "tier": "landmark",
+      "tier": "graduate",
       "depth": "reading",
       "status": "horizon",
       "requires_all": [
@@ -1374,9 +1369,9 @@ window.GAP_GRAPH_DATA = {
     },
     {
       "id": "hp10_diophantine_decidability",
-      "label": "H10 · Decidability of Diophantine Equations",
+      "label": "Decidability of Diophantine Equations",
       "field": "Logic / Number Theory",
-      "tier": "landmark",
+      "tier": "bridge",
       "depth": "reading",
       "status": "horizon",
       "requires_all": [
@@ -1396,9 +1391,9 @@ window.GAP_GRAPH_DATA = {
     },
     {
       "id": "hp11_quadratic_forms_number_fields",
-      "label": "H11 · Quadratic Forms over Algebraic Number Fields",
+      "label": "Quadratic Forms over Algebraic Number Fields",
       "field": "Number Theory / Algebra",
-      "tier": "landmark",
+      "tier": "bridge",
       "depth": "reading",
       "status": "horizon",
       "requires_all": [
@@ -1418,9 +1413,9 @@ window.GAP_GRAPH_DATA = {
     },
     {
       "id": "hp12_kronecker_jugendtraum",
-      "label": "H12 · Kronecker's Jugendtraum (Explicit Class Field Theory)",
+      "label": "Kronecker's Jugendtraum (Explicit Class Field Theory)",
       "field": "Algebraic Number Theory",
-      "tier": "landmark",
+      "tier": "frontier",
       "depth": "reading",
       "status": "horizon",
       "requires_all": [
@@ -1443,9 +1438,9 @@ window.GAP_GRAPH_DATA = {
     },
     {
       "id": "hp13_seventh_degree_functions",
-      "label": "H13 · Solving the Seventh-Degree Equation with Functions of Two Variables",
+      "label": "Solving the Seventh-Degree Equation with Functions of Two Variables",
       "field": "Analysis / Algebra",
-      "tier": "landmark",
+      "tier": "graduate",
       "depth": "reading",
       "status": "horizon",
       "requires_all": [
@@ -1465,9 +1460,9 @@ window.GAP_GRAPH_DATA = {
     },
     {
       "id": "hp14_invariant_ring_finiteness",
-      "label": "H14 · Finite Generation of Rings of Invariants",
+      "label": "Finite Generation of Rings of Invariants",
       "field": "Invariant Theory / Algebra",
-      "tier": "landmark",
+      "tier": "bridge",
       "depth": "reading",
       "status": "horizon",
       "requires_all": [
@@ -1487,9 +1482,9 @@ window.GAP_GRAPH_DATA = {
     },
     {
       "id": "hp15_schubert_calculus",
-      "label": "H15 · Rigorous Foundation of Schubert's Enumerative Calculus",
+      "label": "Rigorous Foundation of Schubert's Enumerative Calculus",
       "field": "Algebraic Geometry",
-      "tier": "landmark",
+      "tier": "frontier",
       "depth": "reading",
       "status": "horizon",
       "requires_all": [
@@ -1508,9 +1503,9 @@ window.GAP_GRAPH_DATA = {
     },
     {
       "id": "hp16_curves_and_limit_cycles",
-      "label": "H16 · Topology of Real Algebraic Curves & Limit Cycles",
+      "label": "Topology of Real Algebraic Curves & Limit Cycles",
       "field": "Real Algebraic Geometry / ODE",
-      "tier": "landmark",
+      "tier": "intermediate",
       "depth": "reading",
       "status": "horizon",
       "requires_all": [
@@ -1530,9 +1525,9 @@ window.GAP_GRAPH_DATA = {
     },
     {
       "id": "hp17_sums_of_squares",
-      "label": "H17 · Expressing Definite Forms as Sums of Squares",
+      "label": "Expressing Definite Forms as Sums of Squares",
       "field": "Real Algebra",
-      "tier": "landmark",
+      "tier": "graduate",
       "depth": "reading",
       "status": "horizon",
       "requires_all": [
@@ -1551,9 +1546,9 @@ window.GAP_GRAPH_DATA = {
     },
     {
       "id": "hp18_packing_and_tiling",
-      "label": "H18 · Crystallographic Groups, Tilings & Sphere Packing",
+      "label": "Crystallographic Groups, Tilings & Sphere Packing",
       "field": "Discrete Geometry",
-      "tier": "landmark",
+      "tier": "bridge",
       "depth": "reading",
       "status": "horizon",
       "requires_all": [
@@ -1572,9 +1567,9 @@ window.GAP_GRAPH_DATA = {
     },
     {
       "id": "hp19_regularity_variational",
-      "label": "H19 · Analyticity of Solutions of Regular Variational Problems",
+      "label": "Analyticity of Solutions of Regular Variational Problems",
       "field": "Calculus of Variations / PDE",
-      "tier": "landmark",
+      "tier": "frontier",
       "depth": "reading",
       "status": "horizon",
       "requires_all": [
@@ -1594,9 +1589,9 @@ window.GAP_GRAPH_DATA = {
     },
     {
       "id": "hp20_boundary_value_problems",
-      "label": "H20 · General Boundary Value Problems",
+      "label": "General Boundary Value Problems",
       "field": "PDE",
-      "tier": "landmark",
+      "tier": "frontier",
       "depth": "reading",
       "status": "horizon",
       "requires_all": [
@@ -1615,9 +1610,9 @@ window.GAP_GRAPH_DATA = {
     },
     {
       "id": "hp21_riemann_hilbert",
-      "label": "H21 · Linear Differential Equations with Prescribed Monodromy (Riemann–Hilbert)",
+      "label": "Linear Differential Equations with Prescribed Monodromy (Riemann–Hilbert)",
       "field": "ODE / Complex Analysis",
-      "tier": "landmark",
+      "tier": "graduate",
       "depth": "reading",
       "status": "horizon",
       "requires_all": [
@@ -1638,9 +1633,9 @@ window.GAP_GRAPH_DATA = {
     },
     {
       "id": "hp22_uniformization",
-      "label": "H22 · Uniformization of Analytic Relations",
+      "label": "Uniformization of Analytic Relations",
       "field": "Complex Analysis",
-      "tier": "landmark",
+      "tier": "graduate",
       "depth": "reading",
       "status": "horizon",
       "requires_all": [
@@ -1660,9 +1655,9 @@ window.GAP_GRAPH_DATA = {
     },
     {
       "id": "hp23_calculus_of_variations",
-      "label": "H23 · Further Development of the Calculus of Variations",
+      "label": "Further Development of the Calculus of Variations",
       "field": "Calculus of Variations",
-      "tier": "landmark",
+      "tier": "bridge",
       "depth": "reading",
       "status": "horizon",
       "requires_all": [

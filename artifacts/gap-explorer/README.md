@@ -18,4 +18,5 @@ Interactive dependency-graph explorer for `training/gap-graph.json`.
 - **Prerequisite progress** on each card is the share of transitive prerequisites that are `pass` or `resolved`.
 - **Inspector** lists *Learn Next*: unmet prerequisites whose own prerequisites are all met.
 - **Edges**: `Focus on selection` keeps the dense map quiet until a node is selected; `Show all` draws everything.
+- **Placement is by prerequisites only.** Famous-problem numbers (e.g. Hilbert #7) are historical metadata shown as a badge; they never decide the column or order. The **Collection** filter highlights such a set without moving it.
 - **Landmark state** (`solved`, `independent`, `partial`, `open`, `vague`) is the historical status of a famous problem. It is separate from your own training status.

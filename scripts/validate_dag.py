@@ -362,7 +362,7 @@ def render_collection_md(coll: dict, by_id: dict[str, dict]) -> str:
         f"# {coll['title']}",
         "",
         f"> Auto-generated from `training/gap-graph.json` by `scripts/validate_dag.py --sync`; do not edit by hand. "
-        f"Each problem is a `reading`-depth node on the landmark tier (umbrella: `{coll.get('umbrella', 'none')}`).",
+        f"Each problem is a `reading`-depth node placed by its real prerequisites (the number is historical metadata only; umbrella: `{coll.get('umbrella', 'none')}`).",
         "",
         "*Readiness* = share of a problem's transitive prerequisites currently `pass`/`resolved`. "
         "*Next* lists unmet prerequisites whose own prerequisites are all met, i.e. what to learn next on the way there.",

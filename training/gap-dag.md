@@ -82,8 +82,8 @@
 | `bsd_conjecture` (Birch and Swinnerton-Dyer (BSD) Conjecture (1965, Elliptic Curves)) | `wiles_flt` (Wiles's FLT: Galois, Elliptic Curves, Modular Forms) |
 | `bsd_conjecture` (Birch and Swinnerton-Dyer (BSD) Conjecture (1965, Elliptic Curves)) | `riemann_hypothesis` (Riemann Hypothesis (RH/GRH, √x Cancellation & GUE Spectrum)) |
 | `hilbert_23_problems` (Hilbert's 23 Problems (1900, Umbrella Index)) | `lean4_mathlib` (Lean 4 & Mathlib Fluency) |
-| `hp06_axioms_of_physics` (H6 · Mathematical Axiomatization of Physics) | `yang_mills_mass_gap` (Yang-Mills Existence & Mass Gap (1954, Gauge QFT)) |
-| `hp08_prime_number_problems` (H8 · Prime Number Problems (Riemann Hypothesis, Goldbach, Twin Primes)) | `riemann_hypothesis` (Riemann Hypothesis (RH/GRH, √x Cancellation & GUE Spectrum)) |
-| `hp08_prime_number_problems` (H8 · Prime Number Problems (Riemann Hypothesis, Goldbach, Twin Primes)) | `goldbach_chen` (Goldbach Conjecture & Chen's Theorem (1742/1966, Sieve Method)) |
-| `hp12_kronecker_jugendtraum` (H12 · Kronecker's Jugendtraum (Explicit Class Field Theory)) | `bsd_conjecture` (Birch and Swinnerton-Dyer (BSD) Conjecture (1965, Elliptic Curves)) |
-| `hp12_kronecker_jugendtraum` (H12 · Kronecker's Jugendtraum (Explicit Class Field Theory)) | `wiles_flt` (Wiles's FLT: Galois, Elliptic Curves, Modular Forms) |
+| `hp06_axioms_of_physics` (Mathematical Axiomatization of Physics) | `yang_mills_mass_gap` (Yang-Mills Existence & Mass Gap (1954, Gauge QFT)) |
+| `hp08_prime_number_problems` (Prime Number Problems (Riemann Hypothesis, Goldbach, Twin Primes)) | `riemann_hypothesis` (Riemann Hypothesis (RH/GRH, √x Cancellation & GUE Spectrum)) |
+| `hp08_prime_number_problems` (Prime Number Problems (Riemann Hypothesis, Goldbach, Twin Primes)) | `goldbach_chen` (Goldbach Conjecture & Chen's Theorem (1742/1966, Sieve Method)) |
+| `hp12_kronecker_jugendtraum` (Kronecker's Jugendtraum (Explicit Class Field Theory)) | `bsd_conjecture` (Birch and Swinnerton-Dyer (BSD) Conjecture (1965, Elliptic Curves)) |
+| `hp12_kronecker_jugendtraum` (Kronecker's Jugendtraum (Explicit Class Field Theory)) | `wiles_flt` (Wiles's FLT: Galois, Elliptic Curves, Modular Forms) |

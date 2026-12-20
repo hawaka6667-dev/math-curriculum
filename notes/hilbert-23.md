@@ -1,6 +1,6 @@
 # Hilbert's 23 Problems (1900)
 
-> Auto-generated from `training/gap-graph.json` by `scripts/validate_dag.py --sync`; do not edit by hand. Each problem is a `reading`-depth node on the landmark tier (umbrella: `hilbert_23_problems`).
+> Auto-generated from `training/gap-graph.json` by `scripts/validate_dag.py --sync`; do not edit by hand. Each problem is a `reading`-depth node placed by its real prerequisites (the number is historical metadata only; umbrella: `hilbert_23_problems`).
 
 *Readiness* = share of a problem's transitive prerequisites currently `pass`/`resolved`. *Next* lists unmet prerequisites whose own prerequisites are all met, i.e. what to learn next on the way there.
 
@@ -8,29 +8,29 @@
 
 | # | Problem | Historical state | Readiness | Next |
 | --- | --- | --- | --- | --- |
-| 1 | H1 · Continuum Hypothesis (CH) & Well-Ordering of ℝ | independent | 0/3 (0%) | `quantifier_maps` |
-| 2 | H2 · Consistency of the Axioms of Arithmetic | partial | 2/9 (22%) | `divisibility_prt`, `mod_m_cycles`, `quantifier_maps` |
-| 3 | H3 · Equal-Volume Polyhedra & the Dehn Invariant | solved | 3/5 (60%) | `quantifier_maps` |
-| 4 | H4 · Geometries Where the Straight Line Is the Shortest Path | vague | 6/12 (50%) | `calc_power_rule`, `multivar_calc`, `quantifier_maps` |
-| 5 | H5 · Lie Groups Without Differentiability Assumptions | solved | 7/15 (47%) | `calc_power_rule`, `multivar_calc`, `quantifier_maps` |
-| 6 | H6 · Mathematical Axiomatization of Physics | partial | 6/14 (43%) | `am_gm`, `calc_power_rule`, `expectation_linearity`, `quantifier_maps` |
-| 7 | H7 · Irrationality & Transcendence of a^b | solved | 4/9 (44%) | `de_moivre_complex`, `quantifier_maps` |
-| 8 | H8 · Prime Number Problems (Riemann Hypothesis, Goldbach, Twin Primes) | open | 6/10 (60%) | `calc_power_rule`, `de_moivre_complex`, `divisibility_prt` |
-| 9 | H9 · Most General Law of Reciprocity in Number Fields | partial | 2/8 (25%) | `divisibility_prt`, `quantifier_maps` |
-| 10 | H10 · Decidability of Diophantine Equations | solved | 2/7 (29%) | `divisibility_prt`, `mod_m_cycles`, `quantifier_maps` |
-| 11 | H11 · Quadratic Forms over Algebraic Number Fields | partial | 3/10 (30%) | `divisibility_prt`, `eigen_spectral`, `quantifier_maps` |
-| 12 | H12 · Kronecker's Jugendtraum (Explicit Class Field Theory) | partial | 6/16 (38%) | `calc_power_rule`, `de_moivre_complex`, `divisibility_prt`, `quantifier_maps` |
-| 13 | H13 · Solving the Seventh-Degree Equation with Functions of Two Variables | partial | 4/10 (40%) | `quantifier_maps` |
-| 14 | H14 · Finite Generation of Rings of Invariants | solved | 2/7 (29%) | `divisibility_prt`, `quantifier_maps` |
-| 15 | H15 · Rigorous Foundation of Schubert's Enumerative Calculus | partial | 7/19 (37%) | `calc_power_rule`, `divisibility_prt`, `multivar_calc`, `quantifier_maps` |
-| 16 | H16 · Topology of Real Algebraic Curves & Limit Cycles | open | 2/6 (33%) | `calc_power_rule`, `quantifier_maps` |
-| 17 | H17 · Expressing Definite Forms as Sums of Squares | solved | 2/6 (33%) | `quantifier_maps` |
-| 18 | H18 · Crystallographic Groups, Tilings & Sphere Packing | solved | 3/7 (43%) | `eigen_spectral`, `quantifier_maps` |
-| 19 | H19 · Analyticity of Solutions of Regular Variational Problems | solved | 6/17 (35%) | `calc_power_rule`, `eigen_spectral`, `multivar_calc`, `quantifier_maps` |
-| 20 | H20 · General Boundary Value Problems | partial | 6/16 (38%) | `calc_power_rule`, `eigen_spectral`, `multivar_calc`, `quantifier_maps` |
-| 21 | H21 · Linear Differential Equations with Prescribed Monodromy (Riemann–Hilbert) | solved | 7/15 (47%) | `calc_power_rule`, `de_moivre_complex`, `multivar_calc`, `quantifier_maps` |
-| 22 | H22 · Uniformization of Analytic Relations | solved | 7/14 (50%) | `calc_power_rule`, `de_moivre_complex`, `multivar_calc`, `quantifier_maps` |
-| 23 | H23 · Further Development of the Calculus of Variations | vague | 4/7 (57%) | `calc_power_rule` |
+| 1 | Continuum Hypothesis (CH) & Well-Ordering of ℝ | independent | 0/3 (0%) | `quantifier_maps` |
+| 2 | Consistency of the Axioms of Arithmetic | partial | 2/9 (22%) | `divisibility_prt`, `mod_m_cycles`, `quantifier_maps` |
+| 3 | Equal-Volume Polyhedra & the Dehn Invariant | solved | 3/5 (60%) | `quantifier_maps` |
+| 4 | Geometries Where the Straight Line Is the Shortest Path | vague | 6/12 (50%) | `calc_power_rule`, `multivar_calc`, `quantifier_maps` |
+| 5 | Lie Groups Without Differentiability Assumptions | solved | 7/15 (47%) | `calc_power_rule`, `multivar_calc`, `quantifier_maps` |
+| 6 | Mathematical Axiomatization of Physics | partial | 6/14 (43%) | `am_gm`, `calc_power_rule`, `expectation_linearity`, `quantifier_maps` |
+| 7 | Irrationality & Transcendence of a^b | solved | 4/9 (44%) | `de_moivre_complex`, `quantifier_maps` |
+| 8 | Prime Number Problems (Riemann Hypothesis, Goldbach, Twin Primes) | open | 6/10 (60%) | `calc_power_rule`, `de_moivre_complex`, `divisibility_prt` |
+| 9 | Most General Law of Reciprocity in Number Fields | partial | 2/8 (25%) | `divisibility_prt`, `quantifier_maps` |
+| 10 | Decidability of Diophantine Equations | solved | 2/7 (29%) | `divisibility_prt`, `mod_m_cycles`, `quantifier_maps` |
+| 11 | Quadratic Forms over Algebraic Number Fields | partial | 3/10 (30%) | `divisibility_prt`, `eigen_spectral`, `quantifier_maps` |
+| 12 | Kronecker's Jugendtraum (Explicit Class Field Theory) | partial | 6/16 (38%) | `calc_power_rule`, `de_moivre_complex`, `divisibility_prt`, `quantifier_maps` |
+| 13 | Solving the Seventh-Degree Equation with Functions of Two Variables | partial | 4/10 (40%) | `quantifier_maps` |
+| 14 | Finite Generation of Rings of Invariants | solved | 2/7 (29%) | `divisibility_prt`, `quantifier_maps` |
+| 15 | Rigorous Foundation of Schubert's Enumerative Calculus | partial | 7/19 (37%) | `calc_power_rule`, `divisibility_prt`, `multivar_calc`, `quantifier_maps` |
+| 16 | Topology of Real Algebraic Curves & Limit Cycles | open | 2/6 (33%) | `calc_power_rule`, `quantifier_maps` |
+| 17 | Expressing Definite Forms as Sums of Squares | solved | 2/6 (33%) | `quantifier_maps` |
+| 18 | Crystallographic Groups, Tilings & Sphere Packing | solved | 3/7 (43%) | `eigen_spectral`, `quantifier_maps` |
+| 19 | Analyticity of Solutions of Regular Variational Problems | solved | 6/17 (35%) | `calc_power_rule`, `eigen_spectral`, `multivar_calc`, `quantifier_maps` |
+| 20 | General Boundary Value Problems | partial | 6/16 (38%) | `calc_power_rule`, `eigen_spectral`, `multivar_calc`, `quantifier_maps` |
+| 21 | Linear Differential Equations with Prescribed Monodromy (Riemann–Hilbert) | solved | 7/15 (47%) | `calc_power_rule`, `de_moivre_complex`, `multivar_calc`, `quantifier_maps` |
+| 22 | Uniformization of Analytic Relations | solved | 7/14 (50%) | `calc_power_rule`, `de_moivre_complex`, `multivar_calc`, `quantifier_maps` |
+| 23 | Further Development of the Calculus of Variations | vague | 4/7 (57%) | `calc_power_rule` |
 
 ## Outcomes
 

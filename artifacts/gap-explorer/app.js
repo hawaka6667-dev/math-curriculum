@@ -94,7 +94,7 @@
     for (const n of items) {
       const opt = document.createElement("option");
       opt.value = n.id;
-      opt.textContent = n.label;
+      opt.textContent = n.landmark ? `#${n.landmark.number} · ${n.label}` : n.label;
       group.appendChild(opt);
     }
     select.appendChild(group);
@@ -200,7 +200,7 @@
           return false;
         }
         if (q) {
-          const hay = `${n.id} ${n.label} ${n.field} ${n.landmark?.by || ""}`.toLowerCase();
+          const hay = `${n.id} ${n.label} ${n.field} ${n.landmark?.by || ""} ${n.landmark ? `h${n.landmark.number} #${n.landmark.number} ${n.collection}` : ""}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -280,7 +280,7 @@
     const lm = n.landmark;
     const landmarkHtml = lm
       ? `<div class="landmark-block">
-          <div class="kv">Landmark <code>#${escapeHtml(lm.number)}</code> ·
+          <div class="kv">Historical index <code>#${escapeHtml(lm.number)}</code> ·
             <span class="badge badge-landmark">${escapeHtml(LANDMARK_GLYPH[lm.state] || "")} ${escapeHtml(lm.state)}</span>
             ${lm.year ? ` · <code>${escapeHtml(lm.year)}</code>` : ""}</div>
           <p>${escapeHtml(lm.outcome)}</p>
@@ -441,8 +441,8 @@
   }
 
   function sortKey(n) {
-    // Numbered landmarks first (H1..H23), then everything else in file order.
-    return n.landmark ? n.landmark.number : 1000 + order.get(n.id);
+    // Placement is by prerequisite structure only; landmark numbers are history, not order.
+    return order.get(n.id);
   }
 
   function toggleSelected(id) {
@@ -520,7 +520,7 @@
                 </div>`
               : "";
           const lmBadge = n.landmark
-            ? `<span class="badge badge-landmark">${escapeHtml(LANDMARK_GLYPH[n.landmark.state] || "")} ${escapeHtml(n.landmark.state)}</span>`
+            ? `<span class="badge badge-landmark">#${escapeHtml(n.landmark.number)} ${escapeHtml(LANDMARK_GLYPH[n.landmark.state] || "")} ${escapeHtml(n.landmark.state)}</span>`
             : "";
 
           card.innerHTML = `
