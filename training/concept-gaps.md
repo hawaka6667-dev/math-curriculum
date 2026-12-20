@@ -6,17 +6,10 @@ Record only persistent, evidence-based gaps.
 
 ### Universal impossibility proof (`invariant` / `parity`)
 
-- **Evidence:** Found a valid construction (`→ 11111 → 1`) on Problem 3, but could not follow the 4-step parity-invariant proof ruling out `0` for all move sequences.
-- **Diagnosis:** Strong constructive intuition, but unfamiliar with how a single **<span style="color: #FFB74D;">invariant</span>** proves an outcome is impossible across *every* possible sequence without brute-force checking.
-- **Repair:** Small-step contrast between *existence by example* and *impossibility by invariant* on 3-number boards.
-- **Next check:** Next session (1 short parity/invariant proof drill).
-
-### Quantifier order (`∀` vs `∃`) & `injective / surjective / bijective`
-
-- **Evidence:** Reported not understanding Probe 3 (`∀x ∃y` vs `∃y ∀x`, **<span style="color: #FFB74D;">Pigeonhole Principle</span>**, and surface-level familiarity with **<span style="color: #81C784;">injective / surjective / bijective</span>**). On Session 4 Item 3 (2026-12-18), correctly disproved $\forall x \exists y$ via counterexample $x = 0$, but left negation as outer `neg(...)`. On Session 5 Set 2 Item 1 (2026-12-19), blind-guessed `injective` on $f(1)=f(2)=x, f(3)=y$ (`No / No / No`).
-- **Diagnosis:** Improving on reading $\forall x \exists y$ counterexamples, but still needs mechanical **<span style="color: #64B5F6;">De Morgan's Laws</span>** push-in ($\neg\forall \equiv \exists\neg$, $\neg(A \land B) \equiv \neg A \lor \neg B$) and arrow-level `injective / surjective / bijective` mastery.
-- **Repair:** Arrow-diagram contrast of collisions (fails injective) vs. unhit targets (fails surjective), plus 3-step quantifier-negation push-in.
-- **Next check:** Later Logic rotation (`∃/∀` negation push-in + fresh 3-element map classification).
+- **Evidence:** Found a valid construction on Problem 3 (2026-12-16) but stalled on the parity-invariant proof; on Session 6 Set 5 Item 4 (`{1,2,3,4,5}`, replace `a, b` with `|a - b|`, 2026-12-20), still reported not understanding (`还是理解不了`).
+- **Diagnosis:** Has not locked in the concrete even-drop identity (`(a + b) - |a - b| = 2·min(a, b)` is always even), so odd/even conservation still feels abstract rather than arithmetic.
+- **Repair:** Show 3 concrete pairs `(5,2) -> 3`, `(4,2) -> 2`, `(5,3) -> 2` alongside total sum changes (`-4`, `-4`, `-6` — all even) before generalizing to parity.
+- **Next check:** Later Combinatorics rotation (tiny 2-step numeric parity check).
 
 ### Bounded integer compositions (`Stars and Bars` & `Complementary Counting`)
 
@@ -25,61 +18,19 @@ Record only persistent, evidence-based gaps.
 - **Repair:** Concrete $a + b = 3$ star/bar bijection (`|* * *`, `*|**`, ...) $\to$ lower-bound pre-allocation $\to$ complementary subtraction; follow up with a small finite check.
 - **Next check:** Immediate 1-item micro-check ($a + b + c = 4,\; a,b,c \ge 0$), plus future combinatorics rotation.
 
-### Binomial coefficient notation ($\binom{n}{k}$ / "$n$ choose $k$")
-
-- **Evidence:** Reported not recognizing the $\binom{n}{k}$ notation (`我连(xx)格式都看不懂`) in the Stars-and-Bars explanation (2026-12-17).
-- **Diagnosis:** Junior-secondary baseline has not yet covered **<span style="color: #81C784;">Binomial Coefficient</span>** combinations $C_n^k = \binom{n}{k} = \frac{n!}{k!(n-k)!}$, blocking any combinatorics or binomial-theorem formulas.
-- **Repair:** Concrete small-set subset counting ("pick 2 from $\{A, B, C, D\}$") linked to $\binom{n}{k} = \frac{n(n-1)\cdots(n-k+1)}{k!}$.
-- **Next check:** Future combinatorics micro-drill before revisiting Stars and Bars.
-
-### Algebraic divisibility reduction ($(ax+b) \mid P(x)$)
-
-- **Evidence:** On Session 3 Set 3 Item 1 ($(n+4) \mid (n^2+10)$), tested $n = 1 \dots 10$ brute-force (missed $n=9$ via $91 = 7 \times 13$) and asked how $n \equiv -4 \pmod{n+4}$ is derived (2026-12-17).
-- **Diagnosis:** Has not yet connected **<span style="color: #81C784;">Modular Congruence</span>** ($m \mid (a - b)$) or polynomial factoring ($n^2 - 16 = (n+4)(n-4)$) to reduce variable divisibility into a constant divisor check ($(n+4) \mid 26$).
-- **Repair:** Show $n = (n+4) - 4 \implies n \equiv -4 \pmod{n+4}$, $n = k - 4$ substitution, and **<span style="color: #64B5F6;">Polynomial Remainder Theorem</span>** ($P(-4) = (-4)^2 + 10 = 26$).
-- **Next check:** Future Number Theory probe of form $(n+a) \mid (n^2+b)$.
-
-### AM-GM inequality & derivative-free optimization
-
-- **Evidence:** On Session 3 Set 3 Item 2 ($\min_{x>1}(x + \frac{9}{x-1})$), sketched branches and spotted two turning points, stalled without calculus derivatives, and asked what `AM-GM` means and whether fraction tricks have high ROI vs. derivatives (2026-12-17).
-- **Diagnosis:** Assumes extrema require differentiation; unfamiliar with **<span style="color: #FFB74D;">Arithmetic Mean–Geometric Mean Inequality (AM-GM)</span>** and confused `rational function` with `elliptic function` / `local extremum` with `saddle point`.
-- **Repair:** Clarify AM-GM ($\frac{a+b}{2} \ge \sqrt{ab}$) as a lightweight proof bound while acknowledging derivatives as the primary industrial optimization tool.
-- **Next check:** Future Algebra optimization probe (`a x + b / x`).
-
-### Expected value & **<span style="color: #64B5F6;">Linearity of Expectation</span>** ($\mathbb{E}[X]$, **<span style="color: #81C784;">Indicator Random Variable</span>**)
-
-- **Evidence:** On Session 4 Item 1 ($4$ fair coin tosses, $X =$ adjacent matching pairs), answered `x^4？（记得同时概率是乘法关系）`, missed what $X$ represents, and reported persistent confusion on when to add vs. multiply in probability/expectation (`我是真看不懂什么时候加什么时候乘`) (2026-12-18).
-- **Diagnosis:** Core gap in distinguishing additive rules (disjoint event unions, **<span style="color: #64B5F6;">Linearity of Expectation</span>** $\mathbb{E}[\sum I_k] = \sum \mathbb{E}[I_k]$) from multiplicative rules (independent joint events $P(A \cap B) = P(A)P(B)$), plus parsing **<span style="color: #81C784;">Random Variable</span>** $X$.
-- **Repair:** Concrete future micro-drills contrasting "AND (simultaneous independent events $\to$ multiply)" vs. "OR / sum of counts ($\to$ add)".
-- **Next check:** Future Probability rotation (short add-vs-multiply check).
-
 ### **<span style="color: #64B5F6;">Topological Space</span>** & **<span style="color: #81C784;">Open Set Axioms</span>** (finite set topology)
 
-- **Evidence:** On Session 4 Set 2 Item 1 ($X=\{a,b,c\},\; \mathcal{T}=\{\emptyset,\{a\},\{b\},\{a,b,c\}\}$), reported not understanding (`1没听懂`) and marked as `gap pass` (2026-12-18).
-- **Diagnosis:** First exposure to formal **<span style="color: #64B5F6;">Topological Space</span>** axioms (`∅, X ∈ T`, closure under unions and finite intersections).
-- **Repair:** Small finite 3-element set union/intersection verification drills.
-- **Next check:** Future Topology rotation (`3-element subset closure check`).
-
-### **<span style="color: #64B5F6;">Inclusion–Exclusion Principle (IEP)</span>** (`union` vs. `intersection` counting)
-
-- **Evidence:** On Session 4 Set 3 Item 3 ($\{1,\dots,100\}$ divisible by $2$ or $3$, not $5$), first answered `16 - 3` (`AND` instead of `OR`), then revised to `50 + 33 - 10 - 6 + 3` (`= 70`, omitting `-16` for double-counted multiples of $6$) (2026-12-18).
-- **Diagnosis:** Subtracted the excluded set (`÷5` overlap `-10 - 6 + 3`) cleanly on the second try, but still omitted the pairwise intersection `-16` (`÷6`) inside $|A \cup B| = |A| + |B| - |A \cap B|$.
-- **Repair:** 3-circle Venn diagram + checking pairwise overlaps (`- |A ∩ B|`) on a `{1..30}` IEP check.
-- **Next check:** Future Combinatorics rotation (`2-set or 3-set IEP`).
-
-### **<span style="color: #CE93D8;">De Moivre's Theorem</span>** & complex powers ($r e^{i\theta}$ rotation)
-
-- **Evidence:** On Session 4 Set 3 Item 2 ($z = 1 + i\sqrt{3}$), found $|z| = 2$ and spotted a pattern, but gave `12(-1 + sqrt(3)i)` instead of $z^6 = 64$ (2026-12-18).
-- **Diagnosis:** Knows $|a+bi| = \sqrt{a^2+b^2}$, but has not mastered multiplying modulus ($r^n$) and angles ($n\theta$) or factoring via $z^3 = -8$.
-- **Repair:** Argand rotation diagram ($+60^\circ$ and $\times 2$ per power) + $z^6 = (z^3)^2$.
-- **Next check:** Future Complex Algebra rotation (`(1+i)^n` or polar power).
+- **Evidence:** Marked `gap pass` on 3-element topology axioms (2026-12-18). On Session 6 Set 2 Item 1 (2026-12-20), blind-guessed `y` then looked up axioms (`jit`) and revised to `n`, claiming `{1}, {2}, {1,3}` were missing.
+- **Diagnosis:** Caught failure after lookup, but over-added subsets: only $\{1,2\} \cap \{2,3\} = \{2\}$ is forced by the finite-intersection axiom (`{1}` and `{1,3}` are not required).
+- **Repair:** Check *only* pairwise unions and intersections of sets already inside $\mathcal{T}$ rather than forcing the discrete topology.
+- **Next check:** Cold unaided 3-element topology check (`{∅, {a}, {a,b}, X}`).
 
 ### **<span style="color: #64B5F6;">Group</span>**, **<span style="color: #64B5F6;">Subgroup</span>** & **<span style="color: #81C784;">Inverse Element ($a^{-1}$)</span>**
 
-- **Evidence:** On Session 4 Set 5 Item 1 (subgroup closure audit), reported unfamiliarity with subgroups and asked what $a^{-1}$ means (`a^-1是啥东西`) (`gap pass`, 2026-12-18).
-- **Diagnosis:** Unfamiliar with abstract **<span style="color: #64B5F6;">Group</span>** axioms (`identity e`, `inverse a⁻¹` as the undo element rather than $1/a$) and why non-empty multiplication closure alone fails for infinite groups ($\mathbb{Z}_{\ge 0} \subset \mathbb{Z}$).
-- **Repair:** Concrete contrast between $(\mathbb{Z}, +)$ (where inverse of $1$ is $-1$) and $(\mathbb{Q}^\times, \cdot)$, plus checking $H = \mathbb{Z}_{\ge 0}$.
-- **Next check:** Future Abstract Algebra reading/audit probe.
+- **Evidence:** Asked what $a^{-1}$ means (2026-12-18). On Session 6 Set 2 Item 2 (2026-12-20), blind-guessed `0?` and `y` without writing $5^{-1} = -5$ or any subgroup axiom check (`gap pass` — blind guesses do not qualify as `empirical`).
+- **Diagnosis:** Still missing concrete **<span style="color: #64B5F6;">Subgroup</span>** verification (identity, closure, inverses) and additive inverse notation ($5^{-1} = -5$ in $(\mathbb{Z}, +)$, not $1/5$).
+- **Repair:** Explicit 3-line subgroup check on $2\mathbb{Z}$ contrasted with a failing subset ($\mathbb{Z}_{\ge 0}$ or $2\mathbb{Z}+1$).
+- **Next check:** Future Abstract Algebra rotation (3-axiom check on $3\mathbb{Z}$ vs. $\mathbb{Z}_{\ge 0}$).
 
 ### **<span style="color: #64B5F6;">Ordinary Differential Equation (ODE)</span>** uniqueness & **<span style="color: #CE93D8;">Picard–Lindelöf Theorem</span>**
 
@@ -90,42 +41,114 @@ Record only persistent, evidence-based gaps.
 
 ### Game-theoretic equilibrium concepts (**<span style="color: #CE93D8;">Nash Equilibrium (NE)</span>**, **<span style="color: #64B5F6;">Pareto Efficiency</span>**, **<span style="color: #64B5F6;">Minimax</span>**)
 
-- **Evidence:** On Session 4 Set 5 Item 3 (Prisoner's Dilemma payoff matrix), looked up concepts on the fly and reported pop-science exposure had muddled **<span style="color: #CE93D8;">NE</span>**, **<span style="color: #64B5F6;">Pareto Efficiency</span>**, and **<span style="color: #64B5F6;">Minimax</span>** (`完全无法投入实际使用`) (`gap pass`, 2026-12-18).
-- **Diagnosis:** Informal familiarity without formal quantifier/payoff definitions (unilateral best-response stability vs. joint dominance vs. zero-sum worst-case maximization).
-- **Repair:** Compute best responses directly on a $2 \times 2$ matrix to separate **<span style="color: #CE93D8;">NE</span>**, **<span style="color: #64B5F6;">Pareto Efficiency</span>**, and **<span style="color: #64B5F6;">Minimax</span>**.
-- **Next check:** Future Game Theory matrix-audit probe.
+- **Evidence:** Looked up concepts and stalled on Prisoner's Dilemma (`gap pass`, 2026-12-18). On Session 6 Set 3 Item 3 (Coordination game, `jit`, 2026-12-20), correctly picked `(A, A)` as **<span style="color: #64B5F6;">Pareto-efficient</span>**, but answered `应该是draw` instead of the two pure **<span style="color: #CE93D8;">NE</span>** `{(A, A), (B, B)}` and inverted `dominant` vs. `dominated` (`其他是dominant`).
+- **Diagnosis:** Getting **<span style="color: #64B5F6;">Pareto Efficiency</span>** right; still needs unilateral best-response arrow checks for **<span style="color: #CE93D8;">NE</span>** and direction of **Pareto-dominated** (`strictly worse than another cell`).
+- **Repair:** Best-response underline trick on a $2 \times 2$ matrix (`double-underlined cell = pure NE`).
+- **Next check:** Cold unaided $2 \times 2$ matrix best-response check.
 
-### **<span style="color: #64B5F6;">Eigenvalues, Eigenvectors & Diagonalizability</span>** (and **<span style="color: #81C784;">Matrix Multiplication</span>**)
+### **<span style="color: #CE93D8;">Eulerian Path & Circuit Theorem</span>** *(1736, Euler)*
 
-- **Evidence:** On Session 5 Item 1 ($A = \begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix}$), answered `1 3?` for eigenvalues, self-reported rusty matrix multiplication, produced `(0, 0)` (trivial vector), and skipped the diagonalizability audit (`gap pass`, 2026-12-19).
-- **Diagnosis:** Has not yet practiced solving $\det(A - \lambda I) = 0$ and $(A - \lambda I)v = \mathbf{0}$ with $v \ne \mathbf{0}$; unfamiliar with algebraic vs. geometric multiplicity determining **<span style="color: #64B5F6;">Diagonalizability</span>**.
-- **Repair:** Show row-by-column dot-product picture for $Av$, emphasize $v \ne \mathbf{0}$ condition, and contrast diagonalizable vs. defective $2 \times 2$ Jordan block.
-- **Next check:** Future Linear Algebra micro-drill (matrix-vector product + $2 \times 2$ eigenpair).
+- **Evidence:** On Session 6 Item 4 (degree sequence $(2,2,3,3,4,4)$, 2026-12-20), constructed a valid `(2,4,3,2,3,4)` hexagon variant, but could not find an Eulerian trail or circuit (`gap pass` on the criterion).
+- **Diagnosis:** Strong graph construction, but unfamiliar with the odd-degree parity criterion (`0` odd vertices $\iff$ circuit; `2` odd vertices $\iff$ open trail starting/ending at the odd vertices).
+- **Repair:** Explicit 9-edge trace on the `(2,4,3,2,3,4)` hexagon from one degree-$3$ vertex to the other, paired with the in/out edge-pairing invariant.
+- **Next check:** Future Graph Theory rotation (odd-degree count check on a small graph).
+
+### **<span style="color: #CE93D8;">Fourier Series</span>** & **<span style="color: #64B5F6;">Orthogonality</span>** *(1822, Fourier)*
+
+- **Evidence:** Skipped both orthogonality integral and odd-function vanishing coefficient check on Session 6 Set 4 Item 2 (`gap pass`, 2026-12-20).
+- **Diagnosis:** First horizon scan; unfamiliar with trigonometric orthogonality ($\int_{-\pi}^{\pi} \cos(mx)\cos(nx)\,dx = 0$ for $m \neq n$) and even/odd parity symmetry eliminating $a_n$ or $b_n$.
+- **Repair:** Quick contrast of even ($\cos$, constant) vs. odd ($\sin$) terms over $[-\pi, \pi]$ plus product-to-sum orthogonality check.
+- **Next check:** Later Harmonic Analysis rotation (even/odd symmetry + orthogonality).
+
+### **<span style="color: #CE93D8;">Riemann Zeta Function ($\zeta(s)$)</span>** *(1859)* & **<span style="color: #CE93D8;">Prime Number Theorem (PNT)</span>** *(1896)*
+
+- **Evidence:** On Session 6 Set 4 Item 3 (2026-12-20), answered `converge converge` for $\zeta(1)$ and $\zeta(2)$ and skipped the prime density fraction $\pi(x)/x$ (`gap pass`).
+- **Diagnosis:** Did not recognize **<span style="color: #64B5F6;">Harmonic Series</span>** divergence ($\zeta(1) = \sum 1/n = \infty$, vs. $\zeta(2) = \pi^2/6$) or dividing $\pi(x) \sim x/\ln x$ by $x$ to get density $1/\ln x$.
+- **Repair:** Oresme's power-of-$2$ grouping proof for $\sum 1/n = \infty$ + $p$-series threshold ($s > 1$ converges, $s \le 1$ diverges).
+- **Next check:** Later Analytic Number Theory rotation ($p$-series threshold + prime density estimate).
+
+### **<span style="color: #64B5F6;">Order-Theoretic Lattice</span>** (**<span style="color: #81C784;">Poset</span>**, Join $\lor$, Meet $\land$) *(1890s–1930s)*
+
+- **Evidence:** Marked `gap pass` on $(D_{12}, \mid)$ due to first exposure to $\preceq, \lor, \land$ symbols in Session 6 Set 5 Item 1 (2026-12-20).
+- **Diagnosis:** Symbol-vocabulary gap: $\preceq$ (partial order), $\lor$ (least upper bound / $\operatorname{lcm}$), $\land$ (greatest lower bound / $\gcd$), and total vs. partial order.
+- **Repair:** Map divisibility lattice symbols to familiar $\operatorname{lcm}$/$\gcd$ and subset $\cup$/$\cap$ examples.
+- **Next check:** Later Order Theory rotation (`lcm/gcd` join/meet or power-set poset).
+
+### **<span style="color: #CE93D8;">Cantor's Diagonal Argument</span>** *(1891)*
+
+- **Evidence:** Skipped $4 \times 4$ decimal anti-diagonal construction in Session 6 Set 5 Item 2 (`gap pass`, 2026-12-20).
+- **Diagnosis:** First horizon scan; unfamiliar with picking the $k$-th digit of row $k$ and changing it to rule out the entire list simultaneously.
+- **Repair:** Highlight diagonal digits `(1, 7, 4, 2)` and shift each by `+1` avoiding `0/9` (`0.2853...`).
+- **Next check:** Later Foundations rotation (finite $3 \times 3$ binary diagonalization).
 
 ## Improving
 
+### **<span style="color: #CE93D8;">De Moivre's Theorem</span>** & complex powers ($r e^{i\theta}$ rotation)
+
+- **Evidence:** Got $|z|=2$ only on $1 + i\sqrt{3}$ (2026-12-18). On Session 6 Set 2 Item 3 ($w = 1 + i$, `jit`, 2026-12-20), computed $|w| = \sqrt{2}$ and $\theta = \frac{\pi}{4}$ accurately, got the $-1$ sign right, and slipped only on $(\sqrt{2})^4 = 4$ (wrote `-2` instead of `-4`). Self-reported rusty unit-circle trig values.
+- **Diagnosis:** Polar form + angle-scaling ($n\theta$) workflow works with lookup; needs cold unaided check and trig unit-circle refresh (`sin/cos` at $\pi/6, \pi/4, \pi/3, \pi/2, \pi$).
+- **Repair:** Double-check modulus power rule $(r)^n$ separately from $\cos(n\theta) + i\sin(n\theta)$, and cross-check small powers algebraically ($(1+i)^2 = 2i \implies (2i)^2 = -4$).
+- **Next check:** Cold unaided polar-power check (`(1 - i)^4` or `(√3 + i)^3`).
+
+### **<span style="color: #64B5F6;">Eigenvalues, Eigenvectors & Diagonalizability</span>** (and **<span style="color: #81C784;">Matrix Multiplication</span>**)
+
+- **Evidence:** Rusty matrix multiply and `(0,0)` vector (2026-12-19). On Session 6 Set 2 Item 4 ($M = \begin{pmatrix} 3 & 1 \\ 0 & 2 \end{pmatrix}, v = \begin{pmatrix} 1 \\ -1 \end{pmatrix}$, 2026-12-20), computed $Mv = \begin{pmatrix} 2 \\ -2 \end{pmatrix}$ **accurately**, set up the quadratic for $\lambda$, and suspected their own error `(5 ± √5)/2` (actual discriminant $25 - 4(6) = 1 \implies \{2, 3\}$).
+- **Diagnosis:** Matrix–vector multiply recovered; missed recognizing $Mv = (2, -2)^T = 2(1, -1)^T = 2v$ (so $v$ *is* an eigenvector with $\lambda_1 = 2$), plus minor determinant slip (`5` instead of `6`) and unfamiliarity with triangular-matrix diagonal shortcut.
+- **Repair:** Always test `Mv / v` component-wise ratio for eigenvectors and cross-check $\lambda_1 + \lambda_2 = \operatorname{tr}(M)$, $\lambda_1 \lambda_2 = \det(M)$.
+- **Next check:** Cold $2 \times 2$ non-triangular eigenpair + diagonalizability check.
+
 ### Formal graph-theory definitions (`degree`, `Handshaking Lemma`, $E = V - 1$)
 
-- **Evidence:** Initially tangled on `V, E` geometry vs. graph concepts (2026-12-17). On Session 5 Set 3 Item 1 ($V=11$, deg $\in \{1, 4\}$), mentally constructed the 3-hub tree and got $3$ degree-$4$ vertices right, but miscounted leaves (`2` instead of `8`) without using the formula (2026-12-19).
-- **Diagnosis:** Concrete tree visualization is working; still needs fluency with the 2-equation algebraic system ($\sum v_i = V$, $\sum d_i v_i = 2(V - 1)$) to avoid manual leaf-counting errors.
-- **Repair:** Side-by-side comparison of drawn 3-hub tree (`3 + 2 + 3 = 8` leaves) with $a + b = 11,\; a + 4b = 20$.
-- **Next check:** Future Graph Theory rotation (larger $V$ forcing formula use).
+- **Evidence:** Tangled on `V, E` (2026-12-17); drew 3-hub tree getting $3$ hubs (2026-12-19); on Session 6 Set 6 Item 3 ($V=22$, deg $\in\{1,5\}$, `jit` + `empirical`, 2026-12-20), constructed a 5-hub tree (`5hub 12v` typo vs. $17$ leaves), self-verified Handshaking Lemma, and asked why math trees are unrooted vs. CS rooted trees.
+- **Diagnosis:** Intuition and hub count solid; still needs one unaided execution of the 2-equation system ($a+b=22,\; a+5b=42 \implies b=5, a=17$).
+- **Repair:** Clarified undirected unrooted tree degree (all incident edges, leaf = $1$) vs. CS directed rooted out-degree (children, leaf = $0$).
+- **Next check:** Future Graph Theory rotation (solve 2-equation system directly).
 
-### Modular arithmetic base (`mod m` vs `mod 10` last-digit cycles)
+### Binomial coefficient notation ($\binom{n}{k}$ / "$n$ choose $k$")
 
-- **Evidence:** On Probe 2 (`2^2026 mod 7`, 2026-12-16), used `mod 10` last-digit cycle `2, 4, 8, 6`. On Session 5 Item 2 (`3^100 mod 5`, 2026-12-19), correctly worked in `mod 5` (`3, 4, 2, ...`), slipped on $3^4 \equiv 2\times 3 = 6 \equiv 1$ (wrote `4,2,4,2... -> 4`), and skipped the **<span style="color: #CE93D8;">FLT</span>** converse ($341 = 11 \times 31$) audit.
-- **Diagnosis:** Conceptually switched from base-10 tails to arbitrary modulus `m`; still needs multiplication discipline on each step of the cycle and exposure to **<span style="color: #FFB74D;">Fermat Pseudoprime</span>** counterexamples.
-- **Repair:** Verify each step multiplies the *previous* remainder by the base ($a \cdot r_k \bmod m$) and contrast forward **<span style="color: #CE93D8;">FLT</span>** with its invalid converse ($341$).
-- **Next check:** Later Number Theory rotation (`a^n mod m` + **<span style="color: #CE93D8;">FLT</span>** converse check).
+- **Evidence:** Did not recognize $\binom{n}{k}$ notation (2026-12-17). On Session 6 Set 6 Item 1 (2026-12-20), computed $\binom{4}{2} = 6$ and $\binom{5}{2} = 10$ accurately, slipping only on $\binom{6}{3}$ (wrote `60` instead of `20` — divided by `2` instead of $3! = 6$).
+- **Diagnosis:** Notation and $k=2$ case mastered; needs habit of dividing by full $k!$ (not $2$) for $k \ge 3$.
+- **Repair:** Explicit cancellation $\frac{6 \times 5 \times 4}{3 \times 2 \times 1} = 20$.
+- **Next check:** Later Combinatorics rotation ($\binom{n}{k}$ with $k = 3$ or $4$).
 
-### Differentiation & calculus optimization (`power rule`, `stationary points`)
+### Expected value & **<span style="color: #64B5F6;">Linearity of Expectation</span>** ($\mathbb{E}[X]$, **<span style="color: #81C784;">Indicator Random Variable</span>**)
 
-- **Evidence:** On Session 4 Set 3 Item 1 ($f(x) = x^3 - 6x^2 + 9x + 2$), correctly computed $f'(x) = 3x^2 - 12x + 9$ and stationary points $2 \pm 1 \in \{1, 3\}$, omitting only **<span style="color: #64B5F6;">Second Derivative Test</span>** max/min classification (2026-12-18).
-- **Diagnosis:** Mechanical polynomial **<span style="color: #81C784;">Power Rule</span>** and $f'(x)=0$ solving are working; still needs **<span style="color: #64B5F6;">Second Derivative Test</span>** ($f''(x) < 0$ max vs. $> 0$ min) and negative-exponent / **<span style="color: #64B5F6;">Chain Rule</span>** practice.
-- **Repair:** Check $f''(x)$ sign at stationary points and escalate to rational/chain-rule functions next.
-- **Next check:** Future Calculus rotation (`Chain Rule` + classification).
+- **Evidence:** Confused `×` vs `+` on 2026-12-18 and Session 6 Item 3 (2026-12-20). On Session 6 Set 6 Item 4 (2026-12-20), cleanly distinguished `×` for $P(\text{all 6 Heads})$ and `+` for $\mathbb{E}[\text{Heads}]$ (`x +`) while asking about the practical meaning of summing expectations.
+- **Diagnosis:** Operator distinction (`×` vs `+`) unlocked; still needs one numerical evaluation + dependent-variable example (e.g., Hat-Check problem) to cement intuition.
+- **Repair:** Contrast long-run average interpretation + why linearity avoids full $2^n$ joint probability tables.
+- **Next check:** Later Probability rotation (evaluate $\mathbb{E}[X]$ numerically on a dependent indicator problem).
 
 ## Resolved
+
+### Modular arithmetic base (`mod m` cycles & **<span style="color: #CE93D8;">FLT</span>** converse)
+
+- **Evidence:** Switched from `mod 10` tails (2026-12-16) to `mod 5` (2026-12-19). On Session 6 Set 6 Item 2 (2026-12-20), reduced $2^{50} \pmod 7$ via period `3` (`50 ≡ 2 mod 3`, final value $2^2 = 4$) and cleanly refuted the **<span style="color: #CE93D8;">FLT</span>** converse using counterexample $n = 341$.
+- **Outcome:** Resolved; clears `mod_m_cycles` (3 downstream horizons: `godel_incompleteness, p_vs_np, wiles_flt`).
+
+### Differentiation & calculus optimization (`power rule`, `Second Derivative Test`, `Chain Rule`)
+
+- **Evidence:** Earlier requested derivative solution (2026-12-17) and omitted max/min classification (2026-12-18). On Session 6 Set 5 Item 3 (2026-12-20), solved $f(x)=x^3-3x$ stationary points $\pm 1$, $f''(x)=6x$ (`+6 min`, `-6 max`), and $\frac{d}{dx}(x^2+1)^5 = 10x(x^2+1)^4$.
+- **Outcome:** Resolved; clears `calc_power_rule` (**#1 highest-leverage blocker**, 9 downstream horizons in `gap-dag.md`). Escalate to product/quotient rule and implicit differentiation later.
+
+### **<span style="color: #64B5F6;">Inclusion–Exclusion Principle (IEP)</span>** (`union` vs. `intersection` counting)
+
+- **Evidence:** Earlier omitted `- |A ∩ B|` on `{1..100}` (2026-12-18). In Session 6 Set 3 Item 2 (2026-12-20), solved `{1..30}` divisible by `2` or `3` as `25 - 5 = 20`.
+- **Outcome:** Resolved on 2-set IEP (`inclusion_exclusion` cleared, 2 downstream horizons). Escalate to 3-set IEP on future combinatorics rotation.
+
+### **<span style="color: #FFB74D;">AM-GM Inequality</span>** & derivative-free optimization
+
+- **Evidence:** Earlier stalled without derivatives on $x + \frac{9}{x-1}$ (2026-12-17). In Session 6 Set 3 Item 4 (2026-12-20), found minimum **`8`** on $2x + \frac{8}{x}$ ($x > 0$) without calculus.
+- **Outcome:** Resolved (`am_gm` cleared, 2 downstream horizons). Revisit equality condition ($2x = 8/x \implies x = 2$) and shifted terms ($x + \frac{9}{x-1}$) later.
+
+### Quantifier order (`∀` vs `∃`) & `injective / surjective / bijective`
+
+- **Evidence:** Earlier blind-guessed `injective` on a colliding map (2026-12-19) and left negation outside `neg(...)` (2026-12-18). In Session 6 Item 1 (2026-12-20), pushed $\neg$ completely inward to $\exists x,\; \forall y,\; (x + y \le 0 \lor xy \le 0)$ and classified $g(1)=b, g(2)=c, g(3)=a$ as **bijective**.
+- **Outcome:** Resolved; clears `quantifier_maps` (#1 highest-leverage blocker, 12 downstream horizons in `gap-dag.md`). Escalate to `first_order_logic` and non-bijective finite-map audits later.
+
+### Algebraic divisibility reduction ($(ax+b) \mid P(x)$)
+
+- **Evidence:** Earlier brute-forced $(n+4)\mid(n^2+10)$ (2026-12-17). In Session 6 Item 2 (2026-12-20), completed the square via $(n+2)^2$ to reduce $(n+2)\mid(n^2+7)$ to $(n+2)\mid 11 \implies n = 9$.
+- **Outcome:** Resolved; clears `divisibility_prt` (7 downstream horizons in `gap-dag.md`).
 
 ### Auxiliary-function reduction ($g(x) = f(x) - x$) & **<span style="color: #64B5F6;">Intermediate Value Theorem (IVT)</span>**
 

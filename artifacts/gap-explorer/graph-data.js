@@ -142,13 +142,14 @@ window.GAP_GRAPH_DATA = {
       "field": "Calculus",
       "tier": "primitive",
       "depth": "operational",
-      "status": "improving",
+      "status": "resolved",
       "requires_all": [
         "alg_manip"
       ],
       "requires_any": [],
       "reinforces": [],
-      "gap_ref": "Differentiation & calculus optimization"
+      "gap_ref": "Differentiation & calculus optimization",
+      "evidence_ref": "training/daily/2026-12-20.md#Set5-3"
     },
     {
       "id": "abs_value",
@@ -175,7 +176,8 @@ window.GAP_GRAPH_DATA = {
       ],
       "requires_any": [],
       "reinforces": [],
-      "gap_ref": "Universal impossibility proof"
+      "gap_ref": "Universal impossibility proof",
+      "evidence_ref": "training/daily/2026-12-20.md#Set5-4"
     },
     {
       "id": "mod_m_cycles",
@@ -183,14 +185,14 @@ window.GAP_GRAPH_DATA = {
       "field": "Number Theory",
       "tier": "foundation",
       "depth": "operational",
-      "status": "improving",
+      "status": "resolved",
       "requires_all": [
         "mod_solve"
       ],
       "requires_any": [],
       "reinforces": [],
       "gap_ref": "Modular arithmetic base",
-      "evidence_ref": "training/daily/2026-12-19.md#2"
+      "evidence_ref": "training/daily/2026-12-20.md#Set6-2"
     },
     {
       "id": "divisibility_prt",
@@ -198,13 +200,14 @@ window.GAP_GRAPH_DATA = {
       "field": "Number Theory / Algebra",
       "tier": "foundation",
       "depth": "operational",
-      "status": "active_gap",
+      "status": "resolved",
       "requires_all": [
         "mod_solve"
       ],
       "requires_any": [],
       "reinforces": [],
-      "gap_ref": "Algebraic divisibility reduction"
+      "gap_ref": "Algebraic divisibility reduction",
+      "evidence_ref": "training/daily/2026-12-20.md#2"
     },
     {
       "id": "quantifier_maps",
@@ -212,11 +215,12 @@ window.GAP_GRAPH_DATA = {
       "field": "Logic / Foundations",
       "tier": "foundation",
       "depth": "reading",
-      "status": "active_gap",
+      "status": "resolved",
       "requires_all": [],
       "requires_any": [],
       "reinforces": [],
-      "gap_ref": "Quantifier order"
+      "gap_ref": "Quantifier order",
+      "evidence_ref": "training/daily/2026-12-20.md#1"
     },
     {
       "id": "binomial_coeff",
@@ -224,11 +228,12 @@ window.GAP_GRAPH_DATA = {
       "field": "Combinatorics",
       "tier": "primitive",
       "depth": "operational",
-      "status": "active_gap",
+      "status": "improving",
       "requires_all": [],
       "requires_any": [],
       "reinforces": [],
-      "gap_ref": "Binomial coefficient notation"
+      "gap_ref": "Binomial coefficient notation",
+      "evidence_ref": "training/daily/2026-12-20.md#Set6-1"
     },
     {
       "id": "stars_and_bars",
@@ -250,7 +255,7 @@ window.GAP_GRAPH_DATA = {
       "field": "Combinatorics",
       "tier": "foundation",
       "depth": "operational",
-      "status": "active_gap",
+      "status": "resolved",
       "requires_all": [
         "quantifier_maps"
       ],
@@ -258,7 +263,8 @@ window.GAP_GRAPH_DATA = {
       "reinforces": [
         "stars_and_bars"
       ],
-      "gap_ref": "Inclusion–Exclusion Principle (IEP)"
+      "gap_ref": "Inclusion–Exclusion Principle (IEP)",
+      "evidence_ref": "training/daily/2026-12-20.md#Set3-2"
     },
     {
       "id": "ordered_sample_space",
@@ -279,13 +285,14 @@ window.GAP_GRAPH_DATA = {
       "field": "Probability",
       "tier": "foundation",
       "depth": "operational",
-      "status": "active_gap",
+      "status": "improving",
       "requires_all": [
         "ordered_sample_space"
       ],
       "requires_any": [],
       "reinforces": [],
-      "gap_ref": "Expected value"
+      "gap_ref": "Expected value",
+      "evidence_ref": "training/daily/2026-12-20.md#Set6-4"
     },
     {
       "id": "am_gm",
@@ -293,13 +300,14 @@ window.GAP_GRAPH_DATA = {
       "field": "Algebra",
       "tier": "foundation",
       "depth": "proof",
-      "status": "active_gap",
+      "status": "resolved",
       "requires_all": [
         "alg_manip"
       ],
       "requires_any": [],
       "reinforces": [],
-      "gap_ref": "AM-GM inequality"
+      "gap_ref": "AM-GM inequality",
+      "evidence_ref": "training/daily/2026-12-20.md#Set3-4"
     },
     {
       "id": "opt_1d_extrema",
@@ -331,7 +339,7 @@ window.GAP_GRAPH_DATA = {
       "requires_any": [],
       "reinforces": [],
       "gap_ref": "Formal graph-theory definitions",
-      "evidence_ref": "training/daily/2026-12-19.md#Set3-1"
+      "evidence_ref": "training/daily/2026-12-20.md#Set6-3"
     },
     {
       "id": "de_moivre_complex",
@@ -339,14 +347,15 @@ window.GAP_GRAPH_DATA = {
       "field": "Complex Algebra",
       "tier": "foundation",
       "depth": "operational",
-      "status": "active_gap",
+      "status": "improving",
       "requires_all": [
         "plane_geom",
         "vec_dot_mat"
       ],
       "requires_any": [],
       "reinforces": [],
-      "gap_ref": "De Moivre's Theorem"
+      "gap_ref": "De Moivre's Theorem",
+      "evidence_ref": "training/daily/2026-12-20.md#Set2-3"
     },
     {
       "id": "topological_space",
@@ -360,7 +369,8 @@ window.GAP_GRAPH_DATA = {
       ],
       "requires_any": [],
       "reinforces": [],
-      "gap_ref": "Topological Space"
+      "gap_ref": "Topological Space",
+      "evidence_ref": "training/daily/2026-12-20.md#Set2-1"
     },
     {
       "id": "ivt_auxiliary",
@@ -392,7 +402,8 @@ window.GAP_GRAPH_DATA = {
       ],
       "requires_any": [],
       "reinforces": [],
-      "gap_ref": "Group"
+      "gap_ref": "Group",
+      "evidence_ref": "training/daily/2026-12-20.md#Set2-2"
     },
     {
       "id": "ode_uniqueness",
@@ -421,7 +432,8 @@ window.GAP_GRAPH_DATA = {
       ],
       "requires_any": [],
       "reinforces": [],
-      "gap_ref": "Game-theoretic equilibrium concepts"
+      "gap_ref": "Game-theoretic equilibrium concepts",
+      "evidence_ref": "training/daily/2026-12-20.md#Set3-3"
     },
     {
       "id": "first_order_logic",
@@ -429,12 +441,13 @@ window.GAP_GRAPH_DATA = {
       "field": "Logic / Foundations",
       "tier": "foundation",
       "depth": "proof",
-      "status": "horizon",
+      "status": "pass",
       "requires_all": [
         "quantifier_maps"
       ],
       "requires_any": [],
-      "reinforces": []
+      "reinforces": [],
+      "evidence_ref": "training/daily/2026-12-20.md#Set4-1"
     },
     {
       "id": "ring_axioms",
@@ -471,13 +484,14 @@ window.GAP_GRAPH_DATA = {
       "field": "Linear Algebra",
       "tier": "core",
       "depth": "operational",
-      "status": "active_gap",
+      "status": "improving",
       "requires_all": [
         "vec_dot_mat"
       ],
       "requires_any": [],
       "reinforces": [],
-      "gap_ref": "Eigenvalues, Eigenvectors & Diagonalizability"
+      "gap_ref": "Eigenvalues, Eigenvectors & Diagonalizability",
+      "evidence_ref": "training/daily/2026-12-20.md#Set2-4"
     },
     {
       "id": "calc_integration",
@@ -500,13 +514,14 @@ window.GAP_GRAPH_DATA = {
       "field": "Calculus / Analysis",
       "tier": "core",
       "depth": "operational",
-      "status": "horizon",
+      "status": "pass",
       "requires_all": [
         "calc_integration",
         "vec_dot_mat"
       ],
       "requires_any": [],
-      "reinforces": []
+      "reinforces": [],
+      "evidence_ref": "training/daily/2026-12-20.md#Set3-1"
     },
     {
       "id": "metric_compactness",
@@ -564,14 +579,16 @@ window.GAP_GRAPH_DATA = {
       "field": "Logic / Foundations",
       "tier": "intermediate",
       "depth": "proof",
-      "status": "horizon",
+      "status": "active_gap",
       "requires_all": [
         "first_order_logic",
         "mod_m_cycles",
         "divisibility_prt"
       ],
       "requires_any": [],
-      "reinforces": []
+      "reinforces": [],
+      "gap_ref": "Cantor's Diagonal Argument",
+      "evidence_ref": "training/daily/2026-12-20.md#Set5-2"
     },
     {
       "id": "category_theory",
@@ -675,7 +692,7 @@ window.GAP_GRAPH_DATA = {
       "field": "Harmonic Analysis / PDEs",
       "tier": "intermediate",
       "depth": "operational",
-      "status": "horizon",
+      "status": "active_gap",
       "requires_all": [
         "calc_integration",
         "de_moivre_complex"
@@ -684,7 +701,9 @@ window.GAP_GRAPH_DATA = {
       "reinforces": [
         "hilbert_functional",
         "pde_core"
-      ]
+      ],
+      "gap_ref": "Fourier Series",
+      "evidence_ref": "training/daily/2026-12-20.md#Set4-2"
     },
     {
       "id": "quantum_dirac_unitary",
@@ -793,7 +812,7 @@ window.GAP_GRAPH_DATA = {
       "field": "Graph Theory",
       "tier": "foundation",
       "depth": "proof",
-      "status": "horizon",
+      "status": "active_gap",
       "requires_all": [
         "graph_primitives"
       ],
@@ -801,7 +820,9 @@ window.GAP_GRAPH_DATA = {
       "reinforces": [
         "parity_invariant",
         "euler_characteristic"
-      ]
+      ],
+      "gap_ref": "Eulerian Path & Circuit Theorem",
+      "evidence_ref": "training/daily/2026-12-20.md#4"
     },
     {
       "id": "classical_constructions_impossibility",
@@ -858,7 +879,7 @@ window.GAP_GRAPH_DATA = {
       "field": "Order Theory / Logic",
       "tier": "intermediate",
       "depth": "reading",
-      "status": "horizon",
+      "status": "active_gap",
       "requires_all": [
         "quantifier_maps",
         "first_order_logic"
@@ -867,7 +888,9 @@ window.GAP_GRAPH_DATA = {
       "reinforces": [
         "lean4_mathlib",
         "topological_space"
-      ]
+      ],
+      "gap_ref": "Order-Theoretic Lattice",
+      "evidence_ref": "training/daily/2026-12-20.md#Set5-1"
     },
     {
       "id": "euclidean_lattice_theory",
@@ -923,7 +946,7 @@ window.GAP_GRAPH_DATA = {
       "field": "Analytic Number Theory / Complex Analysis",
       "tier": "bridge",
       "depth": "reading",
-      "status": "horizon",
+      "status": "active_gap",
       "requires_all": [
         "calc_integration",
         "de_moivre_complex",
@@ -933,7 +956,9 @@ window.GAP_GRAPH_DATA = {
       "requires_any": [],
       "reinforces": [
         "hilbert_functional"
-      ]
+      ],
+      "gap_ref": "Riemann Zeta Function",
+      "evidence_ref": "training/daily/2026-12-20.md#Set4-3"
     },
     {
       "id": "riemann_hypothesis",
