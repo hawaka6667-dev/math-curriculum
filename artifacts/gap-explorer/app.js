@@ -1,17 +1,20 @@
 (() => {
+  "use strict";
+
   const data = window.GAP_GRAPH_DATA;
   if (!data || !Array.isArray(data.nodes)) {
     document.getElementById("summary-badge").textContent = "Missing graph-data.js";
     return;
   }
 
-  const TIERS = [
-    { key: "primitive", title: "0 · Primitives" },
-    { key: "core", title: "1 · Core" },
-    { key: "bridge", title: "2 · Bridges" },
-    { key: "target", title: "3 · Targets" },
-    { key: "long_horizon", title: "4 · Long Horizon" },
-  ];
+  // Columns come from the graph file (`tiers`), so adding a layer never needs a code change.
+  const LEGACY_TIERS = ["primitive", "core", "bridge", "target", "long_horizon"].map((key) => ({
+    key,
+    title: key.replace("_", " "),
+    blurb: "",
+  }));
+  const TIERS = Array.isArray(data.tiers) && data.tiers.length ? data.tiers : LEGACY_TIERS;
+  const COLLECTIONS = Array.isArray(data.collections) ? data.collections : [];
 
   const STATUS_LABEL = {
     resolved: "RESOLVED",
@@ -22,6 +25,15 @@
     target: "TARGET",
     long_horizon: "LONG HORIZON",
   };
+
+  // Glyphs keep the landmark state readable without relying on color.
+  const LANDMARK_GLYPH = { solved: "✓", independent: "⊥", partial: "½", open: "○", vague: "~" };
+
+  const SATISFIED = new Set(["pass", "resolved"]);
+  const COLUMN_OPEN = "minmax(190px, 1fr)";
+  const COLUMN_OPEN_MIN = 190;
+  const COLUMN_COLLAPSED = "52px";
+  const COLUMN_GAP = 32;
 
   function escapeHtml(value) {
     return String(value)
@@ -34,6 +46,7 @@
 
   const nodes = data.nodes;
   const byId = new Map(nodes.map((n) => [n.id, n]));
+  const order = new Map(nodes.map((n, i) => [n.id, i]));
   const childrenMap = new Map(nodes.map((n) => [n.id, []]));
   for (const n of nodes) {
     for (const p of n.requires_all || []) childrenMap.get(p)?.push(n.id);
@@ -44,15 +57,20 @@
 
   const state = {
     horizon: "all",
+    collection: "all",
     status: "all",
     search: "",
     showReinforces: true,
+    edgeMode: "focus",
     selectedId: null,
+    collapsed: new Set(),
   };
 
   const horizonSelect = document.getElementById("horizon-select");
+  const collectionSelect = document.getElementById("collection-select");
   const statusSelect = document.getElementById("status-select");
   const searchInput = document.getElementById("search-input");
+  const edgeModeSelect = document.getElementById("edge-mode-select");
   const showReinforcesEl = document.getElementById("show-reinforces");
   const resetBtn = document.getElementById("reset-btn");
   const tierColumnsEl = document.getElementById("tier-columns");
@@ -63,16 +81,38 @@
   const inspectorDetail = document.getElementById("inspector-detail");
   const frontierQuick = document.getElementById("frontier-quick");
 
-  for (const n of nodes) {
-    if (n.status === "target" || n.status === "long_horizon") {
+  function membersOf(collectionKey) {
+    return nodes
+      .filter((n) => n.collection === collectionKey && n.landmark)
+      .sort((a, b) => a.landmark.number - b.landmark.number);
+  }
+
+  function addOptGroup(select, label, items) {
+    if (!items.length) return;
+    const group = document.createElement("optgroup");
+    group.label = label;
+    for (const n of items) {
       const opt = document.createElement("option");
       opt.value = n.id;
       opt.textContent = n.label;
-      horizonSelect.appendChild(opt);
+      group.appendChild(opt);
     }
+    select.appendChild(group);
   }
 
+  const goalNodes = nodes.filter((n) => n.status === "target" || n.status === "long_horizon");
+  addOptGroup(horizonSelect, "Targets & grand challenges", goalNodes.filter((n) => !n.landmark));
+  for (const c of COLLECTIONS) {
+    addOptGroup(horizonSelect, c.title, membersOf(c.key));
+    const opt = document.createElement("option");
+    opt.value = c.key;
+    opt.textContent = `${c.title} + prerequisites`;
+    collectionSelect.appendChild(opt);
+  }
+
+  const ancestorCache = new Map();
   function getAncestors(startId) {
+    if (ancestorCache.has(startId)) return ancestorCache.get(startId);
     const seen = new Set();
     const stack = [startId];
     while (stack.length) {
@@ -88,6 +128,7 @@
         }
       }
     }
+    ancestorCache.set(startId, seen);
     return seen;
   }
 
@@ -117,11 +158,36 @@
     return true;
   }
 
+  // Share of transitive prerequisites that are already pass/resolved.
+  function progress(id) {
+    const ups = getAncestors(id);
+    let done = 0;
+    for (const p of ups) if (SATISFIED.has(byId.get(p)?.status)) done += 1;
+    return { done, total: ups.size, pct: ups.size ? Math.round((100 * done) / ups.size) : 100 };
+  }
+
+  // Unmet prerequisites whose own prerequisites are all met: what to learn next to reach `id`.
+  function nextSteps(id) {
+    return [...getAncestors(id)]
+      .map((p) => byId.get(p))
+      .filter((p) => p && !SATISFIED.has(p.status) && isUnblocked(p, false))
+      .sort((a, b) => a.label.localeCompare(b.label));
+  }
+
   function computeVisibleSet() {
-    let base = new Set(nodes.map((n) => n.id));
+    let base;
     if (state.horizon !== "all") {
-      base = getAncestors(state.horizon);
+      base = new Set(getAncestors(state.horizon));
       base.add(state.horizon);
+    } else if (state.collection !== "all") {
+      base = new Set();
+      for (const n of nodes) {
+        if (n.collection !== state.collection) continue;
+        base.add(n.id);
+        for (const a of getAncestors(n.id)) base.add(a);
+      }
+    } else {
+      base = new Set(nodes.map((n) => n.id));
     }
     const q = state.search.trim().toLowerCase();
     return new Set(
@@ -134,12 +200,16 @@
           return false;
         }
         if (q) {
-          const hay = `${n.id} ${n.label} ${n.field}`.toLowerCase();
+          const hay = `${n.id} ${n.label} ${n.field} ${n.landmark?.by || ""}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
       })
     );
+  }
+
+  function chipHtml(n, suffix = "") {
+    return `<button class="chip" data-jump="${escapeHtml(n.id)}">${escapeHtml(n.label)}${suffix ? ` <small>(${escapeHtml(suffix)})</small>` : ""}</button>`;
   }
 
   function renderFrontierQuick() {
@@ -148,17 +218,28 @@
       (n) => n.status === "horizon" && !isUnblocked(n, false) && isUnblocked(n, true)
     );
     const readyG = nodes.filter((n) => n.status === "active_gap" && isUnblocked(n, false));
-    const chip = (n, suffix = "") =>
-      `<button class="chip" data-jump="${escapeHtml(n.id)}">${escapeHtml(n.label)}${suffix ? ` <small>(${escapeHtml(suffix)})</small>` : ""}</button>`;
     const horizonChips = [
-      ...readyH.map((n) => chip(n)),
-      ...nearH.map((n) => chip(n, "improving deps")),
+      ...readyH.map((n) => chipHtml(n)),
+      ...nearH.map((n) => chipHtml(n, "improving deps")),
     ].join("");
+
+    const closest = COLLECTIONS.map((c) => {
+      const ranked = membersOf(c.key)
+        .filter((n) => !SATISFIED.has(n.status))
+        .map((n) => ({ n, p: progress(n.id) }))
+        .sort((a, b) => b.p.pct - a.p.pct || a.n.landmark.number - b.n.landmark.number)
+        .slice(0, 5);
+      return `
+        <h3>Closest in ${escapeHtml(c.title)}</h3>
+        <div class="chip-list">${ranked.map(({ n, p }) => chipHtml(n, `${p.pct}% met`)).join("")}</div>`;
+    }).join("");
+
     frontierQuick.innerHTML = `
       <h3>Unblocked Horizon (${readyH.length + nearH.length})</h3>
       <div class="chip-list">${horizonChips || '<span class="kv">None strictly unblocked</span>'}</div>
       <h3>Unblocked Active Gaps (${readyG.length})</h3>
-      <div class="chip-list">${readyG.map((n) => chip(n)).join("")}</div>
+      <div class="chip-list">${readyG.map((n) => chipHtml(n)).join("")}</div>
+      ${closest}
     `;
   }
 
@@ -173,9 +254,12 @@
     const downs = [...getDescendants(n.id)];
     const directDowns = childrenMap.get(n.id) || [];
     const targets = downs.filter((id) => {
-      const st = byId.get(id)?.status;
-      return st === "target" || st === "long_horizon";
+      const node = byId.get(id);
+      return (node?.status === "target" || node?.status === "long_horizon") && node.scoring !== false;
     });
+    const prog = progress(n.id);
+    const steps = SATISFIED.has(n.status) ? [] : nextSteps(n.id);
+    const tierTitle = TIERS.find((t) => t.key === n.tier)?.title || n.tier;
 
     const chipRow = (ids, emptyText) =>
       ids.length
@@ -193,15 +277,44 @@
           .join("")
       : "";
 
+    const lm = n.landmark;
+    const landmarkHtml = lm
+      ? `<div class="landmark-block">
+          <div class="kv">Landmark <code>#${escapeHtml(lm.number)}</code> ·
+            <span class="badge badge-landmark">${escapeHtml(LANDMARK_GLYPH[lm.state] || "")} ${escapeHtml(lm.state)}</span>
+            ${lm.year ? ` · <code>${escapeHtml(lm.year)}</code>` : ""}</div>
+          <p>${escapeHtml(lm.outcome)}</p>
+          <p>Key names: ${escapeHtml(lm.by)}</p>
+        </div>`
+      : "";
+
+    let nextHtml;
+    if (SATISFIED.has(n.status)) {
+      nextHtml = `<p>Already ${escapeHtml(n.status)}.</p>`;
+    } else if (steps.length) {
+      nextHtml = chipRow(steps.map((s) => s.id), "");
+    } else if (isUnblocked(n, false)) {
+      nextHtml = "<p>All prerequisites are met. This node is ready to work on.</p>";
+    } else {
+      nextHtml = "<p>No unmet prerequisite is ready yet.</p>";
+    }
+
     inspectorEmpty.classList.add("hidden");
     inspectorDetail.classList.remove("hidden");
     inspectorDetail.innerHTML = `
       <h2>${escapeHtml(n.label)}</h2>
       <div class="kv">ID: <code>${escapeHtml(n.id)}</code></div>
+      <div class="kv">Tier: <code>${escapeHtml(tierTitle)}</code></div>
       <div class="kv">Field: <code>${escapeHtml(n.field)}</code> · Depth: <code>${escapeHtml(n.depth)}</code></div>
       <div class="kv">Status: <span class="badge badge-${escapeHtml(n.status)}">${escapeHtml(STATUS_LABEL[n.status] || n.status)}</span></div>
       ${n.gap_ref ? `<div class="kv">Gap Ref: <code>${escapeHtml(n.gap_ref)}</code></div>` : ""}
       ${n.evidence_ref ? `<div class="kv">Evidence: <code>${escapeHtml(n.evidence_ref)}</code></div>` : ""}
+      ${n.scoring === false ? '<p class="note">Index node: not counted in the leverage ranking.</p>' : ""}
+      ${landmarkHtml}
+      <h3>Prerequisites Met (${prog.done}/${prog.total} · ${prog.pct}%)</h3>
+      <div class="prog"><div class="prog-bar"><i style="width:${prog.pct}%"></i></div></div>
+      <h3>Learn Next (${steps.length})</h3>
+      ${nextHtml}
       <h3>Direct Prerequisites (AND)</h3>
       ${chipRow(n.requires_all || [], "None (root primitive)")}
       ${orHtml ? `<h3>Alternative Prerequisites (OR)</h3>${orHtml}` : ""}
@@ -216,15 +329,16 @@
     `;
   }
 
-  function drawEdges(visibleSet, upstreamSet, downstreamSet) {
+  function drawEdges(shownSet, upstreamSet, downstreamSet) {
     const stageRect = stageEl.getBoundingClientRect();
     const w = Math.max(stageEl.scrollWidth, stageRect.width);
     const h = Math.max(stageEl.scrollHeight, stageRect.height);
     edgeLayerEl.setAttribute("viewBox", `0 0 ${w} ${h}`);
     edgeLayerEl.innerHTML = "";
 
+    const focus = state.edgeMode === "focus";
     const coords = new Map();
-    for (const id of visibleSet) {
+    for (const id of shownSet) {
       const el = tierColumnsEl.querySelector(`[data-node-id="${id}"]`);
       if (!el) continue;
       const r = el.getBoundingClientRect();
@@ -269,8 +383,9 @@
       path.setAttribute("d", d);
       path.setAttribute("fill", "none");
 
+      // Focus mode keeps the dense map quiet until a node is selected.
       let stroke = "#475569";
-      let opacity = state.selectedId ? "0.14" : "0.55";
+      let opacity = state.selectedId ? (focus ? "0.05" : "0.14") : focus ? "0.2" : "0.55";
       let width = "1.5";
       if (kind === "or") {
         stroke = "#fbbf24";
@@ -307,73 +422,140 @@
       edgeLayerEl.appendChild(path);
     };
 
-    for (const id of visibleSet) {
+    for (const id of shownSet) {
       const n = byId.get(id);
       for (const pid of n.requires_all || []) {
-        if (visibleSet.has(pid)) addPath(pid, id, "and");
+        if (shownSet.has(pid)) addPath(pid, id, "and");
       }
       for (const grp of n.requires_any || []) {
         for (const pid of grp) {
-          if (visibleSet.has(pid)) addPath(pid, id, "or");
+          if (shownSet.has(pid)) addPath(pid, id, "or");
         }
       }
       if (state.showReinforces) {
         for (const rid of n.reinforces || []) {
-          if (visibleSet.has(rid)) addPath(id, rid, "reinforces");
+          if (shownSet.has(rid)) addPath(id, rid, "reinforces");
         }
       }
     }
   }
 
+  function sortKey(n) {
+    // Numbered landmarks first (H1..H23), then everything else in file order.
+    return n.landmark ? n.landmark.number : 1000 + order.get(n.id);
+  }
+
+  function toggleSelected(id) {
+    state.selectedId = state.selectedId === id ? null : id;
+    render();
+  }
+
   function render() {
     const visibleSet = computeVisibleSet();
+    const collapsedTierOf = (id) => state.collapsed.has(byId.get(id).tier);
+    const shownSet = new Set([...visibleSet].filter((id) => !collapsedTierOf(id)));
     const upstreamSet = state.selectedId ? getAncestors(state.selectedId) : new Set();
     const downstreamSet = state.selectedId ? getDescendants(state.selectedId) : new Set();
 
     const activeGapCount = [...visibleSet].filter((id) => byId.get(id).status === "active_gap").length;
     const horizonCount = [...visibleSet].filter((id) => byId.get(id).status === "horizon").length;
-    summaryBadge.textContent = `${visibleSet.size} / ${nodes.length} nodes · ${activeGapCount} gaps · ${horizonCount} horizon`;
+    summaryBadge.textContent = `${visibleSet.size} / ${nodes.length} nodes · ${TIERS.length} tiers · ${activeGapCount} gaps · ${horizonCount} horizon`;
+
+    const openCount = TIERS.filter((t) => !state.collapsed.has(t.key)).length;
+    tierColumnsEl.style.gridTemplateColumns = TIERS.map((t) =>
+      state.collapsed.has(t.key) ? COLUMN_COLLAPSED : COLUMN_OPEN
+    ).join(" ");
+    stageEl.style.minWidth = `${
+      openCount * COLUMN_OPEN_MIN + (TIERS.length - openCount) * 52 + (TIERS.length - 1) * COLUMN_GAP
+    }px`;
 
     tierColumnsEl.innerHTML = "";
     for (const tier of TIERS) {
+      const collapsed = state.collapsed.has(tier.key);
+      const tierNodes = nodes
+        .filter((n) => n.tier === tier.key && visibleSet.has(n.id))
+        .sort((a, b) => sortKey(a) - sortKey(b));
+      const metCount = tierNodes.filter((n) => SATISFIED.has(n.status)).length;
+
       const col = document.createElement("div");
-      col.className = "tier-col";
-      const header = document.createElement("div");
+      col.className = `tier-col${collapsed ? " is-collapsed" : ""}`;
+
+      const header = document.createElement("button");
+      header.type = "button";
       header.className = "tier-header";
-      header.textContent = tier.title;
+      header.setAttribute("aria-expanded", String(!collapsed));
+      header.title = tier.blurb || tier.title;
+      header.innerHTML = `
+        <span>${escapeHtml(tier.title)} (${tierNodes.length})</span>
+        <span class="tier-sub">${metCount} met</span>`;
+      header.addEventListener("click", () => {
+        if (state.collapsed.has(tier.key)) state.collapsed.delete(tier.key);
+        else state.collapsed.add(tier.key);
+        render();
+      });
       col.appendChild(header);
 
-      const tierNodes = nodes.filter((n) => n.tier === tier.key && visibleSet.has(n.id));
-      for (const n of tierNodes) {
-        const card = document.createElement("div");
-        card.className = `node-card status-${n.status}`;
-        card.dataset.nodeId = n.id;
+      if (!collapsed) {
+        for (const n of tierNodes) {
+          const card = document.createElement("div");
+          card.className = `node-card status-${n.status}`;
+          card.dataset.nodeId = n.id;
+          card.tabIndex = 0;
+          card.setAttribute("role", "button");
+          card.setAttribute("aria-pressed", String(n.id === state.selectedId));
 
-        if (state.selectedId) {
-          if (n.id === state.selectedId) card.classList.add("is-selected");
-          else if (upstreamSet.has(n.id)) card.classList.add("is-upstream");
-          else if (downstreamSet.has(n.id)) card.classList.add("is-downstream");
-          else card.classList.add("is-dimmed");
+          if (state.selectedId) {
+            if (n.id === state.selectedId) card.classList.add("is-selected");
+            else if (upstreamSet.has(n.id)) card.classList.add("is-upstream");
+            else if (downstreamSet.has(n.id)) card.classList.add("is-downstream");
+            else card.classList.add("is-dimmed");
+          }
+
+          const prog = progress(n.id);
+          const progHtml =
+            prog.total && !SATISFIED.has(n.status)
+              ? `<div class="prog" title="Transitive prerequisites that are pass/resolved">
+                  <span>${prog.done}/${prog.total} prereqs</span>
+                  <div class="prog-bar"><i style="width:${prog.pct}%"></i></div>
+                </div>`
+              : "";
+          const lmBadge = n.landmark
+            ? `<span class="badge badge-landmark">${escapeHtml(LANDMARK_GLYPH[n.landmark.state] || "")} ${escapeHtml(n.landmark.state)}</span>`
+            : "";
+
+          card.innerHTML = `
+            <div class="node-title">${escapeHtml(n.label)}</div>
+            <div class="node-meta">
+              <span class="badge badge-${escapeHtml(n.status)}">${escapeHtml(STATUS_LABEL[n.status] || n.status)}</span>
+              <span class="badge">${escapeHtml(n.depth)}</span>
+              ${lmBadge}
+            </div>
+            ${progHtml}
+          `;
+          card.addEventListener("click", () => toggleSelected(n.id));
+          card.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              toggleSelected(n.id);
+            }
+          });
+          col.appendChild(card);
         }
-
-        card.innerHTML = `
-          <div class="node-title">${escapeHtml(n.label)}</div>
-          <div class="node-meta">
-            <span class="badge badge-${escapeHtml(n.status)}">${escapeHtml(STATUS_LABEL[n.status] || n.status)}</span>
-            <span class="badge">${escapeHtml(n.depth)}</span>
-          </div>
-        `;
-        card.addEventListener("click", () => {
-          state.selectedId = state.selectedId === n.id ? null : n.id;
-          render();
-        });
-        col.appendChild(card);
       }
       tierColumnsEl.appendChild(col);
     }
 
     renderInspector(visibleSet);
-    requestAnimationFrame(() => drawEdges(visibleSet, upstreamSet, downstreamSet));
+    requestAnimationFrame(() => drawEdges(shownSet, upstreamSet, downstreamSet));
+  }
+
+  function syncControls() {
+    horizonSelect.value = state.horizon;
+    collectionSelect.value = state.collection;
+    statusSelect.value = state.status;
+    searchInput.value = state.search;
+    edgeModeSelect.value = state.edgeMode;
+    showReinforcesEl.checked = state.showReinforces;
   }
 
   document.body.addEventListener("click", (e) => {
@@ -382,18 +564,47 @@
     const id = btn.dataset.jump;
     if (!byId.has(id)) return;
     state.horizon = "all";
+    state.collection = "all";
     state.status = "all";
     state.search = "";
-    horizonSelect.value = "all";
-    statusSelect.value = "all";
-    searchInput.value = "";
+    state.collapsed.delete(byId.get(id).tier);
     state.selectedId = id;
+    syncControls();
     render();
     tierColumnsEl.querySelector(`[data-node-id="${id}"]`)?.scrollIntoView({ behavior: "smooth", block: "center", inline: "center" });
   });
 
+  // With many tier columns the target column can sit off-screen, so bring it into view.
+  function scrollToNode(id) {
+    requestAnimationFrame(() =>
+      tierColumnsEl
+        .querySelector(`[data-node-id="${id}"]`)
+        ?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" })
+    );
+  }
+
   horizonSelect.addEventListener("change", (e) => {
     state.horizon = e.target.value;
+    if (state.horizon !== "all") {
+      state.collection = "all";
+      state.collapsed.delete(byId.get(state.horizon)?.tier);
+    }
+    syncControls();
+    render();
+    if (state.horizon !== "all") scrollToNode(state.horizon);
+  });
+  collectionSelect.addEventListener("change", (e) => {
+    state.collection = e.target.value;
+    if (state.collection !== "all") {
+      state.horizon = "all";
+      const first = membersOf(state.collection)[0];
+      if (first) state.collapsed.delete(first.tier);
+      syncControls();
+      render();
+      if (first) scrollToNode(first.id);
+      return;
+    }
+    syncControls();
     render();
   });
   statusSelect.addEventListener("change", (e) => {
@@ -404,24 +615,29 @@
     state.search = e.target.value;
     render();
   });
+  edgeModeSelect.addEventListener("change", (e) => {
+    state.edgeMode = e.target.value;
+    render();
+  });
   showReinforcesEl.addEventListener("change", (e) => {
     state.showReinforces = e.target.checked;
     render();
   });
   resetBtn.addEventListener("click", () => {
     state.horizon = "all";
+    state.collection = "all";
     state.status = "all";
     state.search = "";
     state.showReinforces = true;
+    state.edgeMode = "focus";
     state.selectedId = null;
-    horizonSelect.value = "all";
-    statusSelect.value = "all";
-    searchInput.value = "";
-    showReinforcesEl.checked = true;
+    state.collapsed.clear();
+    syncControls();
     render();
   });
 
   window.addEventListener("resize", () => render());
   renderFrontierQuick();
+  syncControls();
   render();
 })();

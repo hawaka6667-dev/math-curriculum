@@ -14,9 +14,15 @@
     </div>
     <div class="controls">
       <label class="control">
-        <span>Horizon</span>
+        <span>Goal</span>
         <select id="horizon-select">
-          <option value="all">All Horizons (Full Map)</option>
+          <option value="all">All goals (full map)</option>
+        </select>
+      </label>
+      <label class="control">
+        <span>Collection</span>
+        <select id="collection-select">
+          <option value="all">All nodes</option>
         </select>
       </label>
       <label class="control">
@@ -33,6 +39,13 @@
         <span>Search</span>
         <input id="search-input" type="search" placeholder="Filter label or field..." />
       </label>
+      <label class="control">
+        <span>Edges</span>
+        <select id="edge-mode-select">
+          <option value="focus">Focus on selection</option>
+          <option value="all">Show all</option>
+        </select>
+      </label>
       <label class="toggle">
         <input id="show-reinforces" type="checkbox" checked />
         <span>Reinforces arcs</span>
@@ -48,11 +61,23 @@
         <span class="leg"><i class="dot st-improving"></i>Improving</span>
         <span class="leg"><i class="dot st-active_gap"></i>Active Gap</span>
         <span class="leg"><i class="dot st-horizon"></i>Horizon</span>
-        <span class="leg"><i class="dot st-target"></i>Target / Long Horizon</span>
+        <span class="leg"><i class="dot st-target"></i>Target</span>
+        <span class="leg"><i class="dot st-long_horizon"></i>Long Horizon</span>
         <span class="leg-sep">|</span>
         <span class="leg"><span class="line-solid"></span>AND prereq</span>
         <span class="leg"><span class="line-or"></span>OR prereq</span>
         <span class="leg"><span class="line-reinf"></span>Reinforces (non-DAG)</span>
+      </div>
+      <div class="legend-bar legend-bar-sub">
+        <span class="leg-title">Landmark state</span>
+        <span class="leg"><b class="glyph">✓</b>solved</span>
+        <span class="leg"><b class="glyph">⊥</b>independent</span>
+        <span class="leg"><b class="glyph">½</b>partial</span>
+        <span class="leg"><b class="glyph">○</b>open</span>
+        <span class="leg"><b class="glyph">~</b>vague</span>
+        <span class="leg-sep">|</span>
+        <span class="leg-title">Tier columns</span>
+        <span class="leg">click a column header to collapse it</span>
       </div>
       <div id="graph-scroll" class="graph-scroll">
         <div id="graph-stage" class="graph-stage">

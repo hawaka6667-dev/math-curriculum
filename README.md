@@ -15,13 +15,14 @@ A lightweight local workspace for daily mathematical practice, paper-reading pre
 
 - `profile/preferences.md`: interaction and presentation preferences
 - `training/concept-gaps.md`: evidence-based persistent gaps
-- `training/gap-graph.json`: canonical typed dependency graph (`AND/OR` prerequisites, depth tiers, reinforcement links)
+- `training/gap-graph.json`: canonical typed dependency graph (`AND/OR` prerequisites, a data-driven `tiers` ladder L0–L8, `collections` such as Hilbert's 23 problems, reinforcement links)
 - `training/gap-dag.md`: auto-generated compact `gap-flow` frontier & blocker tables
 - `training/review-queue.md`: concepts scheduled for later review
 - `training/daily/`: optional concise daily records
 - `notes/terminology.md`: mathematical vocabulary encountered during training
 - `notes/notation.md`: LaTeX font and symbol conventions for reading papers
-- `scripts/validate_dag.py`: zero-dep DAG cycle, sync-integrity, and frontier calculator (`python scripts/validate_dag.py --sync`)
+- `notes/hilbert-23.md`: auto-generated readiness table and outcomes for Hilbert's 23 problems (do not edit by hand)
+- `scripts/validate_dag.py`: zero-dep DAG cycle, tier-order, sync-integrity, and frontier calculator (`python scripts/validate_dag.py --sync`)
 - `artifacts/`: self-contained interactive demos and tools (including `artifacts/gap-explorer/` for visual DAG navigation)
 
 ## Recommended Session Start

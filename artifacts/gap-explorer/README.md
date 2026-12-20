@@ -9,3 +9,13 @@ Interactive dependency-graph explorer for `training/gap-graph.json`.
    python scripts/validate_dag.py --sync
    ```
 2. Open `artifacts/gap-explorer/index.html` directly in any browser (`file://` works offline with no server required).
+
+## What the map shows
+
+- **Tier columns** come from the `tiers` array in `gap-graph.json` (currently nine: L0 Primitives to L8 Grand Challenges). Add or reorder a layer by editing that array; no code change is needed. Click a column header to collapse it.
+- **Goal** filter: pick a target, grand challenge, or any Hilbert problem to see only its prerequisites.
+- **Collection** filter: show a whole collection (for example Hilbert's 23 problems) together with everything it depends on.
+- **Prerequisite progress** on each card is the share of transitive prerequisites that are `pass` or `resolved`.
+- **Inspector** lists *Learn Next*: unmet prerequisites whose own prerequisites are all met.
+- **Edges**: `Focus on selection` keeps the dense map quiet until a node is selected; `Show all` draws everything.
+- **Landmark state** (`solved`, `independent`, `partial`, `open`, `vague`) is the historical status of a famous problem. It is separate from your own training status.

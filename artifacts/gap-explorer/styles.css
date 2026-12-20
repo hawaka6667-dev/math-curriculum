@@ -161,6 +161,24 @@ body {
 .st-active_gap { background: var(--amber); }
 .st-horizon { background: var(--slate); }
 .st-target { background: var(--violet); }
+.st-long_horizon { background: var(--rose); }
+
+.legend-bar-sub {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+.leg-title {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.glyph {
+  display: inline-block;
+  min-width: 1em;
+  text-align: center;
+  color: var(--text);
+}
 
 .graph-scroll {
   flex: 1;
@@ -170,7 +188,7 @@ body {
 
 .graph-stage {
   position: relative;
-  min-width: 1120px;
+  min-width: 1120px; /* overridden from JS by the number of open tier columns */
 }
 
 .edge-layer {
@@ -182,12 +200,13 @@ body {
   z-index: 1;
 }
 
+/* Column widths are set from JS (one column per entry of `tiers`). */
 .tier-columns {
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: repeat(5, minmax(195px, 1fr));
-  gap: 36px;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 32px;
   align-items: start;
 }
 
@@ -195,16 +214,52 @@ body {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  min-width: 0;
 }
 
 .tier-header {
+  position: sticky;
+  top: -16px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  font: inherit;
   font-size: 11px;
   font-weight: 700;
+  text-align: left;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--muted);
-  padding: 4px 2px;
+  background: var(--bg);
+  padding: 6px 2px 5px;
+  border: 0;
   border-bottom: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.tier-header:hover {
+  color: var(--text);
+}
+
+.tier-header .tier-sub {
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 11px;
+}
+
+.tier-col.is-collapsed .tier-header {
+  writing-mode: vertical-rl;
+  align-items: flex-start;
+  min-height: 150px;
+  padding: 8px 4px;
+}
+
+.tier-col.is-collapsed .tier-header .tier-sub {
+  display: none;
 }
 
 .node-card {
@@ -220,6 +275,58 @@ body {
 .node-card:hover {
   border-color: var(--cyan);
   transform: translateY(-1px);
+}
+
+.node-card:focus-visible,
+.tier-header:focus-visible,
+.chip:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+.prog {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.prog-bar {
+  flex: 1;
+  height: 3px;
+  background: var(--surface-2);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.prog-bar i {
+  display: block;
+  height: 100%;
+  background: var(--slate);
+}
+
+.badge-landmark {
+  color: var(--text);
+}
+
+.landmark-block {
+  margin: 10px 0 4px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface-2);
+}
+
+.landmark-block p {
+  margin: 6px 0 0;
+}
+
+.note {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 8px 0 0;
 }
 
 .node-card.status-pass,

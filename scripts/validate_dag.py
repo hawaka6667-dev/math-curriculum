@@ -18,7 +18,12 @@ VALID_STATUSES = {
     "target",
     "long_horizon",
 }
-VALID_TIERS = {"primitive", "core", "bridge", "target", "long_horizon"}
+# Fallback ladder for graph files that predate the data-driven `tiers` array.
+LEGACY_TIERS = [
+    {"key": key, "title": key.replace("_", " ").title(), "blurb": ""}
+    for key in ("primitive", "core", "bridge", "target", "long_horizon")
+]
+VALID_LANDMARK_STATES = {"solved", "partial", "open", "vague", "independent"}
 VALID_DEPTHS = {"exposure", "reading", "operational", "proof"}
 SATISFIED_STATUSES = {"pass", "resolved"}
 
@@ -76,10 +81,67 @@ def check_review_queue_hygiene(md_text: str) -> list[str]:
     return warnings
 
 
-def validate_graph(nodes: list[dict]) -> tuple[dict[str, dict], list[str]]:
-    """Validate schema fields, edge references, and strict DAG acyclicity."""
+def validate_tiers(tiers: list[dict]) -> list[str]:
+    """Validate the ordered `tiers` ladder (column order of the explorer)."""
+    errors: list[str] = []
+    if not isinstance(tiers, list) or not tiers:
+        return ["'tiers' must be a non-empty list"]
+    seen: set[str] = set()
+    for tier in tiers:
+        key, title = tier.get("key"), tier.get("title")
+        if not isinstance(key, str) or not key or not isinstance(title, str) or not title:
+            errors.append(f"tier entry needs non-empty 'key' and 'title': {tier}")
+        elif key in seen:
+            errors.append(f"duplicate tier key '{key}'")
+        else:
+            seen.add(key)
+    return errors
+
+
+def validate_collections(by_id: dict[str, dict], collections: list[dict]) -> list[str]:
+    """Check collection membership and landmark numbering (e.g. Hilbert's 23 problems)."""
+    errors: list[str] = []
+    keys = {c.get("key") for c in collections}
+    for coll in collections:
+        key = coll.get("key")
+        umbrella = coll.get("umbrella")
+        if umbrella and umbrella not in by_id:
+            errors.append(f"collection '{key}': unknown umbrella node '{umbrella}'")
+        numbers: list[int] = []
+        for nid, node in by_id.items():
+            lm = node.get("landmark")
+            if node.get("collection") != key or not lm:
+                continue
+            number = lm.get("number")
+            if not isinstance(number, int):
+                errors.append(f"{nid}: landmark.number must be an integer")
+                continue
+            numbers.append(number)
+            if lm.get("state") not in VALID_LANDMARK_STATES:
+                errors.append(f"{nid}: invalid landmark.state '{lm.get('state')}'")
+            if lm.get("year") is not None and not isinstance(lm.get("year"), int):
+                errors.append(f"{nid}: landmark.year must be an integer or null")
+            for field in ("by", "outcome"):
+                if not isinstance(lm.get(field), str) or not lm[field].strip():
+                    errors.append(f"{nid}: landmark.{field} must be a non-empty string")
+        size = coll.get("size")
+        if size is not None and sorted(numbers) != list(range(1, size + 1)):
+            errors.append(f"collection '{key}': landmark numbers must be exactly 1..{size}, got {sorted(numbers)}")
+    for nid, node in by_id.items():
+        if node.get("collection") is not None and node["collection"] not in keys:
+            errors.append(f"{nid}: unknown collection '{node['collection']}'")
+    return errors
+
+
+def validate_graph(
+    nodes: list[dict], tiers: list[dict] | None = None
+) -> tuple[dict[str, dict], list[str]]:
+    """Validate schema fields, edge references, tier order, and strict DAG acyclicity."""
     errors: list[str] = []
     by_id: dict[str, dict] = {}
+    tiers = tiers or LEGACY_TIERS
+    errors.extend(validate_tiers(tiers))
+    tier_index = {t.get("key"): i for i, t in enumerate(tiers)}
 
     for node in nodes:
         nid = node.get("id", "")
@@ -93,7 +155,7 @@ def validate_graph(nodes: list[dict]) -> tuple[dict[str, dict], list[str]]:
             errors.append(f"{nid}: missing or empty 'field'")
         if node.get("status") not in VALID_STATUSES:
             errors.append(f"{nid}: invalid status '{node.get('status')}'")
-        if node.get("tier") not in VALID_TIERS:
+        if node.get("tier") not in tier_index:
             errors.append(f"{nid}: invalid tier '{node.get('tier')}'")
         if node.get("depth") not in VALID_DEPTHS:
             errors.append(f"{nid}: invalid depth '{node.get('depth')}'")
@@ -112,6 +174,13 @@ def validate_graph(nodes: list[dict]) -> tuple[dict[str, dict], list[str]]:
             else:
                 children[pid].append(nid)
                 indegree[nid] += 1
+                # A node may not sit on an earlier tier than any of its prerequisites.
+                p_tier, n_tier = by_id[pid].get("tier"), node.get("tier")
+                if p_tier in tier_index and n_tier in tier_index and tier_index[p_tier] > tier_index[n_tier]:
+                    errors.append(
+                        f"{nid} (tier '{n_tier}') requires '{pid}' on a later tier '{p_tier}'; "
+                        f"move one of them so prerequisites never sit to the right"
+                    )
         for rid in node.get("reinforces", []):
             if rid not in by_id:
                 errors.append(f"{nid}: unknown reinforces target '{rid}'")
@@ -206,7 +275,8 @@ def compute_downstream_targets(by_id: dict[str, dict]) -> dict[str, list[str]]:
             if cur in seen:
                 continue
             seen.add(cur)
-            if by_id[cur]["status"] in {"target", "long_horizon"}:
+            # `"scoring": false` keeps index/umbrella nodes out of the leverage ranking.
+            if by_id[cur]["status"] in {"target", "long_horizon"} and by_id[cur].get("scoring", True):
                 targets.append(cur)
             q.extend(children[cur])
         impact[nid] = sorted(targets)
@@ -266,6 +336,77 @@ def render_gap_dag_md(by_id: dict[str, dict]) -> str:
     return "\n".join(lines)
 
 
+def collect_ancestors(by_id: dict[str, dict], nid: str) -> set[str]:
+    """All transitive prerequisites (AND and OR members) of a node."""
+    seen: set[str] = set()
+    stack = [nid]
+    while stack:
+        node = by_id[stack.pop()]
+        parents = list(node.get("requires_all", []))
+        for group in node.get("requires_any", []):
+            parents.extend(group)
+        for pid in parents:
+            if pid not in seen:
+                seen.add(pid)
+                stack.append(pid)
+    return seen
+
+
+def render_collection_md(coll: dict, by_id: dict[str, dict]) -> str:
+    """Render a landmark collection (e.g. Hilbert's 23 problems) with live readiness figures."""
+    members = sorted(
+        (n for n in by_id.values() if n.get("collection") == coll["key"] and n.get("landmark")),
+        key=lambda n: n["landmark"]["number"],
+    )
+    lines = [
+        f"# {coll['title']}",
+        "",
+        f"> Auto-generated from `training/gap-graph.json` by `scripts/validate_dag.py --sync`; do not edit by hand. "
+        f"Each problem is a `reading`-depth node on the landmark tier (umbrella: `{coll.get('umbrella', 'none')}`).",
+        "",
+        "*Readiness* = share of a problem's transitive prerequisites currently `pass`/`resolved`. "
+        "*Next* lists unmet prerequisites whose own prerequisites are all met, i.e. what to learn next on the way there.",
+        "",
+        "## Readiness",
+        "",
+        "| # | Problem | Historical state | Readiness | Next |",
+        "| --- | --- | --- | --- | --- |",
+    ]
+    for n in members:
+        lm = n["landmark"]
+        ups = collect_ancestors(by_id, n["id"])
+        done = sum(1 for p in ups if by_id[p]["status"] in SATISFIED_STATUSES)
+        pct = round(100 * done / len(ups)) if ups else 100
+        frontier = sorted(
+            p for p in ups if by_id[p]["status"] not in SATISFIED_STATUSES and is_node_unblocked(by_id[p], by_id, False)
+        )
+        nxt = ", ".join(f"`{p}`" for p in frontier[:4]) + (" …" if len(frontier) > 4 else "")
+        if not frontier:
+            nxt = "ready to read" if is_node_unblocked(n, by_id, False) else "—"
+        label = escape_md_cell(n["label"])
+        lines.append(f"| {lm['number']} | {label} | {lm['state']} | {done}/{len(ups)} ({pct}%) | {nxt} |")
+
+    lines.extend(["", "## Outcomes", ""])
+    for n in members:
+        lm = n["landmark"]
+        when = f" ({lm['year']})" if lm.get("year") else ""
+        lines.append(f"- **H{lm['number']}**{when} — {lm['outcome']} *Key names: {lm['by']}.*")
+    lines.extend(
+        [
+            "",
+            "## Historical state legend",
+            "",
+            "- `solved` — settled under the standard reading of the problem (the answer may be negative).",
+            "- `independent` — shown to be neither provable nor refutable from the standard axioms.",
+            "- `partial` — a major case is settled; the general problem is not.",
+            "- `open` — unsolved.",
+            "- `vague` — too loosely posed, or programmatic, to call solved.",
+            "",
+        ]
+    )
+    return "\n".join(lines)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Validate gap-graph.json and optionally sync training/gap-dag.md.")
     parser.add_argument("--sync", action="store_true", help="Regenerate training/gap-dag.md after validation.")
@@ -278,7 +419,9 @@ def main() -> int:
     dag_md_path = root / "training" / "gap-dag.md"
 
     graph = json.loads(graph_path.read_text(encoding="utf-8"))
-    by_id, schema_errors = validate_graph(graph["nodes"])
+    by_id, schema_errors = validate_graph(graph["nodes"], graph.get("tiers"))
+    collections = graph.get("collections", [])
+    schema_errors += validate_collections(by_id, collections)
     gaps_by_sec = parse_concept_gaps(gaps_path.read_text(encoding="utf-8"))
     sync_errors = validate_sync(by_id, gaps_by_sec)
     queue_warnings = check_review_queue_hygiene(queue_path.read_text(encoding="utf-8"))
@@ -302,6 +445,10 @@ def main() -> int:
         explorer_data_path.write_text(js_payload, encoding="utf-8")
         print(f"SYNCED: {dag_md_path}")
         print(f"SYNCED: {explorer_data_path}")
+        for coll in collections:
+            coll_path = root / "notes" / f"{coll['key'].replace('_', '-')}.md"
+            coll_path.write_text(render_collection_md(coll, by_id), encoding="utf-8")
+            print(f"SYNCED: {coll_path}")
 
     return 0
 
