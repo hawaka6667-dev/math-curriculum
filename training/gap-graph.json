@@ -694,6 +694,18 @@
       "reinforces": ["plane_geom", "sigma_algebra_prob"]
     },
     {
+      "id": "kakeya_conjecture",
+      "label": "Kakeya Set Conjecture (Besicovitch Sets, Hausdorff Dimension, 1917/2025 R^3)",
+      "field": "Harmonic Analysis / Geometric Measure Theory",
+      "tier": "graduate",
+      "depth": "reading",
+      "status": "horizon",
+      "requires_all": ["metric_compactness", "sigma_algebra_prob"],
+      "requires_any": [],
+      "reinforces": ["fourier_analysis"],
+      "pitfall": "Popular: 'a needle can be turned around in almost zero area, so the problem is trivial or false'. Standard: Besicovitch sets (a unit segment in every direction) can have Lebesgue measure zero; the conjecture says they still have Hausdorff dimension n in R^n. Known for n=2 (Davies, 1971) and n=3 (Wang-Zahl, 2025); open for n>=4."
+    },
+    {
       "id": "general_relativity",
       "label": "General Relativity (Metrics, Curvature & Einstein Equations)",
       "field": "Mathematical Physics / Differential Geometry",
