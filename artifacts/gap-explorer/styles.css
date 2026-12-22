@@ -580,3 +580,12 @@ body.is-inspector-collapsed .float-right {
     max-height: 62vh;
   }
 }
+
+/* Problem materials panel */
+.materials-panel { position: fixed; inset: 0; z-index: 50; background: var(--bg); overflow: auto; padding: 16px; }
+.materials-panel.hidden { display: none; }
+.materials-head { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+#materials-packs { display: flex; flex-wrap: wrap; gap: 10px; flex: 1; }
+.materials-panel table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.materials-panel th, .materials-panel td { border-bottom: 1px solid var(--border); padding: 6px; text-align: left; vertical-align: top; }
+.chip-stale { color: var(--muted); text-decoration: line-through; }

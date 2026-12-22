@@ -10,7 +10,7 @@
   <header class="topbar">
     <div class="title-wrap">
       <h1>Gap Dependency Explorer</h1>
-      <span id="version-badge" class="badge badge-muted" title="Semantic version (artifacts/README.md)">v1.4.0</span>
+      <span id="version-badge" class="badge badge-muted" title="Semantic version (artifacts/README.md)">v2.0.0</span>
       <span id="summary-badge" class="badge badge-muted">Loading...</span>
     </div>
     <div class="controls">
@@ -18,12 +18,6 @@
         <span>Goal</span>
         <select id="horizon-select">
           <option value="all">All goals (full map)</option>
-        </select>
-      </label>
-      <label class="control">
-        <span>Collection</span>
-        <select id="collection-select">
-          <option value="all">All nodes</option>
         </select>
       </label>
       <label class="control">
@@ -51,6 +45,7 @@
         <input id="show-reinforces" type="checkbox" checked />
         <span>Reinforces arcs</span>
       </label>
+      <button id="materials-btn" type="button" class="btn">Problems</button>
       <button id="reset-btn" type="button" class="btn">Reset</button>
       <button id="toggle-top-btn" type="button" class="btn btn-icon" title="Collapse top bar & legends (shortcut: [)" aria-expanded="true">▲</button>
       <button id="toggle-inspector-btn" type="button" class="btn btn-icon" title="Collapse right inspector panel (shortcut: ])" aria-expanded="true">▶</button>
@@ -65,20 +60,12 @@
         <span class="leg"><i class="dot st-active_gap"></i>Active Gap</span>
         <span class="leg"><i class="dot st-horizon"></i>Horizon</span>
         <span class="leg"><i class="dot st-target"></i>Target</span>
-        <span class="leg"><i class="dot st-long_horizon"></i>Long Horizon</span>
         <span class="leg-sep">|</span>
         <span class="leg"><span class="line-solid"></span>AND prereq</span>
         <span class="leg"><span class="line-or"></span>OR prereq</span>
         <span class="leg"><span class="line-reinf"></span>Reinforces (non-DAG)</span>
       </div>
       <div class="legend-bar legend-bar-sub">
-        <span class="leg-title">Landmark state</span>
-        <span class="leg"><b class="glyph">✓</b>solved</span>
-        <span class="leg"><b class="glyph">⊥</b>independent</span>
-        <span class="leg"><b class="glyph">½</b>partial</span>
-        <span class="leg"><b class="glyph">○</b>open</span>
-        <span class="leg"><b class="glyph">~</b>vague</span>
-        <span class="leg-sep">|</span>
         <span class="leg-title">Tier columns</span>
         <span class="leg">click a column header to collapse it</span>
       </div>
@@ -109,6 +96,12 @@
   </main>
 
   <script src="graph-data.js"></script>
+  <section id="materials-panel" class="materials-panel hidden" aria-label="Problem materials">
+    <div class="materials-head"><strong>Problems</strong><div id="materials-packs"></div><button id="materials-close" type="button" class="btn">Close</button></div>
+    <div id="materials-body"><p>Tick a pack to load it.</p></div>
+  </section>
+
   <script src="app.js"></script>
+  <script src="materials-view.js"></script>
 </body>
 </html>

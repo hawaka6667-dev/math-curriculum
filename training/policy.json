@@ -12,7 +12,7 @@
     "2": {
       "name": "Closure (efficient gap solving)",
       "status": "postponed",
-      "goal": "Close logged gaps with the fewest sessions, highest downstream reach first.",
+      "goal": "Close logged gaps with the fewest sessions, highest foundational need first.",
       "notes": "Not started. Design is intentionally frozen until Phase 1 exits."
     }
   },
@@ -20,9 +20,9 @@
     "items_per_set": 4,
     "max_per_field": 1,
     "avoid_fields_of_last_set": true,
-    "exclude_statuses": ["target", "long_horizon", "pass", "resolved"],
+    "exclude_statuses": ["target", "pass", "resolved"],
     "phase1_statuses": ["horizon"],
-    "weights": {"downstream_reach": 1.0, "prereqs_exposed": 3.0}
+    "weights": {"foundational_need": 3.0, "prereqs_exposed": 3.0, "interest": 2.0}
   },
   "probe_kinds": {
     "read": "Quote a statement in canonical wording (definition or theorem). Ask: hypotheses, conclusion, quantifier structure, and what breaks if one hypothesis is dropped.",

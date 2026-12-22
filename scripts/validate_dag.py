@@ -16,14 +16,12 @@ VALID_STATUSES = {
     "active_gap",
     "horizon",
     "target",
-    "long_horizon",
 }
 # Fallback ladder for graph files that predate the data-driven `tiers` array.
 LEGACY_TIERS = [
     {"key": key, "title": key.replace("_", " ").title(), "blurb": ""}
     for key in ("primitive", "core", "bridge", "target", "long_horizon")
 ]
-VALID_LANDMARK_STATES = {"solved", "partial", "open", "vague", "independent"}
 VALID_DEPTHS = {"exposure", "reading", "operational", "proof"}
 SATISFIED_STATUSES = {"pass", "resolved"}
 
@@ -34,7 +32,6 @@ STATUS_TAG = {
     "active_gap": "ACTIVE GAP",
     "horizon": "HORIZON",
     "target": "TARGET",
-    "long_horizon": "LONG HORIZON",
 }
 
 
@@ -95,55 +92,6 @@ def validate_tiers(tiers: list[dict]) -> list[str]:
             errors.append(f"duplicate tier key '{key}'")
         else:
             seen.add(key)
-    return errors
-
-
-def node_memberships(node: dict) -> list[tuple[str, int]]:
-    """Return all (collection_key, number) memberships from primary collection and optional also_in."""
-    items: list[tuple[str, int]] = []
-    lm = node.get("landmark")
-    if node.get("collection") and lm and isinstance(lm.get("number"), int):
-        items.append((node["collection"], lm["number"]))
-    for extra in node.get("also_in", []):
-        if isinstance(extra, dict) and extra.get("collection") and isinstance(extra.get("number"), int):
-            items.append((extra["collection"], extra["number"]))
-    return items
-
-
-def validate_collections(by_id: dict[str, dict], collections: list[dict]) -> list[str]:
-    """Check collection membership and landmark numbering across primary + also_in memberships."""
-    errors: list[str] = []
-    keys = {c.get("key") for c in collections}
-    for nid, node in by_id.items():
-        if node.get("collection") is not None and node["collection"] not in keys:
-            errors.append(f"{nid}: unknown collection '{node['collection']}'")
-        lm = node.get("landmark")
-        if lm:
-            if not isinstance(lm.get("number"), int):
-                errors.append(f"{nid}: landmark.number must be an integer")
-            if lm.get("state") not in VALID_LANDMARK_STATES:
-                errors.append(f"{nid}: invalid landmark.state '{lm.get('state')}'")
-            if lm.get("year") is not None and not isinstance(lm.get("year"), int):
-                errors.append(f"{nid}: landmark.year must be an integer or null")
-            for field in ("by", "outcome"):
-                if not isinstance(lm.get(field), str) or not lm[field].strip():
-                    errors.append(f"{nid}: landmark.{field} must be a non-empty string")
-        for extra in node.get("also_in", []):
-            if not isinstance(extra, dict) or extra.get("collection") not in keys:
-                errors.append(f"{nid}: invalid also_in collection '{extra}'")
-            elif not isinstance(extra.get("number"), int):
-                errors.append(f"{nid}: also_in.number must be an integer")
-            if not lm:
-                errors.append(f"{nid}: also_in requires 'landmark' metadata on the canonical node")
-    for coll in collections:
-        key = coll.get("key")
-        umbrella = coll.get("umbrella")
-        if umbrella and umbrella not in by_id:
-            errors.append(f"collection '{key}': unknown umbrella node '{umbrella}'")
-        numbers = [num for node in by_id.values() for ckey, num in node_memberships(node) if ckey == key]
-        size = coll.get("size")
-        if size is not None and sorted(numbers) != list(range(1, size + 1)):
-            errors.append(f"collection '{key}': landmark numbers must be exactly 1..{size}, got {sorted(numbers)}")
     return errors
 
 
@@ -269,8 +217,8 @@ def is_node_unblocked(node: dict, by_id: dict[str, dict], allow_improving: bool 
     return True
 
 
-def compute_downstream_targets(by_id: dict[str, dict]) -> dict[str, list[str]]:
-    """Map each node to reachable target/long_horizon nodes along prerequisite edges."""
+def compute_dependents(by_id: dict[str, dict]) -> dict[str, list[str]]:
+    """Map each node to every system node that transitively requires it (foundational need)."""
     children: dict[str, list[str]] = defaultdict(list)
     for nid, node in by_id.items():
         for p in node.get("requires_all", []):
@@ -283,17 +231,12 @@ def compute_downstream_targets(by_id: dict[str, dict]) -> dict[str, list[str]]:
     for nid in by_id:
         seen: set[str] = set()
         q = deque(children[nid])
-        targets: list[str] = []
         while q:
             cur = q.popleft()
-            if cur in seen:
-                continue
-            seen.add(cur)
-            # `"scoring": false` keeps index/umbrella nodes out of the leverage ranking.
-            if by_id[cur]["status"] in {"target", "long_horizon"} and by_id[cur].get("scoring", True):
-                targets.append(cur)
-            q.extend(children[cur])
-        impact[nid] = sorted(targets)
+            if cur not in seen:
+                seen.add(cur)
+                q.extend(children[cur])
+        impact[nid] = sorted(seen)
     return impact
 
 
@@ -316,7 +259,7 @@ def render_gap_dag_md(by_id: dict[str, dict]) -> str:
         and is_node_unblocked(n, by_id, True)
     ]
     active_ready = [n for n in by_id.values() if n["status"] == "active_gap" and is_node_unblocked(n, by_id, False)]
-    impact = compute_downstream_targets(by_id)
+    impact = compute_dependents(by_id)
 
     lines.extend(["## Computed `gap-flow` Frontier", ""])
     lines.append("### Unblocked `HORIZON` Nodes (Ready for Broad Scan)")
@@ -331,14 +274,13 @@ def render_gap_dag_md(by_id: dict[str, dict]) -> str:
 
     lines.extend(["", "### Unblocked `ACTIVE GAP` Leaves (Ready for Direct Backfill)"])
     for n in active_ready:
-        downstream = ", ".join(impact[n["id"]]) or "none"
-        lines.append(f"- `{n['id']}` — {n['label']} $\\to$ downstream horizons: `{downstream}`")
+        lines.append(f"- `{n['id']}` — {n['label']} $\\to$ {len(impact[n['id']])} dependents")
 
-    lines.extend(["", "### Highest-Leverage Blockers (Ranked by Target Horizon Reach)", "", "| Blocker Node | Status | Downstream Targets Reached |", "| --- | --- | --- |"])
+    lines.extend(["", "### Foundational Blockers (Ranked by Number of Dependent Concepts)", "", "| Blocker Node | Status | Dependents |", "| --- | --- | --- |"])
     blockers = [n for n in by_id.values() if n["status"] in {"active_gap", "improving"} and impact[n["id"]]]
     blockers.sort(key=lambda n: (-len(impact[n["id"]]), n["id"]))
     for n in blockers:
-        lines.append(f"| `{n['id']}` ({escape_md_cell(n['label'])}) | `{n['status']}` | {', '.join(impact[n['id']])} |")
+        lines.append(f"| `{n['id']}` ({escape_md_cell(n['label'])}) | `{n['status']}` | {len(impact[n['id']])} |")
 
     # Reinforcement Loops
     lines.extend(["", "## Reinforcement Loops (Non-DAG Backward Insights)", "", "| Source Concept | Reinforces |", "| --- | --- |"])
@@ -347,83 +289,6 @@ def render_gap_dag_md(by_id: dict[str, dict]) -> str:
             lines.append(f"| `{n['id']}` ({escape_md_cell(n['label'])}) | `{rid}` ({escape_md_cell(by_id[rid]['label'])}) |")
 
     lines.append("")
-    return "\n".join(lines)
-
-
-def collect_ancestors(by_id: dict[str, dict], nid: str) -> set[str]:
-    """All transitive prerequisites (AND and OR members) of a node."""
-    seen: set[str] = set()
-    stack = [nid]
-    while stack:
-        node = by_id[stack.pop()]
-        parents = list(node.get("requires_all", []))
-        for group in node.get("requires_any", []):
-            parents.extend(group)
-        for pid in parents:
-            if pid not in seen:
-                seen.add(pid)
-                stack.append(pid)
-    return seen
-
-
-def render_collection_md(coll: dict, by_id: dict[str, dict]) -> str:
-    """Render a landmark collection (primary + also_in memberships) with live readiness figures."""
-    key = coll["key"]
-    prefix = coll.get("prefix", "#")
-    pairs: list[tuple[int, dict]] = []
-    for n in by_id.values():
-        if not n.get("landmark"):
-            continue
-        for ckey, num in node_memberships(n):
-            if ckey == key:
-                pairs.append((num, n))
-    pairs.sort(key=lambda item: item[0])
-    lines = [
-        f"# {coll['title']}",
-        "",
-        f"> Auto-generated from `training/gap-graph.json` by `scripts/validate_dag.py --sync`; do not edit by hand. "
-        f"Each problem is a `reading`-depth node placed by its real prerequisites (the number is historical metadata only; umbrella: `{coll.get('umbrella', 'none')}`).",
-        "",
-        "*Readiness* = share of a problem's transitive prerequisites currently `pass`/`resolved`. "
-        "*Next* lists unmet prerequisites whose own prerequisites are all met, i.e. what to learn next on the way there.",
-        "",
-        "## Readiness",
-        "",
-        "| # | Problem | Historical state | Readiness | Next |",
-        "| --- | --- | --- | --- | --- |",
-    ]
-    for num, n in pairs:
-        lm = n["landmark"]
-        ups = collect_ancestors(by_id, n["id"])
-        done = sum(1 for p in ups if by_id[p]["status"] in SATISFIED_STATUSES)
-        pct = round(100 * done / len(ups)) if ups else 100
-        frontier = sorted(
-            p for p in ups if by_id[p]["status"] not in SATISFIED_STATUSES and is_node_unblocked(by_id[p], by_id, False)
-        )
-        nxt = ", ".join(f"`{p}`" for p in frontier[:4]) + (" …" if len(frontier) > 4 else "")
-        if not frontier:
-            nxt = "ready to read" if is_node_unblocked(n, by_id, False) else "—"
-        label = escape_md_cell(n["label"])
-        lines.append(f"| {num} | {label} | {lm['state']} | {done}/{len(ups)} ({pct}%) | {nxt} |")
-
-    lines.extend(["", "## Outcomes", ""])
-    for num, n in pairs:
-        lm = n["landmark"]
-        when = f" ({lm['year']})" if lm.get("year") else ""
-        lines.append(f"- **{prefix}{num}**{when} — {lm['outcome']} *Key names: {lm['by']}.*")
-    lines.extend(
-        [
-            "",
-            "## Historical state legend",
-            "",
-            "- `solved` — settled under the standard reading of the problem (the answer may be negative).",
-            "- `independent` — shown to be neither provable nor refutable from the standard axioms.",
-            "- `partial` — a major case is settled; the general problem is not.",
-            "- `open` — unsolved.",
-            "- `vague` — too loosely posed, or programmatic, to call solved.",
-            "",
-        ]
-    )
     return "\n".join(lines)
 
 
@@ -440,8 +305,6 @@ def main() -> int:
 
     graph = json.loads(graph_path.read_text(encoding="utf-8"))
     by_id, schema_errors = validate_graph(graph["nodes"], graph.get("tiers"))
-    collections = graph.get("collections", [])
-    schema_errors += validate_collections(by_id, collections)
     gaps_by_sec = parse_concept_gaps(gaps_path.read_text(encoding="utf-8"))
     sync_errors = validate_sync(by_id, gaps_by_sec)
     queue_warnings = check_review_queue_hygiene(queue_path.read_text(encoding="utf-8"))
@@ -465,11 +328,6 @@ def main() -> int:
         explorer_data_path.write_text(js_payload, encoding="utf-8")
         print(f"SYNCED: {dag_md_path}")
         print(f"SYNCED: {explorer_data_path}")
-        for coll in collections:
-            coll_path = root / "notes" / f"{coll['key'].replace('_', '-')}.md"
-            coll_path.write_text(render_collection_md(coll, by_id), encoding="utf-8")
-            print(f"SYNCED: {coll_path}")
-
     return 0
 
 

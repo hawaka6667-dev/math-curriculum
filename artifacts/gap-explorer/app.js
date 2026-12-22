@@ -8,13 +8,12 @@
   }
 
   // Columns come from the graph file (`tiers`), so adding a layer never needs a code change.
-  const LEGACY_TIERS = ["primitive", "core", "bridge", "target", "long_horizon"].map((key) => ({
+  const LEGACY_TIERS = ["primitive", "core", "bridge", "target"].map((key) => ({
     key,
     title: key.replace("_", " "),
     blurb: "",
   }));
   const TIERS = Array.isArray(data.tiers) && data.tiers.length ? data.tiers : LEGACY_TIERS;
-  const COLLECTIONS = Array.isArray(data.collections) ? data.collections : [];
 
   const STATUS_LABEL = {
     resolved: "RESOLVED",
@@ -23,11 +22,7 @@
     active_gap: "ACTIVE GAP",
     horizon: "HORIZON",
     target: "TARGET",
-    long_horizon: "LONG HORIZON",
   };
-
-  // Glyphs keep the landmark state readable without relying on color.
-  const LANDMARK_GLYPH = { solved: "✓", independent: "⊥", partial: "½", open: "○", vague: "~" };
 
   const SATISFIED = new Set(["pass", "resolved"]);
   const COLUMN_OPEN = "minmax(190px, 1fr)";
@@ -57,7 +52,6 @@
 
   const state = {
     horizon: "all",
-    collection: "all",
     status: "all",
     search: "",
     showReinforces: true,
@@ -67,7 +61,6 @@
   };
 
   const horizonSelect = document.getElementById("horizon-select");
-  const collectionSelect = document.getElementById("collection-select");
   const statusSelect = document.getElementById("status-select");
   const searchInput = document.getElementById("search-input");
   const edgeModeSelect = document.getElementById("edge-mode-select");
@@ -146,50 +139,20 @@
     applyTransform();
   }
 
-  const COLL_BY_KEY = new Map(COLLECTIONS.map((c) => [c.key, c]));
-
-  function nodeMemberships(n) {
-    const out = [];
-    if (n.collection && n.landmark) out.push({ collection: n.collection, number: n.landmark.number });
-    for (const extra of n.also_in || []) {
-      if (extra && extra.collection && typeof extra.number === "number") out.push(extra);
-    }
-    return out;
-  }
-
-  function memberNumber(n, collectionKey) {
-    return nodeMemberships(n).find((m) => m.collection === collectionKey)?.number ?? null;
-  }
-
-  function membersOf(collectionKey) {
-    return nodes
-      .filter((n) => memberNumber(n, collectionKey) !== null)
-      .sort((a, b) => memberNumber(a, collectionKey) - memberNumber(b, collectionKey));
-  }
-
-  function addOptGroup(select, label, items, collectionKey = null) {
+  function addOptGroup(select, label, items) {
     if (!items.length) return;
     const group = document.createElement("optgroup");
     group.label = label;
     for (const n of items) {
       const opt = document.createElement("option");
       opt.value = n.id;
-      const num = collectionKey ? memberNumber(n, collectionKey) : n.landmark?.number;
-      opt.textContent = num !== null && num !== undefined ? `#${num} · ${n.label}` : n.label;
+      opt.textContent = n.label;
       group.appendChild(opt);
     }
     select.appendChild(group);
   }
 
-  const goalNodes = nodes.filter((n) => n.status === "target" || n.status === "long_horizon");
-  addOptGroup(horizonSelect, "Targets & grand challenges", goalNodes.filter((n) => !n.landmark));
-  for (const c of COLLECTIONS) {
-    addOptGroup(horizonSelect, c.title, membersOf(c.key), c.key);
-    const opt = document.createElement("option");
-    opt.value = c.key;
-    opt.textContent = `${c.title} + prerequisites`;
-    collectionSelect.appendChild(opt);
-  }
+  addOptGroup(horizonSelect, "Targets", nodes.filter((n) => n.status === "target"));
 
   const ancestorCache = new Map();
   function getAncestors(startId) {
@@ -260,13 +223,6 @@
     if (state.horizon !== "all") {
       base = new Set(getAncestors(state.horizon));
       base.add(state.horizon);
-    } else if (state.collection !== "all") {
-      base = new Set();
-      for (const n of nodes) {
-        if (memberNumber(n, state.collection) === null) continue;
-        base.add(n.id);
-        for (const a of getAncestors(n.id)) base.add(a);
-      }
     } else {
       base = new Set(nodes.map((n) => n.id));
     }
@@ -281,13 +237,7 @@
           return false;
         }
         if (q) {
-          const ms = nodeMemberships(n)
-            .map((m) => {
-              const p = COLL_BY_KEY.get(m.collection)?.prefix || "";
-              return `${m.collection} ${p}#${m.number} #${m.number}`;
-            })
-            .join(" ");
-          const hay = `${n.id} ${n.label} ${n.field} ${n.landmark?.by || ""} ${ms}`.toLowerCase();
+          const hay = `${n.id} ${n.label} ${n.field}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -310,23 +260,11 @@
       ...nearH.map((n) => chipHtml(n, "improving deps")),
     ].join("");
 
-    const closest = COLLECTIONS.map((c) => {
-      const ranked = membersOf(c.key)
-        .filter((n) => !SATISFIED.has(n.status))
-        .map((n) => ({ n, p: progress(n.id) }))
-        .sort((a, b) => b.p.pct - a.p.pct || memberNumber(a.n, c.key) - memberNumber(b.n, c.key))
-        .slice(0, 5);
-      return `
-        <h3>Closest in ${escapeHtml(c.title)}</h3>
-        <div class="chip-list">${ranked.map(({ n, p }) => chipHtml(n, `${p.pct}% met`)).join("")}</div>`;
-    }).join("");
-
     frontierQuick.innerHTML = `
       <h3>Unblocked Horizon (${readyH.length + nearH.length})</h3>
       <div class="chip-list">${horizonChips || '<span class="kv">None strictly unblocked</span>'}</div>
       <h3>Unblocked Active Gaps (${readyG.length})</h3>
       <div class="chip-list">${readyG.map((n) => chipHtml(n)).join("")}</div>
-      ${closest}
     `;
   }
 
@@ -342,7 +280,7 @@
     const directDowns = childrenMap.get(n.id) || [];
     const targets = downs.filter((id) => {
       const node = byId.get(id);
-      return (node?.status === "target" || node?.status === "long_horizon") && node.scoring !== false;
+      return node?.status === "target";
     });
     const prog = progress(n.id);
     const steps = SATISFIED.has(n.status) ? [] : nextSteps(n.id);
@@ -362,24 +300,6 @@
       ? (n.requires_any || [])
           .map((grp, i) => `<div class="kv">OR group ${i + 1}:</div>${chipRow(grp, "")}`)
           .join("")
-      : "";
-
-    const lm = n.landmark;
-    const membershipTags = nodeMemberships(n)
-      .map((m) => {
-        const c = COLL_BY_KEY.get(m.collection);
-        const title = c ? c.title : m.collection;
-        return `<span class="badge badge-landmark">${escapeHtml(title)} #${escapeHtml(m.number)}</span>`;
-      })
-      .join(" ");
-    const landmarkHtml = lm
-      ? `<div class="landmark-block">
-          <div class="kv">${membershipTags}
-            <span class="badge badge-landmark">${escapeHtml(LANDMARK_GLYPH[lm.state] || "")} ${escapeHtml(lm.state)}</span>
-            ${lm.year ? ` · <code>${escapeHtml(lm.year)}</code>` : ""}</div>
-          <p>${escapeHtml(lm.outcome)}</p>
-          <p>Key names: ${escapeHtml(lm.by)}</p>
-        </div>`
       : "";
 
     const pitfallHtml = n.pitfall
@@ -407,8 +327,6 @@
       <div class="kv">Status: <span class="badge badge-${escapeHtml(n.status)}">${escapeHtml(STATUS_LABEL[n.status] || n.status)}</span></div>
       ${n.gap_ref ? `<div class="kv">Gap Ref: <code>${escapeHtml(n.gap_ref)}</code></div>` : ""}
       ${n.evidence_ref ? `<div class="kv">Evidence: <code>${escapeHtml(n.evidence_ref)}</code></div>` : ""}
-      ${n.scoring === false ? '<p class="note">Index node: not counted in the leverage ranking.</p>' : ""}
-      ${landmarkHtml}
       ${pitfallHtml}
       <h3>Prerequisites Met (${prog.done}/${prog.total} · ${prog.pct}%)</h3>
       <div class="prog"><div class="prog-bar"><i style="width:${prog.pct}%"></i></div></div>
@@ -619,31 +537,11 @@
                   <div class="prog-bar"><i style="width:${prog.pct}%"></i></div>
                 </div>`
               : "";
-          const memberships = nodeMemberships(n);
-          const lmBadge = n.landmark
-            ? (() => {
-                const shown =
-                  state.collection !== "all"
-                    ? memberships.filter((m) => m.collection === state.collection)
-                    : memberships;
-                const tags = (shown.length ? shown : memberships)
-                  .map((m) => {
-                    const p = COLL_BY_KEY.get(m.collection)?.prefix || "";
-                    const full = COLL_BY_KEY.get(m.collection)?.title || m.collection;
-                    return `<span class="badge badge-landmark" title="${escapeHtml(full)} #${escapeHtml(m.number)}">${escapeHtml(p)}#${escapeHtml(m.number)}</span>`;
-                  })
-                  .join("");
-                const st = `<span class="badge badge-landmark">${escapeHtml(LANDMARK_GLYPH[n.landmark.state] || "")} ${escapeHtml(n.landmark.state)}</span>`;
-                return `${tags}${st}`;
-              })()
-            : "";
-
           card.innerHTML = `
             <div class="node-title">${escapeHtml(n.label)}</div>
             <div class="node-meta">
               <span class="badge badge-${escapeHtml(n.status)}">${escapeHtml(STATUS_LABEL[n.status] || n.status)}</span>
               <span class="badge">${escapeHtml(n.depth)}</span>
-              ${lmBadge}
             </div>
             ${progHtml}
           `;
@@ -669,7 +567,6 @@
 
   function syncControls() {
     horizonSelect.value = state.horizon;
-    collectionSelect.value = state.collection;
     statusSelect.value = state.status;
     searchInput.value = state.search;
     edgeModeSelect.value = state.edgeMode;
@@ -682,7 +579,6 @@
     const id = btn.dataset.jump;
     if (!byId.has(id)) return;
     state.horizon = "all";
-    state.collection = "all";
     state.status = "all";
     state.search = "";
     state.collapsed.delete(byId.get(id).tier);
@@ -691,6 +587,20 @@
     render();
     scrollToNode(id);
   });
+
+  // Lets the materials panel open a system concept on the map.
+  window.gapExplorer = {
+    has: (id) => byId.has(id),
+    node: (id) => byId.get(id),
+    resolve: (id) => (byId.has(id) ? id : (data.aliases || {})[id] || id),
+    jump(id) {
+      const chip = document.createElement("button");
+      chip.dataset.jump = id;
+      document.body.appendChild(chip);
+      chip.click();
+      chip.remove();
+    },
+  };
 
   // Pan to center `id` in the current viewport while preserving zoom level.
   function scrollToNode(id) {
@@ -711,26 +621,11 @@
   horizonSelect.addEventListener("change", (e) => {
     state.horizon = e.target.value;
     if (state.horizon !== "all") {
-      state.collection = "all";
-      state.collapsed.delete(byId.get(state.horizon)?.tier);
+        state.collapsed.delete(byId.get(state.horizon)?.tier);
     }
     syncControls();
     render();
     if (state.horizon !== "all") scrollToNode(state.horizon);
-  });
-  collectionSelect.addEventListener("change", (e) => {
-    state.collection = e.target.value;
-    if (state.collection !== "all") {
-      state.horizon = "all";
-      const first = membersOf(state.collection)[0];
-      if (first) state.collapsed.delete(first.tier);
-      syncControls();
-      render();
-      if (first) scrollToNode(first.id);
-      return;
-    }
-    syncControls();
-    render();
   });
   statusSelect.addEventListener("change", (e) => {
     state.status = e.target.value;
@@ -750,7 +645,6 @@
   });
   resetBtn.addEventListener("click", () => {
     state.horizon = "all";
-    state.collection = "all";
     state.status = "all";
     state.search = "";
     state.showReinforces = true;

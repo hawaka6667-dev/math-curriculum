@@ -29,21 +29,22 @@ def prereqs(node):
     return list(node.get("requires_all", [])) + [p for grp in node.get("requires_any", []) for p in grp]
 
 
-def downstream_reach(nodes):
-    """Number of scoring goals (target / long_horizon) that transitively need each node."""
-    by_id = {n["id"]: n for n in nodes}
-    goals = [n["id"] for n in nodes if n["status"] in ("target", "long_horizon") and n.get("scoring", True)]
-    reach = {n["id"]: 0 for n in nodes}
-    for goal in goals:
-        seen, stack = set(), [goal]
+def foundational_need(nodes):
+    """Number of system nodes that transitively require each node."""
+    children = {n["id"]: [] for n in nodes}
+    for n in nodes:
+        for p in prereqs(n):
+            children[p].append(n["id"])
+    need = {}
+    for nid in children:
+        seen, stack = set(), [nid]
         while stack:
-            for p in prereqs(by_id[stack.pop()]):
-                if p not in seen:
-                    seen.add(p)
-                    stack.append(p)
-        for p in seen:
-            reach[p] += 1
-    return reach
+            for c in children[stack.pop()]:
+                if c not in seen:
+                    seen.add(c)
+                    stack.append(c)
+        need[nid] = len(seen)
+    return need
 
 
 def last_set_nodes(nodes):
@@ -61,7 +62,7 @@ def last_set_nodes(nodes):
 
 
 def exposure_share(nodes):
-    scoring = [n for n in nodes if n.get("scoring", True) and n["status"] not in ("target", "long_horizon")]
+    scoring = [n for n in nodes if n["status"] != "target"]
     exposed = [n for n in scoring if n["status"] != "horizon"]
     return len(exposed), len(scoring)
 
@@ -70,20 +71,22 @@ def build_menu(graph, policy):
     nodes = graph["nodes"]
     by_id = {n["id"]: n for n in nodes}
     sel = policy["selection"]
-    reach = downstream_reach(nodes)
+    need = foundational_need(nodes)
+    top = max(need.values()) or 1
     recent = last_set_nodes(nodes)
     recent_fields = {by_id[i]["field"] for i in recent} if sel.get("avoid_fields_of_last_set") else set()
     wanted = set(sel["phase1_statuses"])
 
     cands = []
     for n in nodes:
-        if n["status"] not in wanted or n["status"] in sel["exclude_statuses"] or not n.get("scoring", True):
+        if n["status"] not in wanted or n["status"] in sel["exclude_statuses"]:
             continue
         pre = prereqs(n)
         exposed_frac = 1.0 if not pre else sum(by_id[p]["status"] not in UNEXPOSED for p in pre) / len(pre)
         w = sel["weights"]
-        score = w["downstream_reach"] * reach[n["id"]] + w["prereqs_exposed"] * exposed_frac
-        cands.append({"node": n, "score": round(score, 2), "reach": reach[n["id"]], "exposed_frac": round(exposed_frac, 2)})
+        score = (w["foundational_need"] * need[n["id"]] / top + w["prereqs_exposed"] * exposed_frac
+                 + w["interest"] * n.get("interest", 0))
+        cands.append({"node": n, "score": round(score, 2), "need": need[n["id"]], "exposed_frac": round(exposed_frac, 2)})
     cands.sort(key=lambda c: (-c["score"], c["node"]["id"]))
 
     picked, per_field = [], {}
@@ -122,11 +125,11 @@ def check(graph, policy):
         for k in ks:
             if k not in kinds:
                 errs.append(f"kind_by_depth[{depth}]: unknown probe kind '{k}'")
-    statuses = {n["status"] for n in graph["nodes"]}
+    statuses = {"resolved", "pass", "improving", "active_gap", "horizon", "target"}
     for key in ("exclude_statuses", "phase1_statuses"):
         for s in policy["selection"].get(key, []):
             if s not in statuses:
-                errs.append(f"selection.{key}: status '{s}' used by no node")
+                errs.append(f"selection.{key}: status '{s}' is not a known status")
     if policy["selection"]["items_per_set"] < 1 or policy["selection"]["max_per_field"] < 1:
         errs.append("selection counts must be >= 1")
     for n in graph["nodes"]:
@@ -168,7 +171,7 @@ def main():
     for i, c in enumerate(picked, 1):
         n = c["node"]
         print(f"{i}. [{c['kind']}] {n['label']}")
-        print(f"   id={n['id']}  field={n['field']}  tier={n['tier']}  depth={n['depth']}  reach={c['reach']}  prereqs_exposed={c['exposed_frac']:.0%}")
+        print(f"   id={n['id']}  field={n['field']}  tier={n['tier']}  depth={n['depth']}  dependents={c['need']}  prereqs_exposed={c['exposed_frac']:.0%}")
         print(f"   how: {c['kind_hint']}")
         if n.get("pitfall"):
             print(f"   pitfall: {n['pitfall']}")
