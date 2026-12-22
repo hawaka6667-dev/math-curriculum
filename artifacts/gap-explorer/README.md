@@ -4,8 +4,9 @@ Interactive dependency-graph explorer for `training/gap-graph.json`.
 
 ## Version
 
-**`v2.0.0`**
+**`v2.1.0`**
 
+- **`v2.1.0`** (2026-12-22): `Labels` switch (Name / Marker / Both) with year-author and code toggles. Markers live in `training/markers.json`; edit it, then run `python scripts/validate_dag.py --sync`. No marker means the name is shown.
 - **`v2.0.0`** (2026-12-22): Split into the system map and a `Problems` panel. Packs load only when ticked; removed Collection filter and landmark badges.
 - **`v1.4.0`** (2026-12-20): Added collapsible top bar + legends (`▲` / `[` shortcut) and collapsible right inspector panel (`▶` / `]` shortcut) with persistent `localStorage` state and floating restore pills (`▼ Controls`, `◀ Panel`) for near-full-screen canvas viewing.
 - **`v1.3.0`** (2026-12-20): Replaced duplicate Smale alias nodes with multi-collection `also_in` memberships and compact prefix badges (`H#`, `M#`, `L#`, `G#`, `S#`); added Landau 4, Greek Constructions 3, and Smale 18 collections (`5` total, `114` canonical nodes).

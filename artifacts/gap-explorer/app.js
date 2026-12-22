@@ -146,7 +146,7 @@
     for (const n of items) {
       const opt = document.createElement("option");
       opt.value = n.id;
-      opt.textContent = n.label;
+      opt.textContent = window.gapLabels.text(n.id, n.label);
       group.appendChild(opt);
     }
     select.appendChild(group);
@@ -237,7 +237,7 @@
           return false;
         }
         if (q) {
-          const hay = `${n.id} ${n.label} ${n.field}`.toLowerCase();
+          const hay = `${n.id} ${n.label} ${window.gapLabels.marker(n.id)} ${n.field}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -246,7 +246,7 @@
   }
 
   function chipHtml(n, suffix = "") {
-    return `<button class="chip" data-jump="${escapeHtml(n.id)}">${escapeHtml(n.label)}${suffix ? ` <small>(${escapeHtml(suffix)})</small>` : ""}</button>`;
+    return `<button class="chip" data-jump="${escapeHtml(n.id)}" title="${escapeHtml(n.label)}">${escapeHtml(window.gapLabels.text(n.id, n.label))}${suffix ? ` <small>(${escapeHtml(suffix)})</small>` : ""}</button>`;
   }
 
   function renderFrontierQuick() {
@@ -291,7 +291,7 @@
         ? `<div class="chip-list">${ids
             .map((id) => {
               const label = byId.get(id)?.label || id;
-              return `<button class="chip" data-jump="${escapeHtml(id)}">${escapeHtml(label)}</button>`;
+              return `<button class="chip" data-jump="${escapeHtml(id)}" title="${escapeHtml(label)}">${escapeHtml(window.gapLabels.text(id, label))}</button>`;
             })
             .join("")}</div>`
         : `<p>${escapeHtml(emptyText)}</p>`;
@@ -320,7 +320,8 @@
     inspectorEmpty.classList.add("hidden");
     inspectorDetail.classList.remove("hidden");
     inspectorDetail.innerHTML = `
-      <h2>${escapeHtml(n.label)}</h2>
+      <h2>${escapeHtml(window.gapLabels.text(n.id, n.label))}</h2>
+      ${window.gapLabels.text(n.id, n.label) === n.label ? "" : `<div class="kv">${escapeHtml(n.label)}</div>`}
       <div class="kv">ID: <code>${escapeHtml(n.id)}</code></div>
       <div class="kv">Tier: <code>${escapeHtml(tierTitle)}</code></div>
       <div class="kv">Field: <code>${escapeHtml(n.field)}</code> · Depth: <code>${escapeHtml(n.depth)}</code></div>
@@ -538,7 +539,7 @@
                 </div>`
               : "";
           card.innerHTML = `
-            <div class="node-title">${escapeHtml(n.label)}</div>
+            <div class="node-title" title="${escapeHtml(n.label)}">${escapeHtml(window.gapLabels.text(n.id, n.label))}</div>
             <div class="node-meta">
               <span class="badge badge-${escapeHtml(n.status)}">${escapeHtml(STATUS_LABEL[n.status] || n.status)}</span>
               <span class="badge">${escapeHtml(n.depth)}</span>
@@ -586,6 +587,14 @@
     syncControls();
     render();
     scrollToNode(id);
+  });
+
+  window.addEventListener("gap-labels", () => {
+    for (const opt of horizonSelect.querySelectorAll("optgroup option")) {
+      opt.textContent = window.gapLabels.text(opt.value, byId.get(opt.value).label);
+    }
+    renderFrontierQuick();
+    render();
   });
 
   // Lets the materials panel open a system concept on the map.

@@ -328,6 +328,11 @@ def main() -> int:
         explorer_data_path.write_text(js_payload, encoding="utf-8")
         print(f"SYNCED: {dag_md_path}")
         print(f"SYNCED: {explorer_data_path}")
+        markers_path = root / "training" / "markers.json"
+        markers = json.loads(markers_path.read_text(encoding="utf-8")) if markers_path.exists() else {"nodes": {}, "codes": {}}
+        (explorer_data_path.parent / "markers.js").write_text(
+            "window.GAP_MARKERS = " + json.dumps(markers, indent=1, ensure_ascii=False) + ";\n", encoding="utf-8"
+        )
     return 0
 
 

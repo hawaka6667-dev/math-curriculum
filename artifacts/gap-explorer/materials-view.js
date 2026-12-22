@@ -69,16 +69,22 @@
     const html = [...chosen].map((key) => {
       const pack = loaded.get(key);
       if (!pack) return "";
-      const rows = (pack.problems || []).map((p) => `
+      const rows = (pack.problems || []).map((p) => {
+        const name = p.title || p.id;
+        const code = window.gapLabels.code(key, p.number);
+        const years = [p.posed_year, p.settled_year].filter((y) => y != null).map((y) => [String(y), ""]);
+        const shown = window.gapLabels.text(p.id, name, { codes: code ? [code] : [], events: years });
+        return `
         <tr>
-          <td><strong>${p.number != null ? `#${esc(p.number)} ` : ""}${esc(p.title || p.id)}</strong>
+          <td><strong title="${esc(name)}">${shown === name && p.number != null ? `#${esc(p.number)} ` : ""}${esc(shown)}</strong>
             ${p.outcome ? `<details><summary>Notes</summary><p>${esc(p.outcome)}</p><p>${esc(p.by)}</p></details>` : ""}
             ${p.pitfall ? `<p>Misconception: ${esc(p.pitfall)}</p>` : ""}</td>
           <td>${esc(age(p, pack.listed_year))}</td>
           <td>${esc(p.state || "?")}</td>
           ${mounted.size ? `<td>${notes(p.id)}</td>` : ""}
           <td>${(p.concepts || []).map(concept).join("")}</td>
-        </tr>`).join("");
+        </tr>`;
+      }).join("");
       return `<h3>${esc(pack.title || key)}</h3>
         <table><thead><tr><th>Problem</th><th>Age</th><th>State</th>${mounted.size ? "<th>Analysis</th>" : ""}<th>Concepts (hints)</th></tr></thead>
         <tbody>${rows}</tbody></table>`;
@@ -107,6 +113,7 @@
     packsEl.appendChild(label);
   }
 
+  window.addEventListener("gap-labels", render);
   document.getElementById("materials-btn").addEventListener("click", () => {
     panel.classList.toggle("hidden");
     if (indexRequested) return;
