@@ -25,3 +25,10 @@ The owner's intent for how this project grows and is maintained. Read before cha
 - With mathematics industrializing and proofs becoming abundant, individual names matter less. An original name is not used casually for material that is not well understood.
 - Short markers (year / author, codes such as `h5`, `e359`) are switchable and manageable.
 - They serve global trunk / leaf analysis without being drowned by the wording of the materials, which helps work on the base system and develop new mathematics.
+
+## Postponed
+
+Planned, but do not start until the owner asks.
+
+- A scheduled task that periodically pulls and updates the materials.
+- Lean 4 definitions.
