@@ -46,9 +46,35 @@ window.GAP_GRAPH_DATA = {
   "collections": [
     {
       "key": "hilbert_23",
+      "prefix": "H",
       "title": "Hilbert's 23 Problems (1900)",
       "size": 23,
       "umbrella": "hilbert_23_problems"
+    },
+    {
+      "key": "millennium_7",
+      "prefix": "M",
+      "title": "Clay Millennium Prize Problems (2000)",
+      "size": 7
+    },
+    {
+      "key": "landau_4",
+      "prefix": "L",
+      "title": "Landau's 4 Problems (1912)",
+      "size": 4
+    },
+    {
+      "key": "greek_constructions_3",
+      "prefix": "G",
+      "title": "Classical Greek Constructions (c. 450 BCE)",
+      "size": 3,
+      "umbrella": "classical_constructions_impossibility"
+    },
+    {
+      "key": "smale_18",
+      "prefix": "S",
+      "title": "Smale's 18 Problems (1998)",
+      "size": 18
     }
   ],
   "nodes": [
@@ -458,14 +484,16 @@ window.GAP_GRAPH_DATA = {
       "field": "Abstract Algebra",
       "tier": "core",
       "depth": "reading",
-      "status": "horizon",
+      "status": "active_gap",
       "requires_all": [
         "group_subgroup"
       ],
       "requires_any": [],
       "reinforces": [
         "alg_manip"
-      ]
+      ],
+      "gap_ref": "Field Axioms",
+      "evidence_ref": "training/daily/2026-12-21.md#Set1-2"
     },
     {
       "id": "commutative_ring_ideals",
@@ -473,13 +501,15 @@ window.GAP_GRAPH_DATA = {
       "field": "Abstract Algebra",
       "tier": "intermediate",
       "depth": "proof",
-      "status": "horizon",
+      "status": "improving",
       "requires_all": [
         "ring_axioms",
         "divisibility_prt"
       ],
       "requires_any": [],
-      "reinforces": []
+      "reinforces": [],
+      "gap_ref": "Prime Ideal",
+      "evidence_ref": "training/daily/2026-12-21.md#Set3-1"
     },
     {
       "id": "eigen_spectral",
@@ -532,7 +562,7 @@ window.GAP_GRAPH_DATA = {
       "field": "Real Analysis / Topology",
       "tier": "intermediate",
       "depth": "proof",
-      "status": "horizon",
+      "status": "active_gap",
       "requires_all": [
         "abs_value",
         "topological_space",
@@ -540,7 +570,9 @@ window.GAP_GRAPH_DATA = {
       ],
       "requires_any": [],
       "reinforces": [],
-      "pitfall": "Popular: 'compact means closed and bounded'. Standard: that is Heine-Borel in R^n; compact means every open cover has a finite subcover, and closed bounded sets need not be compact in general metric spaces."
+      "pitfall": "Popular: 'compact means closed and bounded'. Standard: that is Heine-Borel in R^n; compact means every open cover has a finite subcover, and closed bounded sets need not be compact in general metric spaces.",
+      "gap_ref": "Compactness",
+      "evidence_ref": "training/daily/2026-12-21.md#Set1-1"
     },
     {
       "id": "sigma_algebra_prob",
@@ -548,7 +580,7 @@ window.GAP_GRAPH_DATA = {
       "field": "Probability / Measure",
       "tier": "bridge",
       "depth": "reading",
-      "status": "horizon",
+      "status": "active_gap",
       "requires_all": [
         "expectation_linearity",
         "inclusion_exclusion"
@@ -562,7 +594,9 @@ window.GAP_GRAPH_DATA = {
       "reinforces": [
         "topological_space"
       ],
-      "pitfall": "Popular: 'probability 0 means impossible, probability 1 means certain'. Standard: these mean 'almost never / almost surely'; in infinite sample spaces events of probability 0 can occur."
+      "pitfall": "Popular: 'probability 0 means impossible, probability 1 means certain'. Standard: these mean 'almost never / almost surely'; in infinite sample spaces events of probability 0 can occur.",
+      "gap_ref": "Almost Surely vs. Certain",
+      "evidence_ref": "training/daily/2026-12-21.md#Set2-3"
     },
     {
       "id": "pde_core",
@@ -570,13 +604,15 @@ window.GAP_GRAPH_DATA = {
       "field": "Differential Equations",
       "tier": "intermediate",
       "depth": "reading",
-      "status": "horizon",
+      "status": "active_gap",
       "requires_all": [
         "multivar_calc",
         "ode_uniqueness"
       ],
       "requires_any": [],
-      "reinforces": []
+      "reinforces": [],
+      "gap_ref": "Linear Homogeneous PDE",
+      "evidence_ref": "training/daily/2026-12-21.md#Set1-3"
     },
     {
       "id": "diagonalization",
@@ -601,7 +637,7 @@ window.GAP_GRAPH_DATA = {
       "field": "Foundations / Algebra",
       "tier": "bridge",
       "depth": "reading",
-      "status": "horizon",
+      "status": "active_gap",
       "requires_all": [
         "group_subgroup",
         "topological_space",
@@ -612,7 +648,9 @@ window.GAP_GRAPH_DATA = {
         "group_subgroup",
         "topological_space",
         "ring_axioms"
-      ]
+      ],
+      "gap_ref": "Category & Functor",
+      "evidence_ref": "training/daily/2026-12-21.md#Set2-1"
     },
     {
       "id": "hilbert_functional",
@@ -620,7 +658,7 @@ window.GAP_GRAPH_DATA = {
       "field": "Functional Analysis",
       "tier": "bridge",
       "depth": "reading",
-      "status": "horizon",
+      "status": "active_gap",
       "requires_all": [
         "metric_compactness",
         "eigen_spectral"
@@ -628,7 +666,9 @@ window.GAP_GRAPH_DATA = {
       "requires_any": [],
       "reinforces": [
         "vec_dot_mat"
-      ]
+      ],
+      "gap_ref": "Hilbert Space",
+      "evidence_ref": "training/daily/2026-12-21.md#Set2-2"
     },
     {
       "id": "sobolev_weak",
@@ -636,13 +676,50 @@ window.GAP_GRAPH_DATA = {
       "field": "PDE / Functional Analysis",
       "tier": "graduate",
       "depth": "proof",
-      "status": "horizon",
+      "status": "active_gap",
       "requires_all": [
         "hilbert_functional",
         "pde_core"
       ],
       "requires_any": [],
-      "reinforces": []
+      "reinforces": [],
+      "gap_ref": "Sobolev Space & Weak Derivative",
+      "evidence_ref": "training/daily/2026-12-21.md#Set3-4"
+    },
+    {
+      "id": "non_euclidean_geom",
+      "label": "Non-Euclidean Geometry (Hyperbolic, Spherical & Parallel Postulate, 1830s/1854)",
+      "field": "Geometry",
+      "tier": "core",
+      "depth": "reading",
+      "status": "horizon",
+      "requires_all": [
+        "plane_geom"
+      ],
+      "requires_any": [],
+      "reinforces": [
+        "manifolds_riemann",
+        "general_relativity"
+      ],
+      "pitfall": "Popular: 'Euclid's 5th postulate is false'. Standard: it is independent of the other four axioms; spherical (K>0), Euclidean (K=0), and hyperbolic (K<0) geometries are all consistent."
+    },
+    {
+      "id": "theorema_egregium",
+      "label": "Gauss's Theorema Egregium (1827, Intrinsic Curvature K)",
+      "field": "Differential Geometry",
+      "tier": "intermediate",
+      "depth": "reading",
+      "status": "horizon",
+      "requires_all": [
+        "multivar_calc",
+        "non_euclidean_geom"
+      ],
+      "requires_any": [],
+      "reinforces": [
+        "manifolds_riemann",
+        "general_relativity"
+      ],
+      "pitfall": "Popular: 'bending a sheet changes its curvature'. Standard: bending without stretching/tearing (a local isometry) preserves Gaussian curvature K = k1*k2 — so a flat plane (K=0) rolls into a cylinder (K=0), whereas a sphere (K=1/R^2) cannot be flattened into a map without distortion."
     },
     {
       "id": "manifolds_riemann",
@@ -650,7 +727,7 @@ window.GAP_GRAPH_DATA = {
       "field": "Geometric Topology",
       "tier": "bridge",
       "depth": "proof",
-      "status": "horizon",
+      "status": "active_gap",
       "requires_all": [
         "metric_compactness",
         "multivar_calc"
@@ -658,7 +735,9 @@ window.GAP_GRAPH_DATA = {
       "requires_any": [],
       "reinforces": [
         "plane_geom"
-      ]
+      ],
+      "gap_ref": "Topological Manifold",
+      "evidence_ref": "training/daily/2026-12-21.md#Set1-4"
     },
     {
       "id": "lie_algebra",
@@ -666,7 +745,7 @@ window.GAP_GRAPH_DATA = {
       "field": "Algebra / Geometry",
       "tier": "graduate",
       "depth": "reading",
-      "status": "horizon",
+      "status": "active_gap",
       "requires_all": [
         "group_subgroup",
         "manifolds_riemann"
@@ -674,7 +753,9 @@ window.GAP_GRAPH_DATA = {
       "requires_any": [],
       "reinforces": [
         "eigen_spectral"
-      ]
+      ],
+      "gap_ref": "Lie Algebra & Lie Bracket",
+      "evidence_ref": "training/daily/2026-12-21.md#Set3-3"
     },
     {
       "id": "algebraic_geom_cohomology",
@@ -682,14 +763,16 @@ window.GAP_GRAPH_DATA = {
       "field": "Algebraic Geometry",
       "tier": "graduate",
       "depth": "proof",
-      "status": "horizon",
+      "status": "active_gap",
       "requires_all": [
         "commutative_ring_ideals",
         "manifolds_riemann",
         "category_theory"
       ],
       "requires_any": [],
-      "reinforces": []
+      "reinforces": [],
+      "gap_ref": "Sheaf & Gluing Axiom",
+      "evidence_ref": "training/daily/2026-12-21.md#Set3-2"
     },
     {
       "id": "fourier_analysis",
@@ -786,7 +869,7 @@ window.GAP_GRAPH_DATA = {
       "field": "Calculus of Variations / Mechanics",
       "tier": "intermediate",
       "depth": "proof",
-      "status": "horizon",
+      "status": "active_gap",
       "requires_all": [
         "calc_integration",
         "ode_uniqueness"
@@ -794,7 +877,9 @@ window.GAP_GRAPH_DATA = {
       "requires_any": [],
       "reinforces": [
         "newton_kepler"
-      ]
+      ],
+      "gap_ref": "Brachistochrone",
+      "evidence_ref": "training/daily/2026-12-21.md#Set4-4"
     },
     {
       "id": "euler_characteristic",
@@ -802,7 +887,7 @@ window.GAP_GRAPH_DATA = {
       "field": "Graph Theory / Topology",
       "tier": "core",
       "depth": "proof",
-      "status": "horizon",
+      "status": "improving",
       "requires_all": [
         "graph_primitives",
         "topological_space"
@@ -810,7 +895,9 @@ window.GAP_GRAPH_DATA = {
       "requires_any": [],
       "reinforces": [
         "manifolds_riemann"
-      ]
+      ],
+      "gap_ref": "Euler's Polyhedron Formula",
+      "evidence_ref": "training/daily/2026-12-21.md#Set5-4"
     },
     {
       "id": "konigsberg_eulerian",
@@ -831,12 +918,32 @@ window.GAP_GRAPH_DATA = {
       "evidence_ref": "training/daily/2026-12-20.md#4"
     },
     {
+      "id": "four_color_theorem",
+      "label": "Four Color Theorem (1852/1976, Planar Graphs & Formal Proof)",
+      "field": "Graph Theory / Combinatorics",
+      "tier": "intermediate",
+      "depth": "reading",
+      "status": "active_gap",
+      "requires_all": [
+        "graph_primitives",
+        "euler_characteristic"
+      ],
+      "requires_any": [],
+      "reinforces": [
+        "lean4_mathlib",
+        "p_vs_np"
+      ],
+      "pitfall": "Popular: 'it only applies to political maps'. Standard: every loopless planar graph is 4-vertex-colorable; Kempe's 1879 'proof' was flawed (caught by Heawood 1890), Appel-Haken (1976) used computer-checked discharging/reducibility, and Gonthier formalized it in Coq (2005).",
+      "gap_ref": "Four Color Theorem",
+      "evidence_ref": "training/daily/2026-12-21.md#Set6-1"
+    },
+    {
       "id": "classical_constructions_impossibility",
       "label": "Angle Trisection, Doubling Cube & Squaring Circle (1837/1882)",
       "field": "Field Theory / Galois Theory",
       "tier": "intermediate",
       "depth": "proof",
-      "status": "horizon",
+      "status": "active_gap",
       "requires_all": [
         "ring_axioms",
         "plane_geom"
@@ -845,7 +952,9 @@ window.GAP_GRAPH_DATA = {
       "reinforces": [
         "wiles_flt"
       ],
-      "pitfall": "Popular: 'trisecting an angle is impossible'. Standard: impossible for a general angle with unmarked straightedge and compass only (Wantzel, 1837)."
+      "pitfall": "Popular: 'trisecting an angle is impossible'. Standard: impossible for a general angle with unmarked straightedge and compass only (Wantzel, 1837).",
+      "gap_ref": "Wantzel",
+      "evidence_ref": "training/daily/2026-12-21.md#Set5-2"
     },
     {
       "id": "abel_ruffini_galois",
@@ -853,7 +962,7 @@ window.GAP_GRAPH_DATA = {
       "field": "Abstract Algebra / Galois Theory",
       "tier": "bridge",
       "depth": "proof",
-      "status": "horizon",
+      "status": "active_gap",
       "requires_all": [
         "group_subgroup",
         "ring_axioms"
@@ -862,7 +971,9 @@ window.GAP_GRAPH_DATA = {
       "reinforces": [
         "wiles_flt",
         "classical_constructions_impossibility"
-      ]
+      ],
+      "gap_ref": "Abel–Ruffini Theorem",
+      "evidence_ref": "training/daily/2026-12-21.md#Set4-3"
     },
     {
       "id": "goldbach_chen",
@@ -878,7 +989,15 @@ window.GAP_GRAPH_DATA = {
       "requires_any": [],
       "reinforces": [
         "riemann_hypothesis"
-      ]
+      ],
+      "collection": "landau_4",
+      "landmark": {
+        "number": 1,
+        "state": "open",
+        "year": null,
+        "by": "Christian Goldbach (1742), Chen Jingrun (1966)",
+        "outcome": "Open: every even integer > 2 is a sum of two primes; Chen proved every sufficiently large even integer is p + P_2."
+      }
     },
     {
       "id": "order_lattice_theory",
@@ -905,7 +1024,7 @@ window.GAP_GRAPH_DATA = {
       "field": "Geometry of Numbers / Crypto",
       "tier": "intermediate",
       "depth": "reading",
-      "status": "horizon",
+      "status": "active_gap",
       "requires_all": [
         "vec_dot_mat",
         "group_subgroup",
@@ -914,7 +1033,9 @@ window.GAP_GRAPH_DATA = {
       "requires_any": [],
       "reinforces": [
         "analytic_number_theory"
-      ]
+      ],
+      "gap_ref": "Euclidean Lattice",
+      "evidence_ref": "training/daily/2026-12-21.md#Set5-3"
     },
     {
       "id": "fractal_geometry",
@@ -922,7 +1043,7 @@ window.GAP_GRAPH_DATA = {
       "field": "Geometry / Measure / Dynamics",
       "tier": "bridge",
       "depth": "reading",
-      "status": "horizon",
+      "status": "improving",
       "requires_all": [
         "metric_compactness",
         "de_moivre_complex"
@@ -931,7 +1052,9 @@ window.GAP_GRAPH_DATA = {
       "reinforces": [
         "plane_geom",
         "sigma_algebra_prob"
-      ]
+      ],
+      "gap_ref": "Fractal / Self-Similarity Dimension",
+      "evidence_ref": "training/daily/2026-12-21.md#Set6-2"
     },
     {
       "id": "general_relativity",
@@ -982,6 +1105,20 @@ window.GAP_GRAPH_DATA = {
       "requires_any": [],
       "reinforces": [
         "eigen_spectral"
+      ],
+      "collection": "millennium_7",
+      "landmark": {
+        "number": 6,
+        "state": "open",
+        "year": null,
+        "by": "Clay Mathematics Institute (2000)",
+        "outcome": "All non-trivial zeros of the Riemann zeta function have real part 1/2 (also Hilbert #8)."
+      },
+      "also_in": [
+        {
+          "collection": "smale_18",
+          "number": 1
+        }
       ]
     },
     {
@@ -1026,7 +1163,7 @@ window.GAP_GRAPH_DATA = {
       "field": "Set Theory / Foundations",
       "tier": "intermediate",
       "depth": "reading",
-      "status": "horizon",
+      "status": "active_gap",
       "requires_all": [
         "first_order_logic",
         "quantifier_maps"
@@ -1036,7 +1173,9 @@ window.GAP_GRAPH_DATA = {
         "diagonalization",
         "topological_space"
       ],
-      "pitfall": "Popular: 'undecidable means nobody can ever know'. Standard: CH is independent of ZFC (Goedel 1940, Cohen 1963); this is a statement about the axioms, not about knowability."
+      "pitfall": "Popular: 'undecidable means nobody can ever know'. Standard: CH is independent of ZFC (Goedel 1940, Cohen 1963); this is a statement about the axioms, not about knowability.",
+      "gap_ref": "Continuum Hypothesis",
+      "evidence_ref": "training/daily/2026-12-21.md#Set4-2"
     },
     {
       "id": "godel_incompleteness",
@@ -1064,7 +1203,21 @@ window.GAP_GRAPH_DATA = {
         "sobolev_weak"
       ],
       "requires_any": [],
-      "reinforces": []
+      "reinforces": [],
+      "collection": "millennium_7",
+      "landmark": {
+        "number": 3,
+        "state": "open",
+        "year": null,
+        "by": "Clay Mathematics Institute (2000)",
+        "outcome": "Prove or give a counterexample to global smooth solutions of the 3D incompressible Navier-Stokes equations."
+      },
+      "also_in": [
+        {
+          "collection": "smale_18",
+          "number": 15
+        }
+      ]
     },
     {
       "id": "poincare_conjecture",
@@ -1078,7 +1231,21 @@ window.GAP_GRAPH_DATA = {
         "pde_core"
       ],
       "requires_any": [],
-      "reinforces": []
+      "reinforces": [],
+      "collection": "millennium_7",
+      "landmark": {
+        "number": 5,
+        "state": "solved",
+        "year": 2003,
+        "by": "Grigori Perelman",
+        "outcome": "Every simply connected, closed 3-manifold is homeomorphic to the 3-sphere (proved via Ricci flow with surgery)."
+      },
+      "also_in": [
+        {
+          "collection": "smale_18",
+          "number": 2
+        }
+      ]
     },
     {
       "id": "hodge_conjecture",
@@ -1092,7 +1259,15 @@ window.GAP_GRAPH_DATA = {
         "de_moivre_complex"
       ],
       "requires_any": [],
-      "reinforces": []
+      "reinforces": [],
+      "collection": "millennium_7",
+      "landmark": {
+        "number": 2,
+        "state": "open",
+        "year": null,
+        "by": "Clay Mathematics Institute (2000)",
+        "outcome": "On a projective non-singular complex algebraic variety, every Hodge class is a rational linear combination of algebraic cycle classes."
+      }
     },
     {
       "id": "wiles_flt",
@@ -1126,7 +1301,21 @@ window.GAP_GRAPH_DATA = {
       "reinforces": [
         "godel_incompleteness"
       ],
-      "pitfall": "Popular: 'NP means not polynomial'. Standard: NP = decision problems whose yes-instances have certificates verifiable in polynomial time (nondeterministic polynomial time)."
+      "pitfall": "Popular: 'NP means not polynomial'. Standard: NP = decision problems whose yes-instances have certificates verifiable in polynomial time (nondeterministic polynomial time).",
+      "collection": "millennium_7",
+      "landmark": {
+        "number": 4,
+        "state": "open",
+        "year": null,
+        "by": "Clay Mathematics Institute (2000)",
+        "outcome": "Decide whether every problem whose solution can be verified in polynomial time can also be solved in polynomial time."
+      },
+      "also_in": [
+        {
+          "collection": "smale_18",
+          "number": 3
+        }
+      ]
     },
     {
       "id": "yang_mills_mass_gap",
@@ -1144,7 +1333,15 @@ window.GAP_GRAPH_DATA = {
       "reinforces": [
         "schrodinger_qm",
         "general_relativity"
-      ]
+      ],
+      "collection": "millennium_7",
+      "landmark": {
+        "number": 7,
+        "state": "open",
+        "year": null,
+        "by": "Clay Mathematics Institute (2000)",
+        "outcome": "Prove quantum Yang-Mills theory exists rigorously on R^4 for any compact simple gauge group and has a positive mass gap."
+      }
     },
     {
       "id": "bsd_conjecture",
@@ -1162,7 +1359,15 @@ window.GAP_GRAPH_DATA = {
       "reinforces": [
         "wiles_flt",
         "riemann_hypothesis"
-      ]
+      ],
+      "collection": "millennium_7",
+      "landmark": {
+        "number": 1,
+        "state": "open",
+        "year": null,
+        "by": "Clay Mathematics Institute (2000)",
+        "outcome": "The algebraic rank of an elliptic curve over Q equals the order of vanishing of its L-function L(E, s) at s = 1."
+      }
     },
     {
       "id": "hilbert_23_problems",
@@ -1209,7 +1414,7 @@ window.GAP_GRAPH_DATA = {
       "field": "Set Theory",
       "tier": "bridge",
       "depth": "reading",
-      "status": "horizon",
+      "status": "improving",
       "requires_all": [
         "zfc_set_theory"
       ],
@@ -1222,7 +1427,9 @@ window.GAP_GRAPH_DATA = {
         "year": 1963,
         "by": "Gödel (1940), Cohen (1963)",
         "outcome": "CH is independent of ZFC: it can be neither proved nor refuted from the axioms."
-      }
+      },
+      "evidence_ref": "training/daily/2026-12-21.md#Set7-1",
+      "gap_ref": "negation"
     },
     {
       "id": "hp02_arithmetic_consistency",
@@ -1252,7 +1459,7 @@ window.GAP_GRAPH_DATA = {
       "field": "Geometry",
       "tier": "intermediate",
       "depth": "reading",
-      "status": "horizon",
+      "status": "active_gap",
       "requires_all": [
         "plane_geom",
         "group_subgroup"
@@ -1266,7 +1473,9 @@ window.GAP_GRAPH_DATA = {
         "year": 1900,
         "by": "Dehn (1900), Sydler (1965)",
         "outcome": "No: equal volume does not imply scissors-congruence; the Dehn invariant together with volume is a complete invariant (Sydler)."
-      }
+      },
+      "evidence_ref": "training/daily/2026-12-21.md#Set7-2",
+      "gap_ref": "Dehn Invariant"
     },
     {
       "id": "hp04_straight_line_geometries",
@@ -1274,7 +1483,7 @@ window.GAP_GRAPH_DATA = {
       "field": "Geometry",
       "tier": "graduate",
       "depth": "reading",
-      "status": "horizon",
+      "status": "active_gap",
       "requires_all": [
         "manifolds_riemann"
       ],
@@ -1287,7 +1496,9 @@ window.GAP_GRAPH_DATA = {
         "year": null,
         "by": "Busemann, Pogorelov and others",
         "outcome": "Too loosely posed to call solved; explored through Hilbert/Finsler geometries and metrics whose geodesics are straight lines."
-      }
+      },
+      "evidence_ref": "training/daily/2026-12-21.md#Set9-1",
+      "gap_ref": "Taxicab"
     },
     {
       "id": "hp05_lie_groups_continuous",
@@ -1295,7 +1506,7 @@ window.GAP_GRAPH_DATA = {
       "field": "Topological Groups / Lie Theory",
       "tier": "frontier",
       "depth": "reading",
-      "status": "horizon",
+      "status": "active_gap",
       "requires_all": [
         "lie_algebra"
       ],
@@ -1308,7 +1519,9 @@ window.GAP_GRAPH_DATA = {
         "year": 1952,
         "by": "Gleason, Montgomery–Zippin (1952), Yamabe (1953)",
         "outcome": "Yes: every locally Euclidean topological group is a Lie group (the stronger Hilbert–Smith conjecture is still open)."
-      }
+      },
+      "evidence_ref": "training/daily/2026-12-21.md#Set7-3",
+      "gap_ref": "Hilbert's 5th Problem"
     },
     {
       "id": "hp06_axioms_of_physics",
@@ -1340,7 +1553,7 @@ window.GAP_GRAPH_DATA = {
       "field": "Number Theory",
       "tier": "bridge",
       "depth": "reading",
-      "status": "horizon",
+      "status": "improving",
       "requires_all": [
         "classical_constructions_impossibility",
         "de_moivre_complex"
@@ -1354,7 +1567,9 @@ window.GAP_GRAPH_DATA = {
         "year": 1934,
         "by": "Gelfond, Schneider (1934)",
         "outcome": "Yes: a^b is transcendental for algebraic a ≠ 0, 1 and irrational algebraic b (Gelfond–Schneider theorem)."
-      }
+      },
+      "evidence_ref": "training/daily/2026-12-21.md#Set7-4",
+      "gap_ref": "Gelfond–Schneider Theorem"
     },
     {
       "id": "hp08_prime_number_problems",
@@ -1362,7 +1577,7 @@ window.GAP_GRAPH_DATA = {
       "field": "Number Theory",
       "tier": "graduate",
       "depth": "reading",
-      "status": "horizon",
+      "status": "active_gap",
       "requires_all": [
         "analytic_number_theory"
       ],
@@ -1378,7 +1593,9 @@ window.GAP_GRAPH_DATA = {
         "year": null,
         "by": "Chen (1973), Helfgott (2013), Zhang (2013)",
         "outcome": "Open: RH, Goldbach and twin primes remain unsolved; partial results include Chen's 1+2 theorem, ternary Goldbach and bounded prime gaps."
-      }
+      },
+      "evidence_ref": "training/daily/2026-12-21.md#Set9-2",
+      "gap_ref": "Goldbach"
     },
     {
       "id": "hp09_reciprocity_laws",
@@ -1386,7 +1603,7 @@ window.GAP_GRAPH_DATA = {
       "field": "Algebraic Number Theory",
       "tier": "graduate",
       "depth": "reading",
-      "status": "horizon",
+      "status": "improving",
       "requires_all": [
         "abel_ruffini_galois",
         "commutative_ring_ideals"
@@ -1400,7 +1617,9 @@ window.GAP_GRAPH_DATA = {
         "year": 1927,
         "by": "Artin (1927)",
         "outcome": "Artin reciprocity settles the abelian case; the non-abelian case is the Langlands program."
-      }
+      },
+      "evidence_ref": "training/daily/2026-12-21.md#Set8-2",
+      "gap_ref": "Quadratic Reciprocity"
     },
     {
       "id": "hp10_diophantine_decidability",
@@ -1408,7 +1627,7 @@ window.GAP_GRAPH_DATA = {
       "field": "Logic / Number Theory",
       "tier": "bridge",
       "depth": "reading",
-      "status": "horizon",
+      "status": "active_gap",
       "requires_all": [
         "diagonalization",
         "divisibility_prt"
@@ -1422,7 +1641,9 @@ window.GAP_GRAPH_DATA = {
         "year": 1970,
         "by": "Davis, Putnam, Robinson, Matiyasevich (1970)",
         "outcome": "No: no algorithm decides solvability of all Diophantine equations (MRDP theorem)."
-      }
+      },
+      "evidence_ref": "training/daily/2026-12-21.md#Set8-3",
+      "gap_ref": "MRDP Theorem"
     },
     {
       "id": "hp11_quadratic_forms_number_fields",
@@ -1430,7 +1651,7 @@ window.GAP_GRAPH_DATA = {
       "field": "Number Theory / Algebra",
       "tier": "bridge",
       "depth": "reading",
-      "status": "horizon",
+      "status": "active_gap",
       "requires_all": [
         "commutative_ring_ideals",
         "euclidean_lattice_theory"
@@ -1444,7 +1665,9 @@ window.GAP_GRAPH_DATA = {
         "year": 1924,
         "by": "Hasse (1924), Siegel",
         "outcome": "Quadratic forms over number fields are classified by the Hasse–Minkowski local–global principle; largely solved, with integral versions developed later."
-      }
+      },
+      "evidence_ref": "training/daily/2026-12-21.md#Set8-4",
+      "gap_ref": "Hasse–Minkowski Theorem"
     },
     {
       "id": "hp12_kronecker_jugendtraum",
@@ -1477,7 +1700,7 @@ window.GAP_GRAPH_DATA = {
       "field": "Analysis / Algebra",
       "tier": "graduate",
       "depth": "reading",
-      "status": "horizon",
+      "status": "active_gap",
       "requires_all": [
         "abel_ruffini_galois",
         "metric_compactness"
@@ -1491,7 +1714,9 @@ window.GAP_GRAPH_DATA = {
         "year": 1957,
         "by": "Kolmogorov, Arnold (1957)",
         "outcome": "The continuous version of Hilbert's conjecture is false (every continuous multivariable function composes from one-variable functions and addition); the algebraic/analytic variants are open."
-      }
+      },
+      "evidence_ref": "training/daily/2026-12-21.md#Set9-3",
+      "gap_ref": "Kolmogorov–Arnold"
     },
     {
       "id": "hp14_invariant_ring_finiteness",
@@ -1499,7 +1724,7 @@ window.GAP_GRAPH_DATA = {
       "field": "Invariant Theory / Algebra",
       "tier": "bridge",
       "depth": "reading",
-      "status": "horizon",
+      "status": "active_gap",
       "requires_all": [
         "commutative_ring_ideals",
         "group_subgroup"
@@ -1513,7 +1738,9 @@ window.GAP_GRAPH_DATA = {
         "year": 1959,
         "by": "Nagata (1959)",
         "outcome": "No: the ring of invariants of a group action need not be finitely generated (Nagata's counterexample)."
-      }
+      },
+      "evidence_ref": "training/daily/2026-12-21.md#Set9-4",
+      "gap_ref": "Nagata"
     },
     {
       "id": "hp15_schubert_calculus",
@@ -1556,7 +1783,13 @@ window.GAP_GRAPH_DATA = {
         "year": null,
         "by": "Harnack (1876), Ilyashenko, Écalle (1991)",
         "outcome": "Open: the maximum number of limit cycles of planar polynomial vector fields (H(n)) is unknown, even for n = 2; finiteness per field is known."
-      }
+      },
+      "also_in": [
+        {
+          "collection": "smale_18",
+          "number": 13
+        }
+      ]
     },
     {
       "id": "hp17_sums_of_squares",
@@ -1708,6 +1941,768 @@ window.GAP_GRAPH_DATA = {
         "by": "Weierstrass, Hilbert, Tonelli, De Giorgi and others",
         "outcome": "A programmatic call to extend the method; there is no single problem to solve."
       }
+    },
+    {
+      "id": "landau02_twin_primes",
+      "label": "Twin Prime Conjecture",
+      "field": "Analytic Number Theory",
+      "tier": "grand",
+      "depth": "proof",
+      "status": "long_horizon",
+      "requires_all": [
+        "analytic_number_theory"
+      ],
+      "requires_any": [],
+      "reinforces": [
+        "goldbach_chen"
+      ],
+      "collection": "landau_4",
+      "landmark": {
+        "number": 2,
+        "state": "partial",
+        "year": 2013,
+        "by": "Yitang Zhang (2013), Maynard–Tao (2013)",
+        "outcome": "Infinitely many prime gaps <= 246 are proved; the exact gap 2 remains open."
+      }
+    },
+    {
+      "id": "landau03_legendre",
+      "label": "Legendre's Conjecture (Primes Between n^2 and (n+1)^2)",
+      "field": "Analytic Number Theory",
+      "tier": "grand",
+      "depth": "proof",
+      "status": "long_horizon",
+      "requires_all": [
+        "analytic_number_theory"
+      ],
+      "requires_any": [],
+      "reinforces": [],
+      "collection": "landau_4",
+      "landmark": {
+        "number": 3,
+        "state": "open",
+        "year": null,
+        "by": "Adrien-Marie Legendre (1798)",
+        "outcome": "Open: whether a prime always lies strictly between n^2 and (n+1)^2 for every positive integer n."
+      }
+    },
+    {
+      "id": "landau04_n2_plus_1",
+      "label": "Primes of the Form n^2 + 1",
+      "field": "Analytic Number Theory",
+      "tier": "grand",
+      "depth": "proof",
+      "status": "long_horizon",
+      "requires_all": [
+        "analytic_number_theory",
+        "divisibility_prt"
+      ],
+      "requires_any": [],
+      "reinforces": [],
+      "collection": "landau_4",
+      "landmark": {
+        "number": 4,
+        "state": "open",
+        "year": null,
+        "by": "Euler, Landau (1912), Iwaniec (1978)",
+        "outcome": "Open: whether infinitely many primes take the form n^2 + 1; Iwaniec proved infinitely many P_2 values."
+      }
+    },
+    {
+      "id": "greek01_angle_trisection",
+      "label": "Angle Trisection (Straightedge & Compass)",
+      "field": "Field Theory / Geometry",
+      "tier": "intermediate",
+      "depth": "proof",
+      "status": "active_gap",
+      "requires_all": [
+        "ring_axioms",
+        "plane_geom"
+      ],
+      "requires_any": [],
+      "reinforces": [
+        "classical_constructions_impossibility"
+      ],
+      "collection": "greek_constructions_3",
+      "landmark": {
+        "number": 1,
+        "state": "solved",
+        "year": 1837,
+        "by": "Pierre Wantzel (1837)",
+        "outcome": "Impossible for a general angle (e.g. 60 deg): constructible lengths lie in degree-2^k extensions, whereas cos(20 deg) has degree 3."
+      },
+      "gap_ref": "Constructible Numbers",
+      "evidence_ref": "training/daily/2026-12-21.md#Set6-3"
+    },
+    {
+      "id": "greek02_doubling_cube",
+      "label": "Doubling the Cube (Delian Problem)",
+      "field": "Field Theory / Geometry",
+      "tier": "intermediate",
+      "depth": "proof",
+      "status": "active_gap",
+      "requires_all": [
+        "ring_axioms",
+        "plane_geom"
+      ],
+      "requires_any": [],
+      "reinforces": [
+        "classical_constructions_impossibility"
+      ],
+      "collection": "greek_constructions_3",
+      "landmark": {
+        "number": 2,
+        "state": "solved",
+        "year": 1837,
+        "by": "Pierre Wantzel (1837)",
+        "outcome": "Impossible: 2^(1/3) has algebraic degree 3 over Q, not a power of 2."
+      },
+      "evidence_ref": "training/daily/2026-12-21.md#Set8-1",
+      "gap_ref": "Doubling the Cube"
+    },
+    {
+      "id": "greek03_squaring_circle",
+      "label": "Squaring the Circle",
+      "field": "Field Theory / Transcendence",
+      "tier": "intermediate",
+      "depth": "proof",
+      "status": "improving",
+      "requires_all": [
+        "ring_axioms",
+        "plane_geom",
+        "de_moivre_complex"
+      ],
+      "requires_any": [],
+      "reinforces": [
+        "classical_constructions_impossibility"
+      ],
+      "collection": "greek_constructions_3",
+      "landmark": {
+        "number": 3,
+        "state": "solved",
+        "year": 1882,
+        "by": "Ferdinand von Lindemann (1882)",
+        "outcome": "Impossible: pi is transcendental (not algebraic over Q), hence sqrt(pi) is not constructible."
+      },
+      "gap_ref": "Squaring the Circle",
+      "evidence_ref": "training/daily/2026-12-21.md#Set6-4"
+    },
+    {
+      "id": "smale04_shub_smale",
+      "label": "Shub-Smale Tau-Conjecture (Integer Zeros of Polynomials)",
+      "field": "Algebraic Complexity",
+      "tier": "graduate",
+      "depth": "reading",
+      "status": "horizon",
+      "requires_all": [
+        "abel_ruffini_galois",
+        "divisibility_prt"
+      ],
+      "requires_any": [],
+      "reinforces": [],
+      "collection": "smale_18",
+      "landmark": {
+        "number": 4,
+        "state": "open",
+        "year": null,
+        "by": "Michael Shub, Steve Smale (1995)",
+        "outcome": "Open: relate the number of distinct integer roots of a polynomial to its straight-line program complexity."
+      }
+    },
+    {
+      "id": "smale05_diophantine_height",
+      "label": "Height Bounds for Diophantine Curves",
+      "field": "Arithmetic Geometry",
+      "tier": "graduate",
+      "depth": "reading",
+      "status": "horizon",
+      "requires_all": [
+        "algebraic_geom_cohomology",
+        "divisibility_prt"
+      ],
+      "requires_any": [],
+      "reinforces": [],
+      "collection": "smale_18",
+      "landmark": {
+        "number": 5,
+        "state": "open",
+        "year": null,
+        "by": "Steve Smale (1998)",
+        "outcome": "Open: decide if the height of rational points on a curve of degree d can be bounded polynomially in d."
+      }
+    },
+    {
+      "id": "smale06_celestial_equilibria",
+      "label": "Finiteness of Relative Equilibria (Celestial Mechanics)",
+      "field": "Dynamical Systems / Mechanics",
+      "tier": "bridge",
+      "depth": "reading",
+      "status": "horizon",
+      "requires_all": [
+        "newton_kepler",
+        "multivar_calc"
+      ],
+      "requires_any": [],
+      "reinforces": [],
+      "collection": "smale_18",
+      "landmark": {
+        "number": 6,
+        "state": "partial",
+        "year": 2012,
+        "by": "Hampton–Moeckel (2006), Albouy–Kaloshin (2012)",
+        "outcome": "Finiteness proved for N=4 and generically for N=5; general N >= 5 remains open."
+      }
+    },
+    {
+      "id": "smale07_sphere_points",
+      "label": "Distribution of Points on the 2-Sphere (Logarithmic Energy)",
+      "field": "Approximation Theory / Geometry",
+      "tier": "bridge",
+      "depth": "reading",
+      "status": "horizon",
+      "requires_all": [
+        "multivar_calc",
+        "non_euclidean_geom"
+      ],
+      "requires_any": [],
+      "reinforces": [],
+      "collection": "smale_18",
+      "landmark": {
+        "number": 7,
+        "state": "open",
+        "year": null,
+        "by": "Steve Smale (1998)",
+        "outcome": "Open: produce in polynomial time N points on S^2 whose logarithmic energy is within C log N of the minimum."
+      }
+    },
+    {
+      "id": "smale08_general_equilibrium",
+      "label": "Dynamics of General Economic Equilibrium",
+      "field": "Mathematical Economics / ODE",
+      "tier": "bridge",
+      "depth": "reading",
+      "status": "horizon",
+      "requires_all": [
+        "game_equilibria",
+        "ode_uniqueness"
+      ],
+      "requires_any": [],
+      "reinforces": [],
+      "collection": "smale_18",
+      "landmark": {
+        "number": 8,
+        "state": "open",
+        "year": null,
+        "by": "Steve Smale (1998)",
+        "outcome": "Open: extend the static Arrow-Debreu equilibrium model to realistic price-adjustment dynamics."
+      }
+    },
+    {
+      "id": "smale09_strongly_poly_lp",
+      "label": "Linear Programming in Strongly Polynomial Time",
+      "field": "Optimization / Complexity",
+      "tier": "bridge",
+      "depth": "reading",
+      "status": "horizon",
+      "requires_all": [
+        "eigen_spectral",
+        "graph_primitives"
+      ],
+      "requires_any": [],
+      "reinforces": [],
+      "collection": "smale_18",
+      "landmark": {
+        "number": 9,
+        "state": "open",
+        "year": null,
+        "by": "Steve Smale (1998)",
+        "outcome": "Open: find an LP algorithm running in polynomial time in the number of variables and constraints alone."
+      }
+    },
+    {
+      "id": "smale10_pugh_closing_lemma",
+      "label": "Pugh's Closing Lemma (C^r Dynamics)",
+      "field": "Dynamical Systems",
+      "tier": "graduate",
+      "depth": "reading",
+      "status": "horizon",
+      "requires_all": [
+        "manifolds_riemann",
+        "ode_uniqueness"
+      ],
+      "requires_any": [],
+      "reinforces": [],
+      "collection": "smale_18",
+      "landmark": {
+        "number": 10,
+        "state": "open",
+        "year": null,
+        "by": "Charles Pugh (1967)",
+        "outcome": "Proved for C^1; open in general for C^r (r >= 2) diffeomorphisms and flows."
+      }
+    },
+    {
+      "id": "smale11_1d_hyperbolic",
+      "label": "Hyperbolicity in 1D Real Polynomial Dynamics",
+      "field": "Dynamical Systems",
+      "tier": "bridge",
+      "depth": "reading",
+      "status": "horizon",
+      "requires_all": [
+        "calc_power_rule",
+        "metric_compactness"
+      ],
+      "requires_any": [],
+      "reinforces": [],
+      "collection": "smale_18",
+      "landmark": {
+        "number": 11,
+        "state": "solved",
+        "year": 2007,
+        "by": "Kozlovski, Shen, van Strien (2007)",
+        "outcome": "Solved affirmatively: hyperbolic polynomials are dense among real polynomials of any fixed degree."
+      }
+    },
+    {
+      "id": "smale12_centralizers",
+      "label": "Centralizers of Diffeomorphisms",
+      "field": "Dynamical Systems / Topology",
+      "tier": "graduate",
+      "depth": "reading",
+      "status": "horizon",
+      "requires_all": [
+        "manifolds_riemann",
+        "group_subgroup"
+      ],
+      "requires_any": [],
+      "reinforces": [],
+      "collection": "smale_18",
+      "landmark": {
+        "number": 12,
+        "state": "solved",
+        "year": 2009,
+        "by": "Bonatti, Crovisier, Wilkinson (2009)",
+        "outcome": "Solved for C^1: a generic C^1 diffeomorphism on a closed manifold has trivial centralizer."
+      }
+    },
+    {
+      "id": "smale14_lorenz_attractor",
+      "label": "Lorenz Attractor (Rigorous Chaos Proof)",
+      "field": "Dynamical Systems / ODE",
+      "tier": "bridge",
+      "depth": "reading",
+      "status": "horizon",
+      "requires_all": [
+        "ode_uniqueness",
+        "metric_compactness"
+      ],
+      "requires_any": [],
+      "reinforces": [],
+      "collection": "smale_18",
+      "landmark": {
+        "number": 14,
+        "state": "solved",
+        "year": 2002,
+        "by": "Warwick Tucker (2002)",
+        "outcome": "Solved: proved rigorously via interval arithmetic that the classical Lorenz equations support a strange attractor."
+      }
+    },
+    {
+      "id": "smale16_jacobian_conjecture",
+      "label": "Jacobian Conjecture",
+      "field": "Algebraic Geometry / Algebra",
+      "tier": "graduate",
+      "depth": "reading",
+      "status": "horizon",
+      "requires_all": [
+        "commutative_ring_ideals",
+        "multivar_calc"
+      ],
+      "requires_any": [],
+      "reinforces": [],
+      "collection": "smale_18",
+      "landmark": {
+        "number": 16,
+        "state": "open",
+        "year": null,
+        "by": "Ott-Heinrich Keller (1939)",
+        "outcome": "Open for n >= 2: whether a polynomial map C^n -> C^n with constant nonzero Jacobian determinant must have a polynomial inverse."
+      }
+    },
+    {
+      "id": "smale17_poly_systems",
+      "label": "Polynomial Systems in Average Polynomial Time",
+      "field": "Numerical Algebraic Geometry",
+      "tier": "graduate",
+      "depth": "reading",
+      "status": "horizon",
+      "requires_all": [
+        "eigen_spectral",
+        "de_moivre_complex",
+        "expectation_linearity"
+      ],
+      "requires_any": [],
+      "reinforces": [],
+      "collection": "smale_18",
+      "landmark": {
+        "number": 17,
+        "state": "solved",
+        "year": 2017,
+        "by": "Beltrán–Pardo (2009), Lairez (2017)",
+        "outcome": "Solved: Lairez gave a deterministic rigid-continuation algorithm running in average polynomial time."
+      }
+    },
+    {
+      "id": "smale18_limits_of_intelligence",
+      "label": "Limits of Intelligence (Human & Artificial)",
+      "field": "Foundations / AI / Complexity",
+      "tier": "grand",
+      "depth": "reading",
+      "status": "horizon",
+      "requires_all": [
+        "godel_incompleteness",
+        "p_vs_np"
+      ],
+      "requires_any": [],
+      "reinforces": [],
+      "collection": "smale_18",
+      "landmark": {
+        "number": 18,
+        "state": "vague",
+        "year": null,
+        "by": "Steve Smale (1998)",
+        "outcome": "Open-ended conceptual question on the mathematical limits of learning, reasoning, and intelligence."
+      }
+    },
+    {
+      "id": "abc_szpiro",
+      "label": "ABC Conjecture & Szpiro's Conjecture (1981/1985, rad(abc))",
+      "field": "Number Theory / Diophantine Geometry",
+      "tier": "graduate",
+      "depth": "proof",
+      "status": "active_gap",
+      "requires_all": [
+        "divisibility_prt",
+        "analytic_number_theory"
+      ],
+      "requires_any": [],
+      "reinforces": [
+        "wiles_flt",
+        "bsd_conjecture"
+      ],
+      "pitfall": "Popular: 'ABC says a+b=c has few prime factors'. Standard: for every eps > 0, coprime positive integers a+b=c satisfy c <= K(eps) * rad(abc)^(1+eps). Note: Dec 2026 AI announcements include Lean statement files with sorry placeholders, not yet independently verified.",
+      "gap_ref": "abc Conjecture",
+      "evidence_ref": "training/daily/2026-12-21.md#Set2-4"
+    },
+    {
+      "id": "roth_subspace",
+      "label": "Roth's Theorem & Schmidt Subspace Theorem (1955/1972)",
+      "field": "Diophantine Approximation",
+      "tier": "graduate",
+      "depth": "proof",
+      "status": "horizon",
+      "requires_all": [
+        "divisibility_prt",
+        "calc_power_rule"
+      ],
+      "requires_any": [],
+      "reinforces": [
+        "abc_szpiro"
+      ],
+      "pitfall": "Classical Roth (1955) is ineffective: it proves finitely many rational approximations |alpha - p/q| < q^(-2-eps) exist without bounding their size; 'effective Roth' requires an explicit computable bound."
+    },
+    {
+      "id": "mordell_shafarevich",
+      "label": "Mordell Conjecture / Faltings' Theorem & Shafarevich (1922/1983)",
+      "field": "Arithmetic Geometry",
+      "tier": "graduate",
+      "depth": "proof",
+      "status": "active_gap",
+      "requires_all": [
+        "algebraic_geom_cohomology",
+        "commutative_ring_ideals"
+      ],
+      "requires_any": [],
+      "reinforces": [
+        "bsd_conjecture",
+        "wiles_flt"
+      ],
+      "pitfall": "Faltings (1983) proved a smooth curve of genus g >= 2 over a number field has finitely many rational points, but ineffectively (no algorithm to enumerate them all); 'effective Mordell' seeks computable height bounds.",
+      "gap_ref": "Faltings' Theorem",
+      "evidence_ref": "training/daily/2026-12-21.md#Set4-1"
+    },
+    {
+      "id": "vojta_bombieri_lang",
+      "label": "Vojta's Conjecture & Bombieri-Lang Conjecture (1987, Heights)",
+      "field": "Arithmetic Geometry",
+      "tier": "grand",
+      "depth": "proof",
+      "status": "long_horizon",
+      "requires_all": [
+        "abc_szpiro",
+        "mordell_shafarevich"
+      ],
+      "requires_any": [],
+      "reinforces": [
+        "roth_subspace"
+      ]
+    },
+    {
+      "id": "zilber_pink_shimura",
+      "label": "Zilber-Pink Conjecture & Mixed Shimura Varieties (2000s)",
+      "field": "Arithmetic Geometry / Model Theory",
+      "tier": "grand",
+      "depth": "proof",
+      "status": "long_horizon",
+      "requires_all": [
+        "algebraic_geom_cohomology",
+        "manifolds_riemann",
+        "group_subgroup"
+      ],
+      "requires_any": [],
+      "reinforces": [
+        "bsd_conjecture"
+      ]
+    },
+    {
+      "id": "artin_dedekind_lfunctions",
+      "label": "ERH, Artin Conjecture & Dedekind Zeta Conjecture (L-Functions)",
+      "field": "Analytic Number Theory / Langlands",
+      "tier": "graduate",
+      "depth": "proof",
+      "status": "active_gap",
+      "requires_all": [
+        "analytic_number_theory",
+        "group_subgroup",
+        "abel_ruffini_galois"
+      ],
+      "requires_any": [],
+      "reinforces": [
+        "riemann_hypothesis"
+      ],
+      "gap_ref": "Dedekind Zeta Function",
+      "evidence_ref": "training/daily/2026-12-21.md#Set5-1"
+    },
+    {
+      "id": "skolem_problem",
+      "label": "Skolem's Problem & Linear Recurrence Decidability (1934)",
+      "field": "Number Theory / Computability",
+      "tier": "bridge",
+      "depth": "proof",
+      "status": "horizon",
+      "requires_all": [
+        "eigen_spectral",
+        "diagonalization"
+      ],
+      "requires_any": [],
+      "reinforces": [
+        "p_vs_np"
+      ]
+    },
+    {
+      "id": "inverse_tangent_problems",
+      "label": "Inverse Tangent Problems (1638, Debeaune/Descartes; Newton Fluxions 1671/1736 -> ODE)",
+      "field": "Differential Equations / Calculus",
+      "tier": "intermediate",
+      "depth": "reading",
+      "status": "horizon",
+      "requires_all": [
+        "calc_integration",
+        "ode_uniqueness"
+      ],
+      "requires_any": [],
+      "reinforces": [
+        "brachistochrone_variations"
+      ]
+    },
+    {
+      "id": "laplace_heat_bvp",
+      "label": "Heat & Laplace Equations — Boundary-Value Problems (∇²v=0, v_t=α∇²v, 1782/1822)",
+      "field": "Differential Equations",
+      "tier": "intermediate",
+      "depth": "reading",
+      "status": "horizon",
+      "requires_all": [
+        "pde_core",
+        "multivar_calc"
+      ],
+      "requires_any": [],
+      "reinforces": [
+        "fourier_analysis"
+      ]
+    },
+    {
+      "id": "separation_of_variables",
+      "label": "Separation of Variables & Trigonometric Expansion (PDE, 1750s/1822)",
+      "field": "Differential Equations",
+      "tier": "intermediate",
+      "depth": "operational",
+      "status": "horizon",
+      "requires_all": [
+        "pde_core",
+        "ode_uniqueness"
+      ],
+      "requires_any": [],
+      "reinforces": [
+        "fourier_analysis"
+      ]
+    },
+    {
+      "id": "schanuel_conjecture",
+      "label": "Schanuel's Conjecture (1960s, Transcendence Degree of z_i & e^{z_i})",
+      "field": "Transcendental Number Theory / Model Theory",
+      "tier": "frontier",
+      "depth": "reading",
+      "status": "horizon",
+      "requires_all": [
+        "hp07_transcendence_gelfond_schneider"
+      ],
+      "requires_any": [],
+      "reinforces": [
+        "greek03_squaring_circle"
+      ]
+    },
+    {
+      "id": "lindemann_weierstrass",
+      "label": "Lindemann-Weierstrass Theorem (1873 Hermite e, 1882 Lindemann π, 1885)",
+      "field": "Transcendental Number Theory",
+      "tier": "bridge",
+      "depth": "reading",
+      "status": "horizon",
+      "requires_all": [
+        "calc_power_rule"
+      ],
+      "requires_any": [],
+      "reinforces": [
+        "greek03_squaring_circle",
+        "schanuel_conjecture"
+      ]
+    },
+    {
+      "id": "open_irrationality_constants",
+      "label": "Open Irrationality Problems (γ, G, Γ(1/5), e+π, ζ(5); Waldschmidt 2004)",
+      "field": "Transcendental Number Theory / Analysis",
+      "tier": "frontier",
+      "depth": "reading",
+      "status": "horizon",
+      "requires_all": [
+        "analytic_number_theory",
+        "lindemann_weierstrass"
+      ],
+      "requires_any": [],
+      "reinforces": [
+        "schanuel_conjecture"
+      ]
+    },
+    {
+      "id": "paraconsistent_logic",
+      "label": "Paraconsistent Logic (Rejecting Principle of Explosion, 1960s)",
+      "field": "Mathematical Logic / Non-Classical Logic",
+      "tier": "bridge",
+      "depth": "reading",
+      "status": "horizon",
+      "requires_all": [
+        "first_order_logic"
+      ],
+      "requires_any": [],
+      "reinforces": [
+        "godel_incompleteness"
+      ]
+    },
+    {
+      "id": "injectivity_radius",
+      "label": "Injectivity Radius (inj) & Volume Bounds (Riemannian / Hyperbolic Geometry)",
+      "field": "Riemannian / Hyperbolic Geometry",
+      "tier": "frontier",
+      "depth": "reading",
+      "status": "horizon",
+      "requires_all": [
+        "manifolds_riemann"
+      ],
+      "requires_any": [],
+      "reinforces": [
+        "non_euclidean_geom"
+      ]
+    },
+    {
+      "id": "five_color_theorem",
+      "label": "Five Color Theorem (1890, Heawood; Kempe Chains + Euler Formula)",
+      "field": "Graph Theory / Combinatorics",
+      "tier": "core",
+      "depth": "proof",
+      "status": "horizon",
+      "requires_all": [
+        "graph_primitives",
+        "euler_characteristic"
+      ],
+      "requires_any": [],
+      "reinforces": [
+        "four_color_theorem"
+      ]
+    },
+    {
+      "id": "calabi_yau_conjecture",
+      "label": "Calabi Conjecture / Yau Theorem & Calabi-Yau Manifolds (1954/1977)",
+      "field": "Differential / Complex Geometry (PDE)",
+      "tier": "frontier",
+      "depth": "reading",
+      "status": "horizon",
+      "requires_all": [
+        "manifolds_riemann",
+        "pde_core"
+      ],
+      "requires_any": [],
+      "reinforces": [
+        "algebraic_geom_cohomology",
+        "general_relativity"
+      ]
+    },
+    {
+      "id": "erdos_339_additive_basis",
+      "label": "Erdős Problem #339 (Additive Basis, Distinct-Element Sums & Lower Density)",
+      "field": "Additive Combinatorics / Number Theory",
+      "tier": "frontier",
+      "depth": "reading",
+      "status": "horizon",
+      "requires_all": [
+        "analytic_number_theory",
+        "inclusion_exclusion"
+      ],
+      "requires_any": [],
+      "reinforces": [
+        "goldbach_chen"
+      ]
+    },
+    {
+      "id": "nesterov_acceleration",
+      "label": "Nesterov Accelerated Gradient (NAG, 1983; Optimal O(1/k^2) Convex Optimization)",
+      "field": "Convex Optimization / Numerical Analysis",
+      "tier": "intermediate",
+      "depth": "operational",
+      "status": "horizon",
+      "requires_all": [
+        "multivar_calc",
+        "ode_uniqueness"
+      ],
+      "requires_any": [],
+      "reinforces": [
+        "calc_power_rule"
+      ]
+    },
+    {
+      "id": "cfsg_finite_simple_groups",
+      "label": "Classification of Finite Simple Groups (CFSG, 1983/2004; 18 Infinite Families + 26 Sporadic incl. Monster M)",
+      "field": "Finite Group Theory / Abstract Algebra",
+      "tier": "frontier",
+      "depth": "reading",
+      "status": "horizon",
+      "requires_all": [
+        "group_subgroup"
+      ],
+      "requires_any": [],
+      "reinforces": [
+        "lean4_mathlib"
+      ]
     }
   ]
 };

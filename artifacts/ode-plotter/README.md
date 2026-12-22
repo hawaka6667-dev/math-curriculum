@@ -1,5 +1,7 @@
 # ODE Plotter
 
+**Version:** `v1.0.0`
+
 A dependency-free browser application for exploring first-order ordinary
 differential equations (ODEs) of the form
 

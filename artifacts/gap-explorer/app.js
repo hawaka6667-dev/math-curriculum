@@ -73,28 +73,109 @@
   const edgeModeSelect = document.getElementById("edge-mode-select");
   const showReinforcesEl = document.getElementById("show-reinforces");
   const resetBtn = document.getElementById("reset-btn");
+  const toggleTopBtn = document.getElementById("toggle-top-btn");
+  const toggleInspectorBtn = document.getElementById("toggle-inspector-btn");
+  const expandTopBtn = document.getElementById("expand-top-btn");
+  const expandInspectorBtn = document.getElementById("expand-inspector-btn");
   const tierColumnsEl = document.getElementById("tier-columns");
   const edgeLayerEl = document.getElementById("edge-layer");
+  const scrollEl = document.getElementById("graph-scroll");
   const stageEl = document.getElementById("graph-stage");
+  const zoomInBtn = document.getElementById("zoom-in-btn");
+  const zoomOutBtn = document.getElementById("zoom-out-btn");
+  const zoomResetBtn = document.getElementById("zoom-reset-btn");
+  const zoomFitBtn = document.getElementById("zoom-fit-btn");
   const summaryBadge = document.getElementById("summary-badge");
   const inspectorEmpty = document.getElementById("inspector-empty");
   const inspectorDetail = document.getElementById("inspector-detail");
   const frontierQuick = document.getElementById("frontier-quick");
 
-  function membersOf(collectionKey) {
-    return nodes
-      .filter((n) => n.collection === collectionKey && n.landmark)
-      .sort((a, b) => a.landmark.number - b.landmark.number);
+  // Viewport transform state for GPU-composited pan & zoom.
+  const MIN_ZOOM = 0.2;
+  const MAX_ZOOM = 2.2;
+  const view = { tx: 0, ty: 0, scale: 1 };
+  let panState = null;
+  let suppressClickUntil = 0;
+
+  function clampScale(s) {
+    return Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, s));
   }
 
-  function addOptGroup(select, label, items) {
+  function applyTransform() {
+    stageEl.style.transform = `translate3d(${view.tx}px, ${view.ty}px, 0) scale(${view.scale})`;
+    if (zoomResetBtn) zoomResetBtn.textContent = `${Math.round(view.scale * 100)}%`;
+  }
+
+  function zoomAt(nextScale, clientX, clientY) {
+    const clamped = clampScale(nextScale);
+    const rect = scrollEl.getBoundingClientRect();
+    const px = clientX - rect.left;
+    const py = clientY - rect.top;
+    // Keep the point under the cursor stationary in canvas coordinates.
+    const worldX = (px - view.tx) / view.scale;
+    const worldY = (py - view.ty) / view.scale;
+    view.scale = clamped;
+    view.tx = px - worldX * view.scale;
+    view.ty = py - worldY * view.scale;
+    applyTransform();
+  }
+
+  function zoomByCenter(factor) {
+    const rect = scrollEl.getBoundingClientRect();
+    zoomAt(view.scale * factor, rect.left + rect.width / 2, rect.top + rect.height / 2);
+  }
+
+  function resetView() {
+    view.tx = 0;
+    view.ty = 0;
+    view.scale = 1;
+    applyTransform();
+  }
+
+  function fitView() {
+    const vpW = scrollEl.clientWidth;
+    const vpH = scrollEl.clientHeight;
+    const stageW = stageEl.offsetWidth;
+    const stageH = stageEl.offsetHeight;
+    if (!vpW || !vpH || !stageW || !stageH) return;
+    const pad = 20;
+    const s = clampScale(Math.min((vpW - pad * 2) / stageW, (vpH - pad * 2) / stageH, 1));
+    view.scale = s;
+    view.tx = Math.round((vpW - stageW * s) / 2);
+    view.ty = Math.max(pad, Math.round((vpH - stageH * s) / 2));
+    applyTransform();
+  }
+
+  const COLL_BY_KEY = new Map(COLLECTIONS.map((c) => [c.key, c]));
+
+  function nodeMemberships(n) {
+    const out = [];
+    if (n.collection && n.landmark) out.push({ collection: n.collection, number: n.landmark.number });
+    for (const extra of n.also_in || []) {
+      if (extra && extra.collection && typeof extra.number === "number") out.push(extra);
+    }
+    return out;
+  }
+
+  function memberNumber(n, collectionKey) {
+    return nodeMemberships(n).find((m) => m.collection === collectionKey)?.number ?? null;
+  }
+
+  function membersOf(collectionKey) {
+    return nodes
+      .filter((n) => memberNumber(n, collectionKey) !== null)
+      .sort((a, b) => memberNumber(a, collectionKey) - memberNumber(b, collectionKey));
+  }
+
+  function addOptGroup(select, label, items, collectionKey = null) {
     if (!items.length) return;
     const group = document.createElement("optgroup");
     group.label = label;
     for (const n of items) {
       const opt = document.createElement("option");
       opt.value = n.id;
-      opt.textContent = n.landmark ? `#${n.landmark.number} · ${n.label}` : n.label;
+      const num = collectionKey ? memberNumber(n, collectionKey) : n.landmark?.number;
+      opt.textContent = num !== null && num !== undefined ? `#${num} · ${n.label}` : n.label;
       group.appendChild(opt);
     }
     select.appendChild(group);
@@ -103,7 +184,7 @@
   const goalNodes = nodes.filter((n) => n.status === "target" || n.status === "long_horizon");
   addOptGroup(horizonSelect, "Targets & grand challenges", goalNodes.filter((n) => !n.landmark));
   for (const c of COLLECTIONS) {
-    addOptGroup(horizonSelect, c.title, membersOf(c.key));
+    addOptGroup(horizonSelect, c.title, membersOf(c.key), c.key);
     const opt = document.createElement("option");
     opt.value = c.key;
     opt.textContent = `${c.title} + prerequisites`;
@@ -182,7 +263,7 @@
     } else if (state.collection !== "all") {
       base = new Set();
       for (const n of nodes) {
-        if (n.collection !== state.collection) continue;
+        if (memberNumber(n, state.collection) === null) continue;
         base.add(n.id);
         for (const a of getAncestors(n.id)) base.add(a);
       }
@@ -200,7 +281,13 @@
           return false;
         }
         if (q) {
-          const hay = `${n.id} ${n.label} ${n.field} ${n.landmark?.by || ""} ${n.landmark ? `h${n.landmark.number} #${n.landmark.number} ${n.collection}` : ""}`.toLowerCase();
+          const ms = nodeMemberships(n)
+            .map((m) => {
+              const p = COLL_BY_KEY.get(m.collection)?.prefix || "";
+              return `${m.collection} ${p}#${m.number} #${m.number}`;
+            })
+            .join(" ");
+          const hay = `${n.id} ${n.label} ${n.field} ${n.landmark?.by || ""} ${ms}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -227,7 +314,7 @@
       const ranked = membersOf(c.key)
         .filter((n) => !SATISFIED.has(n.status))
         .map((n) => ({ n, p: progress(n.id) }))
-        .sort((a, b) => b.p.pct - a.p.pct || a.n.landmark.number - b.n.landmark.number)
+        .sort((a, b) => b.p.pct - a.p.pct || memberNumber(a.n, c.key) - memberNumber(b.n, c.key))
         .slice(0, 5);
       return `
         <h3>Closest in ${escapeHtml(c.title)}</h3>
@@ -278,9 +365,16 @@
       : "";
 
     const lm = n.landmark;
+    const membershipTags = nodeMemberships(n)
+      .map((m) => {
+        const c = COLL_BY_KEY.get(m.collection);
+        const title = c ? c.title : m.collection;
+        return `<span class="badge badge-landmark">${escapeHtml(title)} #${escapeHtml(m.number)}</span>`;
+      })
+      .join(" ");
     const landmarkHtml = lm
       ? `<div class="landmark-block">
-          <div class="kv">Historical index <code>#${escapeHtml(lm.number)}</code> ·
+          <div class="kv">${membershipTags}
             <span class="badge badge-landmark">${escapeHtml(LANDMARK_GLYPH[lm.state] || "")} ${escapeHtml(lm.state)}</span>
             ${lm.year ? ` · <code>${escapeHtml(lm.year)}</code>` : ""}</div>
           <p>${escapeHtml(lm.outcome)}</p>
@@ -336,8 +430,9 @@
 
   function drawEdges(shownSet, upstreamSet, downstreamSet) {
     const stageRect = stageEl.getBoundingClientRect();
-    const w = Math.max(stageEl.scrollWidth, stageRect.width);
-    const h = Math.max(stageEl.scrollHeight, stageRect.height);
+    const s = view.scale || 1;
+    const w = Math.max(stageEl.offsetWidth, stageEl.scrollWidth);
+    const h = Math.max(stageEl.offsetHeight, stageEl.scrollHeight);
     edgeLayerEl.setAttribute("viewBox", `0 0 ${w} ${h}`);
     edgeLayerEl.innerHTML = "";
 
@@ -348,9 +443,9 @@
       if (!el) continue;
       const r = el.getBoundingClientRect();
       coords.set(id, {
-        left: r.left - stageRect.left,
-        right: r.right - stageRect.left,
-        cy: r.top - stageRect.top + r.height / 2,
+        left: (r.left - stageRect.left) / s,
+        right: (r.right - stageRect.left) / s,
+        cy: (r.top - stageRect.top + r.height / 2) / s,
       });
     }
 
@@ -524,8 +619,23 @@
                   <div class="prog-bar"><i style="width:${prog.pct}%"></i></div>
                 </div>`
               : "";
+          const memberships = nodeMemberships(n);
           const lmBadge = n.landmark
-            ? `<span class="badge badge-landmark">#${escapeHtml(n.landmark.number)} ${escapeHtml(LANDMARK_GLYPH[n.landmark.state] || "")} ${escapeHtml(n.landmark.state)}</span>`
+            ? (() => {
+                const shown =
+                  state.collection !== "all"
+                    ? memberships.filter((m) => m.collection === state.collection)
+                    : memberships;
+                const tags = (shown.length ? shown : memberships)
+                  .map((m) => {
+                    const p = COLL_BY_KEY.get(m.collection)?.prefix || "";
+                    const full = COLL_BY_KEY.get(m.collection)?.title || m.collection;
+                    return `<span class="badge badge-landmark" title="${escapeHtml(full)} #${escapeHtml(m.number)}">${escapeHtml(p)}#${escapeHtml(m.number)}</span>`;
+                  })
+                  .join("");
+                const st = `<span class="badge badge-landmark">${escapeHtml(LANDMARK_GLYPH[n.landmark.state] || "")} ${escapeHtml(n.landmark.state)}</span>`;
+                return `${tags}${st}`;
+              })()
             : "";
 
           card.innerHTML = `
@@ -537,7 +647,10 @@
             </div>
             ${progHtml}
           `;
-          card.addEventListener("click", () => toggleSelected(n.id));
+          card.addEventListener("click", () => {
+            if (Date.now() < suppressClickUntil) return;
+            toggleSelected(n.id);
+          });
           card.addEventListener("keydown", (e) => {
             if (e.key === "Enter" || e.key === " ") {
               e.preventDefault();
@@ -576,16 +689,23 @@
     state.selectedId = id;
     syncControls();
     render();
-    tierColumnsEl.querySelector(`[data-node-id="${id}"]`)?.scrollIntoView({ behavior: "smooth", block: "center", inline: "center" });
+    scrollToNode(id);
   });
 
-  // With many tier columns the target column can sit off-screen, so bring it into view.
+  // Pan to center `id` in the current viewport while preserving zoom level.
   function scrollToNode(id) {
-    requestAnimationFrame(() =>
-      tierColumnsEl
-        .querySelector(`[data-node-id="${id}"]`)
-        ?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" })
-    );
+    requestAnimationFrame(() => {
+      const el = tierColumnsEl.querySelector(`[data-node-id="${id}"]`);
+      if (!el) return;
+      const stageRect = stageEl.getBoundingClientRect();
+      const elRect = el.getBoundingClientRect();
+      const s = view.scale || 1;
+      const cx = (elRect.left - stageRect.left + elRect.width / 2) / s;
+      const cy = (elRect.top - stageRect.top + elRect.height / 2) / s;
+      view.tx = Math.round(scrollEl.clientWidth / 2 - cx * s);
+      view.ty = Math.round(scrollEl.clientHeight / 2 - cy * s);
+      applyTransform();
+    });
   }
 
   horizonSelect.addEventListener("change", (e) => {
@@ -638,11 +758,143 @@
     state.selectedId = null;
     state.collapsed.clear();
     syncControls();
+    resetView();
     render();
+  });
+
+  // Pointer drag-to-pan (works for mouse & single-finger touch).
+  scrollEl.addEventListener("pointerdown", (e) => {
+    if (e.target.closest(".zoom-toolbar, .float-toggle")) return;
+    if (e.button !== 0 && e.button !== 1) return;
+    panState = {
+      id: e.pointerId,
+      startX: e.clientX,
+      startY: e.clientY,
+      tx: view.tx,
+      ty: view.ty,
+      moved: false,
+    };
+    scrollEl.classList.add("is-panning");
+  });
+
+  window.addEventListener("pointermove", (e) => {
+    if (!panState || e.pointerId !== panState.id) return;
+    const dx = e.clientX - panState.startX;
+    const dy = e.clientY - panState.startY;
+    if (!panState.moved && Math.hypot(dx, dy) > 5) {
+      panState.moved = true;
+    }
+    if (panState.moved) {
+      view.tx = panState.tx + dx;
+      view.ty = panState.ty + dy;
+      applyTransform();
+    }
+  });
+
+  const endPan = (e) => {
+    if (!panState || (e && e.pointerId !== panState.id)) return;
+    if (panState.moved) {
+      // Prevent click event on cards right after a drag gesture.
+      suppressClickUntil = Date.now() + 80;
+    }
+    panState = null;
+    scrollEl.classList.remove("is-panning");
+  };
+  window.addEventListener("pointerup", endPan);
+  window.addEventListener("pointercancel", endPan);
+
+  // Cursor-centered wheel zoom (handles mouse wheel & trackpad pinch).
+  scrollEl.addEventListener(
+    "wheel",
+    (e) => {
+      e.preventDefault();
+      const factor = Math.exp(-e.deltaY * 0.0014);
+      zoomAt(view.scale * factor, e.clientX, e.clientY);
+    },
+    { passive: false }
+  );
+
+  // Prevent accidental click toggling tier collapse right after dragging.
+  tierColumnsEl.addEventListener(
+    "click",
+    (e) => {
+      if (Date.now() < suppressClickUntil) {
+        e.stopPropagation();
+        e.preventDefault();
+      }
+    },
+    true
+  );
+
+  zoomInBtn?.addEventListener("click", () => zoomByCenter(1.2));
+  zoomOutBtn?.addEventListener("click", () => zoomByCenter(1 / 1.2));
+  zoomResetBtn?.addEventListener("click", () => resetView());
+  zoomFitBtn?.addEventListener("click", () => fitView());
+
+  // Collapsible top chrome and right inspector panel (persisted safely for file://).
+  const UI_STORE_KEY = "gap-explorer.ui.v1";
+  const uiState = { topCollapsed: false, inspectorCollapsed: false };
+  try {
+    const saved = JSON.parse(localStorage.getItem(UI_STORE_KEY) || "null");
+    if (saved && typeof saved === "object") {
+      uiState.topCollapsed = Boolean(saved.topCollapsed);
+      uiState.inspectorCollapsed = Boolean(saved.inspectorCollapsed);
+    }
+  } catch {
+    // Ignore storage errors under restricted file:// contexts.
+  }
+
+  function applyChromeState(reRender = true) {
+    document.body.classList.toggle("is-top-collapsed", uiState.topCollapsed);
+    document.body.classList.toggle("is-inspector-collapsed", uiState.inspectorCollapsed);
+    toggleTopBtn?.setAttribute("aria-expanded", String(!uiState.topCollapsed));
+    toggleInspectorBtn?.setAttribute("aria-expanded", String(!uiState.inspectorCollapsed));
+    if (toggleInspectorBtn) {
+      toggleInspectorBtn.textContent = uiState.inspectorCollapsed ? "◀" : "▶";
+      toggleInspectorBtn.title = uiState.inspectorCollapsed
+        ? "Expand right inspector panel (shortcut: ])"
+        : "Collapse right inspector panel (shortcut: ])";
+    }
+    try {
+      localStorage.setItem(UI_STORE_KEY, JSON.stringify(uiState));
+    } catch {
+      // Ignore storage errors.
+    }
+    if (reRender) requestAnimationFrame(() => render());
+  }
+
+  toggleTopBtn?.addEventListener("click", () => {
+    uiState.topCollapsed = true;
+    applyChromeState();
+  });
+  expandTopBtn?.addEventListener("click", () => {
+    uiState.topCollapsed = false;
+    applyChromeState();
+  });
+  toggleInspectorBtn?.addEventListener("click", () => {
+    uiState.inspectorCollapsed = !uiState.inspectorCollapsed;
+    applyChromeState();
+  });
+  expandInspectorBtn?.addEventListener("click", () => {
+    uiState.inspectorCollapsed = false;
+    applyChromeState();
+  });
+
+  window.addEventListener("keydown", (e) => {
+    if (e.target instanceof Element && e.target.closest("input, select, textarea")) return;
+    if (e.key === "[") {
+      uiState.topCollapsed = !uiState.topCollapsed;
+      applyChromeState();
+    } else if (e.key === "]") {
+      uiState.inspectorCollapsed = !uiState.inspectorCollapsed;
+      applyChromeState();
+    }
   });
 
   window.addEventListener("resize", () => render());
   renderFrontierQuick();
   syncControls();
+  applyChromeState(false);
+  applyTransform();
   render();
 })();

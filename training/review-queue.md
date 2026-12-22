@@ -120,6 +120,258 @@ Items enter this queue only after a concept gap has been identified through obse
   - **Next review:** Later rotation
   - **Status:** upcoming
 
+- **Concept:** **<span style="color: #FFB74D;">Compactness</span>** & **<span style="color: #CE93D8;">Heine–Borel Theorem</span>** *(c. 1895)*
+  - **Supporting evidence:** `gap pass` (`全没看懂`) on `metric_compactness` `[pitfall]` probe in Session 7 Set 1 (2026-12-21).
+  - **Review prompt:** Distinguish the general open-cover definition of compactness from the $\mathbb{R}^n$ closed-and-bounded shortcut, and give one counterexample in a non-Euclidean metric space.
+  - **Last checked:** 2026-12-21
+  - **Next review:** Later rotation
+  - **Status:** upcoming
+
+- **Concept:** **<span style="color: #64B5F6;">Field Axioms</span>** & **<span style="color: #64B5F6;">Commutative Ring</span>**
+  - **Supporting evidence:** `gap pass` (`全没看懂`) on `ring_axioms` `[read]` probe in Session 7 Set 1 (2026-12-21).
+  - **Review prompt:** State the multiplicative-inverse axiom with $\forall/\exists$, say why $\mathbb{Z}$ fails to be a field, and say what happens if $1 \neq 0$ is dropped.
+  - **Last checked:** 2026-12-21
+  - **Next review:** Later rotation
+  - **Status:** upcoming
+
+- **Concept:** **<span style="color: #64B5F6;">Linear Homogeneous PDE</span>** & **<span style="color: #FFB74D;">Superposition Principle</span>**
+  - **Supporting evidence:** `gap pass` (`全没看懂`) on `pde_core` `[read]` probe in Session 7 Set 1 (2026-12-21).
+  - **Review prompt:** Substitute $w = u + v$ into $u_t = k u_{xx} + f(x)$ and into $u_t = u u_x$ to see why superposition fails.
+  - **Last checked:** 2026-12-21
+  - **Next review:** Later rotation
+  - **Status:** upcoming
+
+- **Concept:** **<span style="color: #CE93D8;">Topological Manifold</span>** & **<span style="color: #64B5F6;">Homeomorphism</span>**
+  - **Supporting evidence:** `gap pass` (`全没看懂`) on `manifolds_riemann` `[audit]` probe in Session 7 Set 1 (2026-12-21).
+  - **Review prompt:** Explain why $S^1$ is locally Euclidean of dimension $1$ yet not homeomorphic to $\mathbb{R}$ (using connectedness after removing one point, or compactness).
+  - **Last checked:** 2026-12-21
+  - **Next review:** Later rotation
+  - **Status:** upcoming
+
+- **Concept:** **<span style="color: #64B5F6;">Category & Functor</span>**
+  - **Supporting evidence:** `atobtoctod？idb？` (`gap pass`) on Session 7 Set 2 Item 1 (2026-12-21).
+  - **Review prompt:** Given $f: A \to B$ and $g: C \to D$, state when $g \circ f$ is defined and define $\operatorname{id}_A$ in $\mathbf{Set}$.
+  - **Last checked:** 2026-12-21
+  - **Next review:** Later rotation
+  - **Status:** upcoming
+
+- **Concept:** **<span style="color: #64B5F6;">Hilbert Space</span>** ($\mathcal{H}$)
+  - **Supporting evidence:** Skipped Session 7 Set 2 Item 2 (`gap pass`, 2026-12-21).
+  - **Review prompt:** Name the algebraic and analytic layers of a Hilbert space and explain why $\mathbb{Q}^n$ fails completeness.
+  - **Last checked:** 2026-12-21
+  - **Next review:** Later rotation
+  - **Status:** upcoming
+
+- **Concept:** **<span style="color: #FFB74D;">Almost Surely vs. Certain</span>** (`a.s.`)
+  - **Supporting evidence:** Associated with `0.9999?` (`gap pass`) on Session 7 Set 2 Item 3 (2026-12-21).
+  - **Review prompt:** Give one nonempty event with probability $0$ in a continuous sample space and explain why $P(E)=0$ differs from impossible.
+  - **Last checked:** 2026-12-21
+  - **Next review:** Later rotation
+  - **Status:** upcoming
+
+- **Concept:** **<span style="color: #CE93D8;">abc Conjecture</span>** & $\operatorname{rad}(n)$
+  - **Supporting evidence:** Computed $2250$ instead of $\operatorname{rad}=30$ (`gap pass`) on Session 7 Set 2 Item 4 (2026-12-21).
+  - **Review prompt:** Compute $\operatorname{rad}(2^4 \cdot 3 \cdot 7^2)$ and state the three pieces missing from the popular claim of the abc conjecture.
+  - **Last checked:** 2026-12-21
+  - **Next review:** Later rotation
+  - **Status:** upcoming
+
+- **Concept:** **<span style="color: #64B5F6;">Prime Ideal</span>**
+  - **Supporting evidence:** `jit` pass on Session 7 Set 3 Item 1 (2026-12-21) — correctly refuted $4\mathbb{Z}$ via $2 \cdot 2 = 4 \in 4\mathbb{Z}$ with $2 \notin 4\mathbb{Z}$.
+  - **Review prompt:** Cold check: in $\mathbb{Z}$, decide whether $6\mathbb{Z}$ and $5\mathbb{Z}$ are prime ideals using the definition.
+  - **Last checked:** 2026-12-21
+  - **Next review:** Later rotation
+  - **Status:** upcoming
+
+- **Concept:** **<span style="color: #64B5F6;">Sheaf & Gluing Axiom</span>**
+  - **Supporting evidence:** Skipped Session 7 Set 3 Item 2 (`gap pass`, 2026-12-21).
+  - **Review prompt:** State the missing overlap condition required to glue $s_1$ on $U_1$ and $s_2$ on $U_2$ into a global section on $U_1 \cup U_2$.
+  - **Last checked:** 2026-12-21
+  - **Next review:** Later rotation
+  - **Status:** upcoming
+
+- **Concept:** **<span style="color: #CE93D8;">Lie Algebra & Lie Bracket</span>**
+  - **Supporting evidence:** Skipped Session 7 Set 3 Item 3 (`gap pass`, 2026-12-21).
+  - **Review prompt:** Show why $[A,B]=AB$ fails the alternating axiom at $A=I$, whereas $[A,B]=AB-BA$ satisfies it.
+  - **Last checked:** 2026-12-21
+  - **Next review:** Later rotation
+  - **Status:** upcoming
+
+- **Concept:** **<span style="color: #64B5F6;">Sobolev Space & Weak Derivative</span>**
+  - **Supporting evidence:** Skipped Session 7 Set 3 Item 4 (`gap pass`, 2026-12-21).
+  - **Review prompt:** Name the weak derivative of $f(x)=|x|$ on $(-1,1)$ and explain why a corner at $x=0$ does not break the integral identity.
+  - **Last checked:** 2026-12-21
+  - **Next review:** Later rotation
+  - **Status:** upcoming
+
+- **Concept:** **<span style="color: #CE93D8;">Faltings' Theorem (Mordell Conjecture)</span>**
+  - **Supporting evidence:** `gap pass` (`全不行`) on Session 7 Set 4 Item 1 (2026-12-21).
+  - **Review prompt:** Contrast "finitely many rational points" with "effectively computable list of rational points".
+  - **Last checked:** 2026-12-21
+  - **Next review:** Later rotation
+  - **Status:** upcoming
+
+- **Concept:** **<span style="color: #CE93D8;">Continuum Hypothesis (CH)</span>** & **<span style="color: #FFB74D;">ZFC Independence</span>**
+  - **Supporting evidence:** `gap pass` (`全不行`) on Session 7 Set 4 Item 2 (2026-12-21).
+  - **Review prompt:** Explain why "independent of ZFC" is not the same as "unknowable", using the Parallel Postulate analogy.
+  - **Last checked:** 2026-12-21
+  - **Next review:** Later rotation
+  - **Status:** upcoming
+
+- **Concept:** **<span style="color: #CE93D8;">Abel–Ruffini Theorem</span>** *(1824)*
+  - **Supporting evidence:** `gap pass` (`全不行`) on Session 7 Set 4 Item 3 (2026-12-21).
+  - **Review prompt:** Give one degree-$5$ polynomial solvable by radicals and state why it does not contradict Abel–Ruffini.
+  - **Last checked:** 2026-12-21
+  - **Next review:** Later rotation
+  - **Status:** upcoming
+
+- **Concept:** **<span style="color: #CE93D8;">Brachistochrone</span>** *(1696)*
+  - **Supporting evidence:** `gap pass` (`全不行`) on Session 7 Set 4 Item 4 (2026-12-21).
+  - **Review prompt:** Explain why the straight line is not the fastest descent curve under gravity and name the optimal curve (cycloid).
+  - **Last checked:** 2026-12-21
+  - **Next review:** Later rotation
+  - **Status:** upcoming
+
+- **Concept:** **<span style="color: #CE93D8;">Dedekind Zeta Function</span>** & **ERH**
+  - **Supporting evidence:** Skipped Session 7 Set 5 Item 1 (`gap pass`, 2026-12-21).
+  - **Review prompt:** Given $\zeta_K(s) = \zeta(s) L(s, \chi)$, explain why RH for $\zeta(s)$ alone does not imply RH for $\zeta_K(s)$.
+  - **Last checked:** 2026-12-21
+  - **Next review:** Later rotation
+  - **Status:** upcoming
+
+- **Concept:** **<span style="color: #CE93D8;">Angle Trisection</span>** *(1837)*
+  - **Supporting evidence:** Skipped Session 7 Set 5 Item 2 (`gap pass`, 2026-12-21).
+  - **Review prompt:** Name the two conditions omitted by "trisecting an angle is impossible" and give one trisectable angle.
+  - **Last checked:** 2026-12-21
+  - **Next review:** Later rotation
+  - **Status:** upcoming
+
+- **Concept:** **<span style="color: #64B5F6;">Euclidean Lattice</span>**
+  - **Supporting evidence:** Skipped Session 7 Set 5 Item 3 (`gap pass`, 2026-12-21).
+  - **Review prompt:** Contrast $\{\sum z_i b_i : z_i \in \mathbb{Z}\}$ vs. $\{\sum z_i b_i : z_i \in \mathbb{R}\}$ for linearly independent $b_1, \dots, b_n \in \mathbb{R}^n$.
+  - **Last checked:** 2026-12-21
+  - **Next review:** Later rotation
+  - **Status:** upcoming
+
+- **Concept:** **<span style="color: #CE93D8;">Euler's Polyhedron Formula</span>** & $\chi = 2 - 2g$
+  - **Supporting evidence:** Hand-computed $0$ and looked up Euler characteristic (`jit`) on Session 7 Set 5 Item 4 (2026-12-21).
+  - **Review prompt:** Cold check: compute $\chi = V - E + F$ for a genus-$2$ surface (double torus) without lookup.
+  - **Last checked:** 2026-12-21
+  - **Next review:** Later rotation
+  - **Status:** upcoming
+
+- **Concept:** **<span style="color: #CE93D8;">Four Color Theorem</span>**
+  - **Supporting evidence:** Skipped Session 7 Set 6 Item 1 (`gap pass`, 2026-12-21).
+  - **Review prompt:** Give one reason why the theorem specifies "loopless" and "planar" graphs.
+  - **Last checked:** 2026-12-21
+  - **Next review:** Later rotation
+  - **Status:** upcoming
+
+- **Concept:** **<span style="color: #64B5F6;">Fractal / Self-Similarity Dimension</span>**
+  - **Supporting evidence:** Got $D=2$ exact, slipped on $\log 2 / \log 3 < 1$ (2026-12-21).
+  - **Review prompt:** Cold check: decide whether $D = \frac{\log 2}{\log 3}$ (Cantor set) and $D = \frac{\log 4}{\log 3}$ (Koch curve) are $< 1$ or $> 1$.
+  - **Last checked:** 2026-12-21
+  - **Next review:** Later rotation
+  - **Status:** upcoming
+
+- **Concept:** **<span style="color: #CE93D8;">Constructible Numbers</span>** & **<span style="color: #CE93D8;">Gauss–Wantzel Theorem</span>**
+  - **Supporting evidence:** Skipped Item 3, self-connected 7-gon vs. 17-gon on Item 4 (2026-12-21).
+  - **Review prompt:** Why is a regular $17$-gon constructible ($\varphi(17)=16$) while a regular $7$-gon ($\varphi(7)=6$) and trisecting $60^\circ$ ($\deg 3$) are not?
+  - **Last checked:** 2026-12-21
+  - **Next review:** Later rotation
+  - **Status:** upcoming
+
+- **Concept:** **<span style="color: #CE93D8;">Squaring the Circle</span>** & **<span style="color: #CE93D8;">Transcendental Numbers</span>**
+  - **Supporting evidence:** `jit` pass identifying $\sqrt{\pi}$ unconstructible; asked for transcendental definition (2026-12-21).
+  - **Review prompt:** Cold check: state the difference between an algebraic number (like $\sqrt{2}$) and a transcendental number (like $\pi$).
+  - **Last checked:** 2026-12-21
+  - **Next review:** Later rotation
+  - **Status:** upcoming
+
+- **Concept:** **<span style="color: #CE93D8;">Continuum Hypothesis (CH)</span>** negation
+  - **Supporting evidence:** Kept `≤` instead of strict `<` in $\neg\text{CH}$ on Session 7 Set 7 Item 1 (2026-12-21).
+  - **Review prompt:** Negate $\neg\exists S,\; |\mathbb{N}| < |S| < |\mathbb{R}|$ cleanly without changing strict inequalities.
+  - **Last checked:** 2026-12-21
+  - **Next review:** Later rotation
+  - **Status:** upcoming
+
+- **Concept:** **<span style="color: #CE93D8;">Dehn Invariant</span>** *(Hilbert's 3rd Problem)*
+  - **Supporting evidence:** Skipped Session 7 Set 7 Item 2 (`gap pass`, 2026-12-21).
+  - **Review prompt:** State whether equal volume suffices for 3D scissors-congruence and name the second required invariant.
+  - **Last checked:** 2026-12-21
+  - **Next review:** Later rotation
+  - **Status:** upcoming
+
+- **Concept:** **<span style="color: #CE93D8;">Hilbert's 5th Problem</span>** *(Gleason–Montgomery–Zippin)*
+  - **Supporting evidence:** Skipped Session 7 Set 7 Item 3 (`gap pass`, 2026-12-21).
+  - **Review prompt:** Name the two hypotheses on $G$ and which extra layer (algebraic / topological / smooth) the theorem yields.
+  - **Last checked:** 2026-12-21
+  - **Next review:** Later rotation
+  - **Status:** upcoming
+
+- **Concept:** **<span style="color: #CE93D8;">Doubling the Cube</span>** *(1837)*
+  - **Supporting evidence:** `gap pass` on Session 7 Set 8 Item 1 (2026-12-21) — pictured 3D construction instead of 2D power-of-$2$ degree restriction.
+  - **Review prompt:** State why $\sqrt[3]{2}$ is not constructible by unmarked straightedge and compass in 2D.
+  - **Last checked:** 2026-12-21
+  - **Next review:** Later rotation
+  - **Status:** upcoming
+
+- **Concept:** **<span style="color: #CE93D8;">MRDP Theorem</span>** *(1970)*
+  - **Supporting evidence:** Skipped math attempt on Session 7 Set 8 Item 3 (`gap pass`, 2026-12-21).
+  - **Review prompt:** Distinguish "no general algorithm over $\mathbb{Z}$" from deciding $x^2 + y^2 = 5$, and note what happens over $\mathbb{R}$.
+  - **Last checked:** 2026-12-21
+  - **Next review:** Later rotation
+  - **Status:** upcoming
+
+- **Concept:** **<span style="color: #CE93D8;">Hasse–Minkowski Theorem</span>** *(1921)*
+  - **Supporting evidence:** Skipped Session 7 Set 8 Item 4 (`gap pass`, 2026-12-21).
+  - **Review prompt:** Use the local–global `iff` on $x^2 + y^2 = 0$ via $\mathbb{R}$ to rule out nontrivial solutions in $\mathbb{Q}$.
+  - **Last checked:** 2026-12-21
+  - **Next review:** Later rotation
+  - **Status:** upcoming
+
+- **Concept:** **<span style="color: #64B5F6;">Taxicab ($L^1$) Metric</span>**
+  - **Supporting evidence:** `gap pass` (`全看不懂`) on Session 7 Set 9 Item 1 (2026-12-21).
+  - **Review prompt:** Compute $d_1((0,0),(2,2))$ and decide if $(2,0)$ lies on a shortest path under $d_1$.
+  - **Last checked:** 2026-12-21
+  - **Next review:** Later rotation
+  - **Status:** upcoming
+
+- **Concept:** **<span style="color: #CE93D8;">Goldbach</span>** & **<span style="color: #CE93D8;">Twin Primes</span>** quantifiers
+  - **Supporting evidence:** `gap pass` (`全看不懂`) on Session 7 Set 9 Item 2 (2026-12-21).
+  - **Review prompt:** Translate both statements into $\forall/\exists$ quantifier prefixes.
+  - **Last checked:** 2026-12-21
+  - **Next review:** Later rotation
+  - **Status:** upcoming
+
+- **Concept:** **<span style="color: #CE93D8;">Kolmogorov–Arnold Representation Theorem</span>**
+  - **Supporting evidence:** `gap pass` (`全看不懂`) on Session 7 Set 9 Item 3 (2026-12-21).
+  - **Review prompt:** State the regularity guaranteed (`continuous`, not smooth) and input arity (`1` variable) of $\Phi_q, \psi_{q,p}$.
+  - **Last checked:** 2026-12-21
+  - **Next review:** Later rotation
+  - **Status:** upcoming
+
+- **Concept:** **<span style="color: #CE93D8;">Nagata's Counterexample</span>** *(1959)*
+  - **Supporting evidence:** `gap pass` (`全看不懂`) on Session 7 Set 9 Item 4 (2026-12-21).
+  - **Review prompt:** Explain why one counterexample refutes $\forall G, k[x_1,\dots,x_n]^G$ finitely generated.
+  - **Last checked:** 2026-12-21
+  - **Next review:** Later rotation
+  - **Status:** upcoming
+
+- **Concept:** **<span style="color: #CE93D8;">Gelfond–Schneider Theorem</span>** *(1934)*
+  - **Supporting evidence:** Downgraded from `pass` → `improving` on user self-audit (Session 7 Set 7 Item 4, 2026-12-21) — checked hypotheses accurately *from quoted text*, not cold recall.
+  - **Review prompt:** Cold check (no statement quoted): state the hypotheses on $a$ and $b$ for $a^b$ to be transcendental.
+  - **Last checked:** 2026-12-21
+  - **Next review:** Later rotation
+  - **Status:** upcoming
+
+- **Concept:** **<span style="color: #CE93D8;">Quadratic Reciprocity</span>** *(Gauss, 1801)*
+  - **Supporting evidence:** Downgraded from `pass` → `improving` on user self-audit (Session 7 Set 8 Item 2, 2026-12-21) — evaluated formula accurately *from quoted text*, not cold recall.
+  - **Review prompt:** Cold check (no formula quoted): for distinct odd primes $p, q$, when does $\left(\frac{p}{q}\right)\left(\frac{q}{p}\right) = -1$?
+  - **Last checked:** 2026-12-21
+  - **Next review:** Later rotation
+  - **Status:** upcoming
+
 ## Resolved
 
 - **Concept:** Arbitrary-modulus exponent cycles (`mod m` vs `mod 10`) & **<span style="color: #CE93D8;">FLT</span>** converse

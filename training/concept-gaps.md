@@ -81,7 +81,259 @@ Record only persistent, evidence-based gaps.
 - **Repair:** Highlight diagonal digits `(1, 7, 4, 2)` and shift each by `+1` avoiding `0/9` (`0.2853...`).
 - **Next check:** Later Foundations rotation (finite $3 \times 3$ binary diagonalization).
 
+### **<span style="color: #FFB74D;">Compactness</span>** & **<span style="color: #CE93D8;">Heine–Borel Theorem</span>** *(c. 1895)*
+
+- **Evidence:** Reported not understanding any of Set 1 (`全没看懂`, `gap pass`, 2026-12-21) on `metric_compactness` `[pitfall]` probe.
+- **Diagnosis:** First exposure to **open cover / finite subcover** wording and the distinction between general metric spaces vs. $\mathbb{R}^n$.
+- **Repair:** Contrast standard open-cover compactness vs. $\mathbb{R}^n$-only "closed and bounded", with the discrete metric on $\mathbb{Z}$ as a concrete counterexample.
+- **Next check:** Later Real Analysis / Topology rotation (finite subcover check on $[0,1]$ vs. $(0,1)$).
+
+### **<span style="color: #64B5F6;">Field Axioms</span>** & **<span style="color: #64B5F6;">Commutative Ring</span>**
+
+- **Evidence:** Reported not understanding any of Set 1 (`全没看懂`, `gap pass`, 2026-12-21) on `ring_axioms` `[read]` probe.
+- **Diagnosis:** Blocked by prerequisite `group_subgroup` (inverse element / abelian group notation) and translating prose axioms into explicit $\forall/\exists$ quantifiers.
+- **Repair:** Translate multiplicative inverse ($\forall a \neq 0, \exists b,\; ab = 1$), contrast $(\mathbb{Z}, +, \cdot)$ ($2$ has no integer inverse) vs. $(\mathbb{Q}, +, \cdot)$, and note $1 \neq 0$ excludes the trivial zero ring $\{0\}$.
+- **Next check:** Later Abstract Algebra rotation (after `group_subgroup` stabilizes).
+
+### **<span style="color: #64B5F6;">Linear Homogeneous PDE</span>** & **<span style="color: #FFB74D;">Superposition Principle</span>**
+
+- **Evidence:** Reported not understanding any of Set 1 (`全没看懂`, `gap pass`, 2026-12-21) on `pde_core` `[read]` probe.
+- **Diagnosis:** First exposure to PDE notation ($u_t, u_{xx}$), homogeneity vs. forcing term $f(x)$, and linearity vs. nonlinear $u u_x$.
+- **Repair:** Substitute $w = \alpha u + \beta v$ directly into $u_t = k u_{xx} + f(x)$ to show the extra $(\alpha + \beta - 1)f(x)$ mismatch.
+- **Next check:** Later Differential Equations rotation (linearity / homogeneity check).
+
+### **<span style="color: #CE93D8;">Topological Manifold</span>** & **<span style="color: #64B5F6;">Homeomorphism</span>** *(local vs. global)*
+
+- **Evidence:** Reported not understanding any of Set 1 (`全没看懂`, `gap pass`, 2026-12-21) on `manifolds_riemann` `[audit]` probe.
+- **Diagnosis:** Unfamiliar with **homeomorphism**, **locally Euclidean**, and **topological invariants** (compactness / removing one point splits $\mathbb{R}$ but not $S^1$).
+- **Repair:** Contrast local open arc vs. global loop using the one-point-removal test ($S^1 \setminus \{p\}$ stays connected; $\mathbb{R} \setminus \{p\}$ splits into two pieces).
+- **Next check:** Later Geometric Topology rotation (local-to-global audit).
+
+### **<span style="color: #64B5F6;">Category & Functor</span>** *(1945, Eilenberg–Mac Lane)*
+
+- **Evidence:** On Session 7 Set 2 Item 1 (2026-12-21), wrote `atobtoctod？idb？` (`gap pass`) — recognized arrow chaining, missed exact $\operatorname{cod}(f)=\operatorname{dom}(g)$ ($B=C$) condition and $\operatorname{id}_A(x)=x$.
+- **Diagnosis:** First exposure to formal category axioms and unit law notation.
+- **Repair:** Explicit arrow diagram $A \xrightarrow{f} B \xrightarrow{g} C$ showing $B$ must match, plus $\operatorname{id}_A : A \to A,\; x \mapsto x$.
+- **Next check:** Later Foundations / Algebra rotation (check composition domain/codomain match).
+
+### **<span style="color: #64B5F6;">Hilbert Space</span>** ($\mathcal{H}$) *(c. 1906–1929)*
+
+- **Evidence:** Skipped Session 7 Set 2 Item 2 (`gap pass`, 2026-12-21).
+- **Diagnosis:** First exposure to inner-product spaces plus analytic **completeness** (Cauchy sequences converging inside the space).
+- **Repair:** Contrast algebraic layer (vector space + inner product) vs. analytic layer (completeness), using $\mathbb{Q}^n$ failing on $\sqrt{2}$ approximations.
+- **Next check:** Later Functional Analysis rotation (identify why $\mathbb{Q}^n$ is not complete).
+
+### **<span style="color: #FFB74D;">Almost Surely vs. Certain</span>** (`a.s.`, $P(E)=0$ vs. impossible)
+
+- **Evidence:** On Session 7 Set 2 Item 3 (2026-12-21), associated with `1/9 * 9 = 0.9999?` (`gap pass`) — suspected a gap between $0.999\dots$ and $1$.
+- **Diagnosis:** Unfamiliar with measure-theoretic $P(E)=0$ on infinite sample spaces, plus a lingering misconception about decimal representation ($0.999\dots = 1$ exactly in $\mathbb{R}$).
+- **Repair:** Show $X \sim \operatorname{Uniform}[0,1] \implies P(X = 0.5) = 0$ despite being possible; briefly note $0.999\dots = 1$ (no gap in $\mathbb{R}$).
+- **Next check:** Later Probability / Measure rotation.
+
+### **<span style="color: #CE93D8;">abc Conjecture</span>** *(1985, Oesterlé–Masser)*
+
+- **Evidence:** On Session 7 Set 2 Item 4 (2026-12-21), computed $2 \cdot 3^2 \cdot 5^3 = 2250$ instead of $\operatorname{rad} = 30$ (missed inline definition "distinct prime factors") and skipped Part (a) (`gap pass`).
+- **Diagnosis:** Skipped the `coprime` + `quantitative bound` + $\forall \varepsilon > 0, \exists K(\varepsilon)$ comparison and missed stripping exponents in $\operatorname{rad}(n)$.
+- **Repair:** Highlight `distinct` = drop exponents ($\operatorname{rad}(2 \cdot 3^2 \cdot 5^3) = 2 \cdot 3 \cdot 5 = 30$) and contrast popular claim vs. standard inequality.
+- **Next check:** Later Number Theory rotation (compute $\operatorname{rad}$ and verify coprimality condition).
+
+### **<span style="color: #64B5F6;">Sheaf & Gluing Axiom</span>** *(1945–1955, Leray / Serre)*
+
+- **Evidence:** Skipped Session 7 Set 3 Item 2 (`gap pass`, 2026-12-21).
+- **Diagnosis:** First exposure to sheaf gluing; missed the overlap-agreement hypothesis $s_1|_{U_1 \cap U_2} = s_2|_{U_1 \cap U_2}$.
+- **Repair:** Show two constant functions $s_1 = 0$ on $U_1$ and $s_2 = 1$ on $U_2$ disagreeing on $U_1 \cap U_2 \neq \emptyset$.
+- **Next check:** Later Algebraic Geometry rotation (check overlap agreement).
+
+### **<span style="color: #CE93D8;">Lie Algebra & Lie Bracket</span>** *(c. 1870s, Sophus Lie)*
+
+- **Evidence:** Skipped Session 7 Set 3 Item 3 (`gap pass`, 2026-12-21).
+- **Diagnosis:** First exposure to alternating / Jacobi axioms and the matrix commutator $[A, B] = AB - BA$.
+- **Repair:** Contrast $I \cdot I = I \neq 0$ (fails alternating) vs. $[I, I] = II - II = 0$.
+- **Next check:** Later Algebra / Geometry rotation.
+
+### **<span style="color: #64B5F6;">Sobolev Space & Weak Derivative</span>** *(1936, Sobolev)*
+
+- **Evidence:** Skipped Session 7 Set 3 Item 4 (`gap pass`, 2026-12-21).
+- **Diagnosis:** First exposure to integration-by-parts weak derivatives ignoring isolated corners/measure-zero points.
+- **Repair:** Show $g(x) = \operatorname{sgn}(x)$ ($-1$ for $x<0$, $+1$ for $x>0$) works inside the integral for $f(x) = |x|$.
+- **Next check:** Later PDE / Functional Analysis rotation.
+
+### **<span style="color: #CE93D8;">Faltings' Theorem (Mordell Conjecture)</span>** *(1922 / 1983)*
+
+- **Evidence:** `gap pass` (`全不行`) on Session 7 Set 4 Item 1 (2026-12-21).
+- **Diagnosis:** Unfamiliar with the distinction between **existence/finiteness** proofs and **effective/constructive** algorithms.
+- **Repair:** Contrast "finitely many exist" vs. "algorithm gives explicit height bound/list" (`effective Mordell`).
+- **Next check:** Later Arithmetic Geometry rotation.
+
+### **<span style="color: #CE93D8;">Continuum Hypothesis (CH)</span>** & **<span style="color: #FFB74D;">ZFC Independence</span>** *(1940 / 1963)*
+
+- **Evidence:** `gap pass` (`全不行`) on Session 7 Set 4 Item 2 (2026-12-21).
+- **Diagnosis:** Unfamiliar with independence from a fixed axiom system vs. absolute truth/unknowability.
+- **Repair:** Analogy: the Parallel Postulate is independent of Euclid's first 4 axioms (both Euclidean and non-Euclidean geometries are consistent models).
+- **Next check:** Later Foundations rotation.
+
+### **<span style="color: #CE93D8;">Abel–Ruffini Theorem</span>** *(1824)*
+
+- **Evidence:** `gap pass` (`全不行`) on Session 7 Set 4 Item 3 (2026-12-21).
+- **Diagnosis:** Missed the quantifier jump from "the **general** quintic has no formula in radicals" to "**no** specific quintic can be solved by radicals" (counterexample: $x^5 - 1 = 0$ or $x^5 = 2$).
+- **Repair:** Highlight `general` (universal formula for all coefficients) vs. `specific` solvable instances ($x^5 = 2 \implies x = \sqrt[5]{2}$).
+- **Next check:** Later Algebra / Galois Theory rotation.
+
+### **<span style="color: #CE93D8;">Brachistochrone</span>** *(1696, Johann Bernoulli)*
+
+- **Evidence:** `gap pass` (`全不行`) on Session 7 Set 4 Item 4 (2026-12-21).
+- **Diagnosis:** Confused shortest **distance** (straight line) with shortest **time** under gravity (**cycloid** dips steeply early to build speed).
+- **Repair:** Contrast steep early drop (higher average speed) vs. constant gentle slope on a straight line; name the **cycloid**.
+- **Next check:** Later Calculus of Variations rotation.
+
+### **<span style="color: #CE93D8;">Dedekind Zeta Function</span>** & **ERH**
+
+- **Evidence:** Skipped Session 7 Set 5 Item 1 (`gap pass`, 2026-12-21).
+- **Diagnosis:** Did not catch the missing $L(s, \chi)$ factor in $\zeta_K(s) = \zeta(s) L(s, \chi)$ (Step 3 jumps from zeros of $\zeta(s)$ to zeros of the product).
+- **Repair:** Show $AB = 0 \implies A = 0 \lor B = 0$: knowing only $A$'s zeros says nothing about $B$'s zeros.
+- **Next check:** Later Analytic Number Theory rotation.
+
+### **<span style="color: #CE93D8;">Angle Trisection</span>** *(1837, Wantzel)*
+
+- **Evidence:** Skipped Session 7 Set 5 Item 2 (`gap pass`, 2026-12-21).
+- **Diagnosis:** First exposure to the two exact constraints ("general angle" + "unmarked straightedge and compass only") and constructible counterexamples ($90^\circ \to 30^\circ$).
+- **Repair:** Contrast popular myth vs. Wantzel's exact wording + $90^\circ$ / $180^\circ$ constructible examples.
+- **Next check:** Later Field / Galois Theory rotation.
+
+### **<span style="color: #64B5F6;">Euclidean Lattice</span>** *(1896, Minkowski)*
+
+- **Evidence:** Skipped Session 7 Set 5 Item 3 (`gap pass`, 2026-12-21).
+- **Diagnosis:** First exposure to discrete integer span ($z_i \in \mathbb{Z}$) vs. continuous real span ($z_i \in \mathbb{R}$, giving the whole space $\mathbb{R}^n$).
+- **Repair:** Contrast discrete grid of points ($\mathbb{Z}^2$) vs. entire continuous plane ($\mathbb{R}^2$).
+- **Next check:** Later Geometry of Numbers rotation.
+
+### **<span style="color: #CE93D8;">Four Color Theorem</span>** *(1852 / 1976 / 2005)*
+
+- **Evidence:** Skipped Session 7 Set 6 Item 1 (`gap pass`, 2026-12-21).
+- **Diagnosis:** Unfamiliar with the exact graph-theoretic hypotheses (`loopless` + `planar`).
+- **Repair:** Contrast self-loop (vertex touches itself $\implies$ uncolorable) and $K_5$ (non-planar, requires $5$ colors) vs. loopless planar graphs.
+- **Next check:** Later Graph Theory rotation.
+
+### **<span style="color: #CE93D8;">Constructible Numbers</span>** & **<span style="color: #CE93D8;">Angle Trisection (Degree Test)</span>** *(1837)*
+
+- **Evidence:** Skipped Session 7 Set 6 Item 3 (`gap pass`, 2026-12-21); note connected to regular 7-gon vs. 17-gon on Item 4.
+- **Diagnosis:** Needs practice checking degree-$3$ vs. power-of-$2$ criterion ($2^k$, not merely "algebraic").
+- **Repair:** Link directly to user's own 7-gon ($\varphi(7)=6=2\cdot 3$, fails) vs. 17-gon ($\varphi(17)=16=2^4$, succeeds) intuition.
+- **Next check:** Later Field / Galois Theory rotation.
+
+### **<span style="color: #CE93D8;">Dehn Invariant</span>** *(Hilbert's 3rd Problem, 1900)*
+
+- **Evidence:** Skipped Session 7 Set 7 Item 2 (`gap pass`, 2026-12-21).
+- **Diagnosis:** First exposure to 3D scissors-congruence requiring **both** equal volume **AND** equal Dehn invariant.
+- **Repair:** Contrast 2D (equal area $\iff$ scissors-congruent) vs. 3D (cube and regular tetrahedron have equal volume but different Dehn invariants).
+- **Next check:** Later Geometry rotation.
+
+### **<span style="color: #CE93D8;">Hilbert's 5th Problem</span>** *(Gleason–Montgomery–Zippin, 1952)*
+
+- **Evidence:** Skipped Session 7 Set 7 Item 3 (`gap pass`, 2026-12-21).
+- **Diagnosis:** First exposure to topological group + locally Euclidean hypotheses automatically yielding a unique smooth (Lie group) structure.
+- **Repair:** Break into 2 hypotheses (topological group + locally Euclidean) $\implies$ 1 conclusion (smooth/differentiable layer gained automatically).
+- **Next check:** Later Lie Theory rotation.
+
+### **<span style="color: #CE93D8;">Doubling the Cube</span>** *(Delian Problem, 1837)*
+
+- **Evidence:** On Session 7 Set 8 Item 1 (`greek02_doubling_cube`, `gap pass`, 2026-12-21), answered `1是y的（2弄个3维线2然后边就是3sqrt2）` — imagined 3D construction instead of 2D unmarked straightedge-and-compass degree-$2^k$ restriction.
+- **Diagnosis:** Did not lock in that classical straightedge-and-compass is strictly 2D Euclidean, generating only field extensions of degree $2^k$ ($\deg(\sqrt[3]{2}) = 3 \neq 2^k$).
+- **Repair:** Same degree test as angle trisection ($\cos 20^\circ$) and regular 7-gon ($\varphi(7)=6$).
+- **Next check:** Later Field / Galois Theory rotation.
+
+### **<span style="color: #CE93D8;">MRDP Theorem</span>** *(1970; resolved Hilbert's 10th Problem, 1900)*
+
+- **Evidence:** Skipped math attempt on Session 7 Set 8 Item 3 (`gap pass`, 2026-12-21); noted canonical theorem (**MRDP**) should lead instead of the historical problem label.
+- **Diagnosis:** First exposure to undecidability of general Diophantine equations over $\mathbb{Z}$ (vs. decidability over $\mathbb{R}$, **Tarski–Seidenberg Theorem** *(1948)*).
+- **Repair:** Contrast "no single general algorithm for all polynomials over $\mathbb{Z}$" vs. individual solvable cases ($1^2 + 2^2 = 5$) and decidability over $\mathbb{R}$.
+- **Next check:** Later Logic / Number Theory rotation.
+
+### **<span style="color: #CE93D8;">Hasse–Minkowski Theorem</span>** *(1921)*
+
+- **Evidence:** Skipped Session 7 Set 8 Item 4 (`gap pass`, 2026-12-21).
+- **Diagnosis:** First exposure to the local–global `iff` principle for quadratic forms over $\mathbb{Q}$.
+- **Repair:** Show contrapositive use: failing in $\mathbb{R}$ ($x^2+y^2=0$ has only $(0,0)$) immediately rules out nontrivial solutions in $\mathbb{Q}$.
+- **Next check:** Later Number Theory / Algebra rotation.
+
+### **<span style="color: #64B5F6;">Taxicab ($L^1$) Metric</span>** & **Non-Unique Shortest Paths**
+
+- **Evidence:** `gap pass` (`全看不懂`) on Session 7 Set 9 Item 1 (`hp04_straight_line_geometries`, 2026-12-21).
+- **Diagnosis:** Did not plug coordinates into $d_1 = |x_1-x_2|+|y_1-y_2|$ to compare $d_1(A,C)=4$ vs. $d_1(A,B)+d_1(B,C)=2+2=4$.
+- **Repair:** Contrast Manhattan grid walking (many equal-length paths) vs. Euclidean straight line (unique shortest path).
+- **Next check:** Later Metric Geometry rotation.
+
+### **<span style="color: #CE93D8;">Goldbach's Conjecture</span>** & **<span style="color: #CE93D8;">Twin Prime Conjecture</span>** *(quantifiers)*
+
+- **Evidence:** `gap pass` (`全看不懂`) on Session 7 Set 9 Item 2 (`hp08_prime_number_problems`, 2026-12-21).
+- **Diagnosis:** Needs practice reading canonical prose sentences into quantifier prefixes (`∀ even n > 2, ∃ p, q` vs. `∀ N, ∃ p > N`).
+- **Repair:** Side-by-side prose → quantifier mapping table.
+- **Next check:** Later Number Theory / Logic rotation.
+
+### **<span style="color: #CE93D8;">Kolmogorov–Arnold Representation Theorem</span>** *(1957)*
+
+- **Evidence:** `gap pass` (`全看不懂`) on Session 7 Set 9 Item 3 (`hp13_seventh_degree_functions`, 2026-12-21).
+- **Diagnosis:** First exposure to the theorem statement; just needed to extract two words directly from the quoted text (`continuous`, `one variable`).
+- **Repair:** Practice locating exact hypothesis/regularity keywords directly inside a theorem statement.
+- **Next check:** Later Analysis rotation.
+
+### **<span style="color: #CE93D8;">Nagata's Counterexample</span>** *(1959)*
+
+- **Evidence:** `gap pass` (`全看不懂`) on Session 7 Set 9 Item 4 (`hp14_invariant_ring_finiteness`, 2026-12-21).
+- **Diagnosis:** First exposure to invariant rings; missed that $\exists$ counterexample directly refutes a $\forall$ statement ($\neg\forall x, P(x) \equiv \exists x, \neg P(x)$).
+- **Repair:** Highlight the universal-vs-existential refutation pattern independent of ring theory details.
+- **Next check:** Later Invariant Theory / Logic rotation.
+
 ## Improving
+
+### **<span style="color: #CE93D8;">Gelfond–Schneider Theorem</span>** *(1934)*
+
+- **Evidence:** On Session 7 Set 7 Item 4 (`hp07_transcendence_gelfond_schneider`, 2026-12-21), correctly checked $a=2, b=\sqrt{2}$ and $a \neq 1$ *from the quoted statement*; downgraded from `pass` to `improving` on user's self-audit (`那只是侥幸读题侥幸走了个简单工具用法`).
+- **Diagnosis:** Good hypothesis-checking fluency on a quoted statement, but not yet cold recall from memory.
+- **Repair:** Queue one cold check stating the hypotheses without quoting the theorem.
+- **Next check:** Later Number Theory rotation (cold check).
+
+### **<span style="color: #CE93D8;">Quadratic Reciprocity</span>** *(Gauss, 1801)*
+
+- **Evidence:** On Session 7 Set 8 Item 2 (`hp09_reciprocity_laws`, 2026-12-21), evaluated `-1` and `+1` accurately *from the quoted formula*; downgraded from `pass` to `improving` on user's self-audit.
+- **Diagnosis:** Formula substitution works accurately; needs cold check remembering the `p ≡ q ≡ 3 (mod 4) ⟹ -1` rule unaided.
+- **Repair:** Queue one cold check without quoting $(-1)^{\frac{p-1}{2}\cdot\frac{q-1}{2}}$.
+- **Next check:** Later Algebraic Number Theory rotation (cold check).
+
+### **<span style="color: #CE93D8;">Continuum Hypothesis (CH)</span>** *(Hilbert's 1st Problem — negation)*
+
+- **Evidence:** On Session 7 Set 7 Item 1 (`hp01_continuum_hypothesis`, 2026-12-21), wrote `es，nleqsleqr？` — correctly canceled $\neg\neg\exists S$ to $\exists S$, but relaxed strict `<` to `≤`.
+- **Diagnosis:** Quantifier cancellation works; double negation does not flip the inner inequality `<` (which stays strictly `<`).
+- **Repair:** $\neg(\neg\exists S,\; |\mathbb{N}| < |S| < |\mathbb{R}|) \equiv \exists S,\; |\mathbb{N}| < |S| < |\mathbb{R}|$.
+- **Next check:** Later Set Theory rotation (cold check).
+
+### **<span style="color: #64B5F6;">Fractal / Self-Similarity Dimension</span>** *(1918 / 1975)*
+
+- **Evidence:** On Session 7 Set 6 Item 2 (`fractal_geometry`, 2026-12-21), got $D = 2$ exact for the square ($N=4, s=2$), and guessed `>1?` for the Cantor set ($N=2, s=3$).
+- **Diagnosis:** Formula application works; slipped only on comparing $\frac{\log 2}{\log 3}$ to $1$ ($2 < 3 \implies 0 < D < 1$).
+- **Repair:** Since $\log$ is strictly increasing, $N < s \implies \frac{\log N}{\log s} < 1$ ($\approx 0.631$).
+- **Next check:** Later Geometry / Measure rotation (cold check).
+
+### **<span style="color: #CE93D8;">Squaring the Circle</span>** & **<span style="color: #CE93D8;">Transcendental Numbers</span>** *(1882, Lindemann)*
+
+- **Evidence:** On Session 7 Set 6 Item 4 (`greek03_squaring_circle`, `jit`, 2026-12-21), identified $\sqrt{\pi}$ as unconstructible and asked for the definition of transcendental numbers, why it was historically hard, and its link to the regular 7-gon and 17-gon.
+- **Diagnosis:** Good `jit` lookup and cross-topic pattern connection (7-gon vs. 17-gon); needs clear locking of **algebraic vs. transcendental** definition.
+- **Repair:** Contrast root of integer polynomial (algebraic) vs. root of none (transcendental: $\pi, e$); link constructible $n$-gons to Fermat primes (**Gauss–Wantzel Theorem**, $17$ vs. $7$).
+- **Next check:** Later Field Theory rotation (cold check).
+
+### **<span style="color: #CE93D8;">Euler's Polyhedron Formula</span>** *(1752)*
+
+- **Evidence:** On Session 7 Set 5 Item 4 (`euler_characteristic`, `jit`, 2026-12-21), computed $V - E + F = 0$ by hand for a torus polyhedron and looked up **Euler characteristic** ($\chi = 2 - 2g$).
+- **Diagnosis:** Strong hand-check + lookup (`jit` = `improving`, never `resolved`).
+- **Repair:** Queue one cold check on genus-$2$ surface ($\chi = 2 - 2(2) = -2$) and why Step 2 violates convexity / genus-$0$.
+- **Next check:** Later Graph Theory / Topology rotation (cold check).
+
+### **<span style="color: #64B5F6;">Prime Ideal</span>** *(c. 1846–1871, Kummer / Dedekind)*
+
+- **Evidence:** On Session 7 Set 3 Item 1 (`commutative_ring_ideals`, `jit`, 2026-12-21), looked up the definition and correctly refuted $4\mathbb{Z}$ via $2 \cdot 2 = 4 \in 4\mathbb{Z}$ with $2 \notin 4\mathbb{Z}$.
+- **Diagnosis:** Fast lookup + clean counterexample execution (`jit` = exposure / `improving`, never `resolved`).
+- **Repair:** Queue one cold unaided check comparing $6\mathbb{Z}$ vs. $5\mathbb{Z}$ (and maximal ideals later).
+- **Next check:** Later Abstract Algebra rotation (cold check).
 
 ### **<span style="color: #CE93D8;">De Moivre's Theorem</span>** & complex powers ($r e^{i\theta}$ rotation)
 

@@ -10,6 +10,7 @@
   <header class="topbar">
     <div class="title-wrap">
       <h1>Gap Dependency Explorer</h1>
+      <span id="version-badge" class="badge badge-muted" title="Semantic version (artifacts/README.md)">v1.4.0</span>
       <span id="summary-badge" class="badge badge-muted">Loading...</span>
     </div>
     <div class="controls">
@@ -51,6 +52,8 @@
         <span>Reinforces arcs</span>
       </label>
       <button id="reset-btn" type="button" class="btn">Reset</button>
+      <button id="toggle-top-btn" type="button" class="btn btn-icon" title="Collapse top bar & legends (shortcut: [)" aria-expanded="true">▲</button>
+      <button id="toggle-inspector-btn" type="button" class="btn btn-icon" title="Collapse right inspector panel (shortcut: ])" aria-expanded="true">▶</button>
     </div>
   </header>
 
@@ -79,10 +82,18 @@
         <span class="leg-title">Tier columns</span>
         <span class="leg">click a column header to collapse it</span>
       </div>
-      <div id="graph-scroll" class="graph-scroll">
+      <div id="graph-scroll" class="graph-scroll" title="Drag to pan · Scroll to zoom">
+        <button id="expand-top-btn" type="button" class="float-toggle float-top" title="Expand top bar & legends (shortcut: [)">▼ Controls</button>
+        <button id="expand-inspector-btn" type="button" class="float-toggle float-right" title="Expand right inspector panel (shortcut: ])">◀ Panel</button>
         <div id="graph-stage" class="graph-stage">
           <svg id="edge-layer" class="edge-layer" aria-hidden="true"></svg>
           <div id="tier-columns" class="tier-columns"></div>
+        </div>
+        <div class="zoom-toolbar" role="toolbar" aria-label="Canvas zoom controls">
+          <button id="zoom-out-btn" type="button" class="zoom-btn" title="Zoom out (-)">−</button>
+          <button id="zoom-reset-btn" type="button" class="zoom-btn zoom-readout" title="Reset zoom to 100%">100%</button>
+          <button id="zoom-in-btn" type="button" class="zoom-btn" title="Zoom in (+)">+</button>
+          <button id="zoom-fit-btn" type="button" class="zoom-btn" title="Fit all tiers to view">Fit</button>
         </div>
       </div>
     </section>

@@ -98,25 +98,29 @@ def validate_tiers(tiers: list[dict]) -> list[str]:
     return errors
 
 
+def node_memberships(node: dict) -> list[tuple[str, int]]:
+    """Return all (collection_key, number) memberships from primary collection and optional also_in."""
+    items: list[tuple[str, int]] = []
+    lm = node.get("landmark")
+    if node.get("collection") and lm and isinstance(lm.get("number"), int):
+        items.append((node["collection"], lm["number"]))
+    for extra in node.get("also_in", []):
+        if isinstance(extra, dict) and extra.get("collection") and isinstance(extra.get("number"), int):
+            items.append((extra["collection"], extra["number"]))
+    return items
+
+
 def validate_collections(by_id: dict[str, dict], collections: list[dict]) -> list[str]:
-    """Check collection membership and landmark numbering (e.g. Hilbert's 23 problems)."""
+    """Check collection membership and landmark numbering across primary + also_in memberships."""
     errors: list[str] = []
     keys = {c.get("key") for c in collections}
-    for coll in collections:
-        key = coll.get("key")
-        umbrella = coll.get("umbrella")
-        if umbrella and umbrella not in by_id:
-            errors.append(f"collection '{key}': unknown umbrella node '{umbrella}'")
-        numbers: list[int] = []
-        for nid, node in by_id.items():
-            lm = node.get("landmark")
-            if node.get("collection") != key or not lm:
-                continue
-            number = lm.get("number")
-            if not isinstance(number, int):
+    for nid, node in by_id.items():
+        if node.get("collection") is not None and node["collection"] not in keys:
+            errors.append(f"{nid}: unknown collection '{node['collection']}'")
+        lm = node.get("landmark")
+        if lm:
+            if not isinstance(lm.get("number"), int):
                 errors.append(f"{nid}: landmark.number must be an integer")
-                continue
-            numbers.append(number)
             if lm.get("state") not in VALID_LANDMARK_STATES:
                 errors.append(f"{nid}: invalid landmark.state '{lm.get('state')}'")
             if lm.get("year") is not None and not isinstance(lm.get("year"), int):
@@ -124,12 +128,22 @@ def validate_collections(by_id: dict[str, dict], collections: list[dict]) -> lis
             for field in ("by", "outcome"):
                 if not isinstance(lm.get(field), str) or not lm[field].strip():
                     errors.append(f"{nid}: landmark.{field} must be a non-empty string")
+        for extra in node.get("also_in", []):
+            if not isinstance(extra, dict) or extra.get("collection") not in keys:
+                errors.append(f"{nid}: invalid also_in collection '{extra}'")
+            elif not isinstance(extra.get("number"), int):
+                errors.append(f"{nid}: also_in.number must be an integer")
+            if not lm:
+                errors.append(f"{nid}: also_in requires 'landmark' metadata on the canonical node")
+    for coll in collections:
+        key = coll.get("key")
+        umbrella = coll.get("umbrella")
+        if umbrella and umbrella not in by_id:
+            errors.append(f"collection '{key}': unknown umbrella node '{umbrella}'")
+        numbers = [num for node in by_id.values() for ckey, num in node_memberships(node) if ckey == key]
         size = coll.get("size")
         if size is not None and sorted(numbers) != list(range(1, size + 1)):
             errors.append(f"collection '{key}': landmark numbers must be exactly 1..{size}, got {sorted(numbers)}")
-    for nid, node in by_id.items():
-        if node.get("collection") is not None and node["collection"] not in keys:
-            errors.append(f"{nid}: unknown collection '{node['collection']}'")
     return errors
 
 
@@ -353,11 +367,17 @@ def collect_ancestors(by_id: dict[str, dict], nid: str) -> set[str]:
 
 
 def render_collection_md(coll: dict, by_id: dict[str, dict]) -> str:
-    """Render a landmark collection (e.g. Hilbert's 23 problems) with live readiness figures."""
-    members = sorted(
-        (n for n in by_id.values() if n.get("collection") == coll["key"] and n.get("landmark")),
-        key=lambda n: n["landmark"]["number"],
-    )
+    """Render a landmark collection (primary + also_in memberships) with live readiness figures."""
+    key = coll["key"]
+    prefix = coll.get("prefix", "#")
+    pairs: list[tuple[int, dict]] = []
+    for n in by_id.values():
+        if not n.get("landmark"):
+            continue
+        for ckey, num in node_memberships(n):
+            if ckey == key:
+                pairs.append((num, n))
+    pairs.sort(key=lambda item: item[0])
     lines = [
         f"# {coll['title']}",
         "",
@@ -372,7 +392,7 @@ def render_collection_md(coll: dict, by_id: dict[str, dict]) -> str:
         "| # | Problem | Historical state | Readiness | Next |",
         "| --- | --- | --- | --- | --- |",
     ]
-    for n in members:
+    for num, n in pairs:
         lm = n["landmark"]
         ups = collect_ancestors(by_id, n["id"])
         done = sum(1 for p in ups if by_id[p]["status"] in SATISFIED_STATUSES)
@@ -384,13 +404,13 @@ def render_collection_md(coll: dict, by_id: dict[str, dict]) -> str:
         if not frontier:
             nxt = "ready to read" if is_node_unblocked(n, by_id, False) else "—"
         label = escape_md_cell(n["label"])
-        lines.append(f"| {lm['number']} | {label} | {lm['state']} | {done}/{len(ups)} ({pct}%) | {nxt} |")
+        lines.append(f"| {num} | {label} | {lm['state']} | {done}/{len(ups)} ({pct}%) | {nxt} |")
 
     lines.extend(["", "## Outcomes", ""])
-    for n in members:
+    for num, n in pairs:
         lm = n["landmark"]
         when = f" ({lm['year']})" if lm.get("year") else ""
-        lines.append(f"- **H{lm['number']}**{when} — {lm['outcome']} *Key names: {lm['by']}.*")
+        lines.append(f"- **{prefix}{num}**{when} — {lm['outcome']} *Key names: {lm['by']}.*")
     lines.extend(
         [
             "",
