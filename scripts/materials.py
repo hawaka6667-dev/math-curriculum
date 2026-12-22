@@ -3,6 +3,7 @@
 
   python scripts/materials.py                 # list packs
   python scripts/materials.py erdos other     # open chosen packs
+  python scripts/materials.py erdos --with generality   # mount an analysis lens
   python scripts/materials.py --sync          # build the explorer copies
 """
 import json
@@ -36,7 +37,15 @@ def age(problem, listed_year):
     return f"{'' if posed is not None else '>='}{end - start}y"
 
 
-def show(key):
+def lens(name):
+    try:
+        return json.loads((PACKS / "analysis" / f"{name}.json").read_text(encoding="utf-8"))["entries"]
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        print(f"WARN: skipped lens {name}: {exc}", file=sys.stderr)
+        return {}
+
+
+def show(key, lenses=()):
     pack = load(PACKS / f"{key}.json")
     if not pack:
         return
@@ -49,8 +58,12 @@ def show(key):
             cid = raw if raw in status else graph.get("aliases", {}).get(raw, raw)
             (refs if cid in status else stale).append(cid)
         seen = sum(status[c] != "horizon" for c in refs)
-        line = f"- {p.get('title', p.get('id'))} | age {age(p, pack.get('listed_year'))} | {p.get('state', '?')} | role {p.get('role', 'unknown')} | concepts exposed {seen}/{len(refs)}"
+        line = f"- {p.get('title', p.get('id'))} | age {age(p, pack.get('listed_year'))} | {p.get('state', '?')} | concepts exposed {seen}/{len(refs)}"
         print(line + (f" | stale: {', '.join(stale)}" if stale else ""))
+        for entries in lenses:
+            note = entries.get(p.get("id"))
+            if note:
+                print("    " + " | ".join(f"{k}: {v}" for k, v in note.items()))
 
 
 def sync():
@@ -64,6 +77,16 @@ def sync():
             index.append({"key": path.stem, "title": pack.get("title", path.stem)})
             body = json.dumps(pack, indent=1, ensure_ascii=False)
             (OUT / f"{path.stem}.js").write_text(f"window.GAP_MATERIALS[{json.dumps(path.stem)}] = {body};\n", encoding="utf-8")
+    lenses = []
+    for path in sorted((PACKS / "analysis").glob("*.json")):
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+            lenses.append({"key": path.stem, "title": data.get("title", path.stem)})
+        except (OSError, ValueError, AttributeError) as exc:
+            print(f"WARN: skipped lens {path.name}: {exc}", file=sys.stderr)
+            continue
+        (OUT / f"lens-{path.stem}.js").write_text(f"window.GAP_LENSES[{json.dumps(path.stem)}] = {json.dumps(data, indent=1, ensure_ascii=False)};\n", encoding="utf-8")
+    (OUT / "lenses.js").write_text(f"window.GAP_LENS_INDEX = {json.dumps(lenses, ensure_ascii=False)};\n", encoding="utf-8")
     (OUT / "index.js").write_text(f"window.GAP_MATERIALS_INDEX = {json.dumps(index, ensure_ascii=False)};\n", encoding="utf-8")
     print(f"SYNCED: {len(index)} packs -> {OUT}")
 
@@ -73,8 +96,10 @@ def main():
     if args == ["--sync"]:
         sync()
     elif args:
-        for key in args:
-            show(key)
+        cut = args.index("--with") if "--with" in args else len(args)
+        lenses = [lens(name) for name in args[cut + 1:]]
+        for key in args[:cut]:
+            show(key, lenses)
     else:
         for path in sorted(PACKS.glob("*.json")):
             pack = load(path)

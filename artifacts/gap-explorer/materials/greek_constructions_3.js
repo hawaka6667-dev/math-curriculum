@@ -18,9 +18,7 @@ window.GAP_MATERIALS["greek_constructions_3"] = {
    ],
    "related": [
     "classical_constructions_impossibility"
-   ],
-   "role": "unknown",
-   "evidence": ""
+   ]
   },
   {
    "id": "greek02_doubling_cube",
@@ -38,9 +36,7 @@ window.GAP_MATERIALS["greek_constructions_3"] = {
    ],
    "related": [
     "classical_constructions_impossibility"
-   ],
-   "role": "unknown",
-   "evidence": ""
+   ]
   },
   {
    "id": "greek03_squaring_circle",
@@ -61,9 +57,7 @@ window.GAP_MATERIALS["greek_constructions_3"] = {
     "classical_constructions_impossibility",
     "schanuel_conjecture",
     "lindemann_weierstrass"
-   ],
-   "role": "unknown",
-   "evidence": ""
+   ]
   }
  ]
 };

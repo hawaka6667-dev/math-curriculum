@@ -6,7 +6,10 @@
   const body = document.getElementById("materials-body");
   const loaded = new Map();
   const chosen = new Set();
+  const lenses = new Map();
+  const mounted = new Set();
   window.GAP_MATERIALS = {};
+  window.GAP_LENSES = {};
   let indexRequested = false;
 
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -35,6 +38,33 @@
       : `<span class="chip chip-stale" title="No such system concept any more">${esc(raw)} (stale)</span>`;
   }
 
+  function notes(id) {
+    return [...mounted].map((key) => {
+      const note = lenses.get(key)?.entries?.[id];
+      if (!note) return "";
+      return Object.entries(note).map(([k, v]) => `<div>${k === "evidence" ? "" : `<b>${esc(k)}:</b> `}${esc(v)}</div>`).join("");
+    }).join("");
+  }
+
+  function addLens({ key, title }) {
+    const label = document.createElement("label");
+    label.className = "toggle";
+    label.innerHTML = `<input type="checkbox" /> <span>Lens: ${esc(title)}</span>`;
+    label.querySelector("input").addEventListener("change", (e) => {
+      if (!e.target.checked) {
+        mounted.delete(key);
+        return render();
+      }
+      mounted.add(key);
+      if (lenses.has(key)) return render();
+      script(`materials/lens-${encodeURIComponent(key)}.js`, () => {
+        lenses.set(key, window.GAP_LENSES[key]);
+        render();
+      }, () => mounted.delete(key));
+    });
+    packsEl.appendChild(label);
+  }
+
   function render() {
     const html = [...chosen].map((key) => {
       const pack = loaded.get(key);
@@ -46,11 +76,11 @@
             ${p.pitfall ? `<p>Misconception: ${esc(p.pitfall)}</p>` : ""}</td>
           <td>${esc(age(p, pack.listed_year))}</td>
           <td>${esc(p.state || "?")}</td>
-          <td>${esc(p.role || "unknown")}${p.evidence ? `<p>${esc(p.evidence)}</p>` : ""}</td>
+          ${mounted.size ? `<td>${notes(p.id)}</td>` : ""}
           <td>${(p.concepts || []).map(concept).join("")}</td>
         </tr>`).join("");
       return `<h3>${esc(pack.title || key)}</h3>
-        <table><thead><tr><th>Problem</th><th>Age</th><th>State</th><th>Role</th><th>Concepts (hints)</th></tr></thead>
+        <table><thead><tr><th>Problem</th><th>Age</th><th>State</th>${mounted.size ? "<th>Analysis</th>" : ""}<th>Concepts (hints)</th></tr></thead>
         <tbody>${rows}</tbody></table>`;
     }).join("");
     body.innerHTML = html || "<p>Tick a pack to load it.</p>";
@@ -81,7 +111,10 @@
     panel.classList.toggle("hidden");
     if (indexRequested) return;
     indexRequested = true;
-    script("materials/index.js", () => (window.GAP_MATERIALS_INDEX || []).forEach(addPack), () => {
+    script("materials/index.js", () => {
+      (window.GAP_MATERIALS_INDEX || []).forEach(addPack);
+      script("materials/lenses.js", () => (window.GAP_LENS_INDEX || []).forEach(addLens), () => {});
+    }, () => {
       body.textContent = "No materials. Run: python scripts/materials.py --sync";
     });
   });

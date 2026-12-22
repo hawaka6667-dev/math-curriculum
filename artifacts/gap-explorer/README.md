@@ -21,4 +21,4 @@ Interactive dependency-graph explorer for `training/gap-graph.json`.
 ## What it shows
 
 - **System map:** concepts in `tiers` columns, placed by prerequisites only. **Goal** shows the prerequisites of a target; **Inspector** lists *Learn Next*.
-- **Problems panel:** age (`≥` = only the list year is known), state, `role` (`trunk` / `leaf` / `unknown`, with evidence) and concept hints. A missing concept shows as `stale` and breaks nothing.
+- **Problems panel:** age (`≥` = only the list year is known), state and concept hints. Analysis lenses (`materials/analysis/`, e.g. trunk / leaf) mount and unmount by ticking them. A missing concept shows as `stale` and breaks nothing.

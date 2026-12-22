@@ -23,9 +23,7 @@
         "abc_szpiro",
         "mordell_shafarevich",
         "zilber_pink_shimura"
-      ],
-      "role": "unknown",
-      "evidence": ""
+      ]
     },
     {
       "id": "hodge_conjecture",
@@ -40,9 +38,7 @@
         "algebraic_geom_cohomology",
         "de_moivre_complex"
       ],
-      "related": [],
-      "role": "unknown",
-      "evidence": ""
+      "related": []
     },
     {
       "id": "navier_stokes",
@@ -56,9 +52,7 @@
       "concepts": [
         "sobolev_weak"
       ],
-      "related": [],
-      "role": "unknown",
-      "evidence": ""
+      "related": []
     },
     {
       "id": "p_vs_np",
@@ -79,8 +73,6 @@
         "four_color_theorem",
         "skolem_problem"
       ],
-      "role": "unknown",
-      "evidence": "",
       "pitfall": "Popular: 'NP means not polynomial'. Standard: NP = decision problems whose yes-instances have certificates verifiable in polynomial time (nondeterministic polynomial time)."
     },
     {
@@ -96,9 +88,7 @@
         "manifolds_riemann",
         "pde_core"
       ],
-      "related": [],
-      "role": "unknown",
-      "evidence": ""
+      "related": []
     },
     {
       "id": "riemann_hypothesis",
@@ -120,9 +110,7 @@
         "bsd_conjecture",
         "hp08_prime_number_problems",
         "artin_dedekind_lfunctions"
-      ],
-      "role": "unknown",
-      "evidence": ""
+      ]
     },
     {
       "id": "yang_mills_mass_gap",
@@ -142,9 +130,7 @@
         "schrodinger_qm",
         "general_relativity",
         "hp06_axioms_of_physics"
-      ],
-      "role": "unknown",
-      "evidence": ""
+      ]
     }
   ]
 }

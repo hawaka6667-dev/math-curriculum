@@ -17,9 +17,7 @@
       ],
       "related": [
         "roth_subspace"
-      ],
-      "role": "unknown",
-      "evidence": ""
+      ]
     },
     {
       "id": "wiles_flt",
@@ -43,9 +41,7 @@
         "hp12_kronecker_jugendtraum",
         "abc_szpiro",
         "mordell_shafarevich"
-      ],
-      "role": "unknown",
-      "evidence": ""
+      ]
     },
     {
       "id": "zilber_pink_shimura",
@@ -63,9 +59,7 @@
       ],
       "related": [
         "bsd_conjecture"
-      ],
-      "role": "unknown",
-      "evidence": ""
+      ]
     }
   ]
 }

@@ -20,9 +20,7 @@ window.GAP_MATERIALS["landau_4"] = {
     "hp08_prime_number_problems",
     "landau02_twin_primes",
     "erdos_339_additive_basis"
-   ],
-   "role": "unknown",
-   "evidence": ""
+   ]
   },
   {
    "id": "landau02_twin_primes",
@@ -38,9 +36,7 @@ window.GAP_MATERIALS["landau_4"] = {
    ],
    "related": [
     "goldbach_chen"
-   ],
-   "role": "unknown",
-   "evidence": ""
+   ]
   },
   {
    "id": "landau03_legendre",
@@ -54,9 +50,7 @@ window.GAP_MATERIALS["landau_4"] = {
    "concepts": [
     "analytic_number_theory"
    ],
-   "related": [],
-   "role": "unknown",
-   "evidence": ""
+   "related": []
   },
   {
    "id": "landau04_n2_plus_1",
@@ -71,9 +65,7 @@ window.GAP_MATERIALS["landau_4"] = {
     "analytic_number_theory",
     "divisibility_prt"
    ],
-   "related": [],
-   "role": "unknown",
-   "evidence": ""
+   "related": []
   }
  ]
 };

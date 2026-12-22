@@ -22,9 +22,7 @@
         "bsd_conjecture",
         "hp08_prime_number_problems",
         "artin_dedekind_lfunctions"
-      ],
-      "role": "unknown",
-      "evidence": ""
+      ]
     },
     {
       "id": "poincare_conjecture",
@@ -39,9 +37,7 @@
         "manifolds_riemann",
         "pde_core"
       ],
-      "related": [],
-      "role": "unknown",
-      "evidence": ""
+      "related": []
     },
     {
       "id": "p_vs_np",
@@ -62,8 +58,6 @@
         "four_color_theorem",
         "skolem_problem"
       ],
-      "role": "unknown",
-      "evidence": "",
       "pitfall": "Popular: 'NP means not polynomial'. Standard: NP = decision problems whose yes-instances have certificates verifiable in polynomial time (nondeterministic polynomial time)."
     },
     {
@@ -79,9 +73,7 @@
         "abel_ruffini_galois",
         "divisibility_prt"
       ],
-      "related": [],
-      "role": "unknown",
-      "evidence": ""
+      "related": []
     },
     {
       "id": "smale05_diophantine_height",
@@ -96,9 +88,7 @@
         "algebraic_geom_cohomology",
         "divisibility_prt"
       ],
-      "related": [],
-      "role": "unknown",
-      "evidence": ""
+      "related": []
     },
     {
       "id": "smale06_celestial_equilibria",
@@ -113,9 +103,7 @@
         "newton_kepler",
         "multivar_calc"
       ],
-      "related": [],
-      "role": "unknown",
-      "evidence": ""
+      "related": []
     },
     {
       "id": "smale07_sphere_points",
@@ -130,9 +118,7 @@
         "multivar_calc",
         "non_euclidean_geom"
       ],
-      "related": [],
-      "role": "unknown",
-      "evidence": ""
+      "related": []
     },
     {
       "id": "smale08_general_equilibrium",
@@ -147,9 +133,7 @@
         "game_equilibria",
         "ode_uniqueness"
       ],
-      "related": [],
-      "role": "unknown",
-      "evidence": ""
+      "related": []
     },
     {
       "id": "smale09_strongly_poly_lp",
@@ -164,9 +148,7 @@
         "eigen_spectral",
         "graph_primitives"
       ],
-      "related": [],
-      "role": "unknown",
-      "evidence": ""
+      "related": []
     },
     {
       "id": "smale10_pugh_closing_lemma",
@@ -181,9 +163,7 @@
         "manifolds_riemann",
         "ode_uniqueness"
       ],
-      "related": [],
-      "role": "unknown",
-      "evidence": ""
+      "related": []
     },
     {
       "id": "smale11_1d_hyperbolic",
@@ -198,9 +178,7 @@
         "calc_power_rule",
         "metric_compactness"
       ],
-      "related": [],
-      "role": "unknown",
-      "evidence": ""
+      "related": []
     },
     {
       "id": "smale12_centralizers",
@@ -215,9 +193,7 @@
         "manifolds_riemann",
         "group_subgroup"
       ],
-      "related": [],
-      "role": "unknown",
-      "evidence": ""
+      "related": []
     },
     {
       "id": "hp16_curves_and_limit_cycles",
@@ -232,9 +208,7 @@
         "ode_uniqueness",
         "topological_space"
       ],
-      "related": [],
-      "role": "unknown",
-      "evidence": ""
+      "related": []
     },
     {
       "id": "smale14_lorenz_attractor",
@@ -249,9 +223,7 @@
         "ode_uniqueness",
         "metric_compactness"
       ],
-      "related": [],
-      "role": "unknown",
-      "evidence": ""
+      "related": []
     },
     {
       "id": "navier_stokes",
@@ -265,26 +237,22 @@
       "concepts": [
         "sobolev_weak"
       ],
-      "related": [],
-      "role": "unknown",
-      "evidence": ""
+      "related": []
     },
     {
       "id": "smale16_jacobian_conjecture",
       "number": 16,
       "title": "Jacobian Conjecture",
-      "posed_year": null,
+      "posed_year": 1939,
       "settled_year": null,
-      "state": "open",
-      "outcome": "Open for n >= 2: whether a polynomial map C^n -> C^n with constant nonzero Jacobian determinant must have a polynomial inverse.",
-      "by": "Ott-Heinrich Keller (1939)",
+      "state": "partial",
+      "outcome": "Disproved for every dimension n >= 3 by explicit counterexamples (Alpöge, July 2026). Dimension 2 remains open.",
+      "by": "Keller, Alpöge",
       "concepts": [
         "commutative_ring_ideals",
         "multivar_calc"
       ],
-      "related": [],
-      "role": "unknown",
-      "evidence": ""
+      "related": []
     },
     {
       "id": "smale17_poly_systems",
@@ -300,9 +268,7 @@
         "de_moivre_complex",
         "expectation_linearity"
       ],
-      "related": [],
-      "role": "unknown",
-      "evidence": ""
+      "related": []
     },
     {
       "id": "smale18_limits_of_intelligence",
@@ -318,9 +284,7 @@
       ],
       "related": [
         "p_vs_np"
-      ],
-      "role": "unknown",
-      "evidence": ""
+      ]
     }
   ]
 }

@@ -15,9 +15,7 @@
         "hp01_continuum_hypothesis",
         "zfc_set_theory"
       ],
-      "related": [],
-      "role": "unknown",
-      "evidence": ""
+      "related": []
     },
     {
       "id": "hp02_arithmetic_consistency",
@@ -32,9 +30,7 @@
         "godel_incompleteness",
         "zfc_set_theory"
       ],
-      "related": [],
-      "role": "unknown",
-      "evidence": ""
+      "related": []
     },
     {
       "id": "hp03_dehn_invariant",
@@ -50,9 +46,7 @@
         "plane_geom",
         "group_subgroup"
       ],
-      "related": [],
-      "role": "unknown",
-      "evidence": ""
+      "related": []
     },
     {
       "id": "hp04_straight_line_geometries",
@@ -67,9 +61,7 @@
         "hp04_straight_line_geometries",
         "manifolds_riemann"
       ],
-      "related": [],
-      "role": "unknown",
-      "evidence": ""
+      "related": []
     },
     {
       "id": "hp05_lie_groups_continuous",
@@ -84,9 +76,7 @@
         "hp05_lie_groups_continuous",
         "lie_algebra"
       ],
-      "related": [],
-      "role": "unknown",
-      "evidence": ""
+      "related": []
     },
     {
       "id": "hp06_axioms_of_physics",
@@ -103,9 +93,7 @@
       ],
       "related": [
         "yang_mills_mass_gap"
-      ],
-      "role": "unknown",
-      "evidence": ""
+      ]
     },
     {
       "id": "hp07_transcendence_gelfond_schneider",
@@ -121,9 +109,7 @@
         "classical_constructions_impossibility",
         "de_moivre_complex"
       ],
-      "related": [],
-      "role": "unknown",
-      "evidence": ""
+      "related": []
     },
     {
       "id": "hp08_prime_number_problems",
@@ -141,9 +127,7 @@
       "related": [
         "riemann_hypothesis",
         "goldbach_chen"
-      ],
-      "role": "unknown",
-      "evidence": ""
+      ]
     },
     {
       "id": "hp09_reciprocity_laws",
@@ -159,9 +143,7 @@
         "abel_ruffini_galois",
         "commutative_ring_ideals"
       ],
-      "related": [],
-      "role": "unknown",
-      "evidence": ""
+      "related": []
     },
     {
       "id": "hp10_diophantine_decidability",
@@ -177,9 +159,7 @@
         "diagonalization",
         "divisibility_prt"
       ],
-      "related": [],
-      "role": "unknown",
-      "evidence": ""
+      "related": []
     },
     {
       "id": "hp11_quadratic_forms_number_fields",
@@ -195,9 +175,7 @@
         "commutative_ring_ideals",
         "euclidean_lattice_theory"
       ],
-      "related": [],
-      "role": "unknown",
-      "evidence": ""
+      "related": []
     },
     {
       "id": "hp12_kronecker_jugendtraum",
@@ -215,9 +193,7 @@
       "related": [
         "bsd_conjecture",
         "wiles_flt"
-      ],
-      "role": "unknown",
-      "evidence": ""
+      ]
     },
     {
       "id": "hp13_seventh_degree_functions",
@@ -233,9 +209,7 @@
         "abel_ruffini_galois",
         "metric_compactness"
       ],
-      "related": [],
-      "role": "unknown",
-      "evidence": ""
+      "related": []
     },
     {
       "id": "hp14_invariant_ring_finiteness",
@@ -251,9 +225,7 @@
         "commutative_ring_ideals",
         "group_subgroup"
       ],
-      "related": [],
-      "role": "unknown",
-      "evidence": ""
+      "related": []
     },
     {
       "id": "hp15_schubert_calculus",
@@ -267,9 +239,7 @@
       "concepts": [
         "algebraic_geom_cohomology"
       ],
-      "related": [],
-      "role": "unknown",
-      "evidence": ""
+      "related": []
     },
     {
       "id": "hp16_curves_and_limit_cycles",
@@ -284,9 +254,7 @@
         "ode_uniqueness",
         "topological_space"
       ],
-      "related": [],
-      "role": "unknown",
-      "evidence": ""
+      "related": []
     },
     {
       "id": "hp17_sums_of_squares",
@@ -300,9 +268,7 @@
       "concepts": [
         "abel_ruffini_galois"
       ],
-      "related": [],
-      "role": "unknown",
-      "evidence": ""
+      "related": []
     },
     {
       "id": "hp18_packing_and_tiling",
@@ -316,9 +282,7 @@
       "concepts": [
         "euclidean_lattice_theory"
       ],
-      "related": [],
-      "role": "unknown",
-      "evidence": ""
+      "related": []
     },
     {
       "id": "hp19_regularity_variational",
@@ -333,9 +297,7 @@
         "brachistochrone_variations",
         "sobolev_weak"
       ],
-      "related": [],
-      "role": "unknown",
-      "evidence": ""
+      "related": []
     },
     {
       "id": "hp20_boundary_value_problems",
@@ -349,9 +311,7 @@
       "concepts": [
         "sobolev_weak"
       ],
-      "related": [],
-      "role": "unknown",
-      "evidence": ""
+      "related": []
     },
     {
       "id": "hp21_riemann_hilbert",
@@ -367,9 +327,7 @@
         "manifolds_riemann",
         "de_moivre_complex"
       ],
-      "related": [],
-      "role": "unknown",
-      "evidence": ""
+      "related": []
     },
     {
       "id": "hp22_uniformization",
@@ -384,9 +342,7 @@
         "manifolds_riemann",
         "de_moivre_complex"
       ],
-      "related": [],
-      "role": "unknown",
-      "evidence": ""
+      "related": []
     },
     {
       "id": "hp23_calculus_of_variations",
@@ -400,9 +356,7 @@
       "concepts": [
         "brachistochrone_variations"
       ],
-      "related": [],
-      "role": "unknown",
-      "evidence": ""
+      "related": []
     }
   ]
 }
