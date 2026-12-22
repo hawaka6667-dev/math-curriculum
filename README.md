@@ -15,6 +15,7 @@ A lightweight local workspace for daily mathematical practice, paper-reading pre
 
 ## Structure
 
+- `DIRECTION.md`: the owner's intent for development and maintenance; read before structural changes
 - `profile/preferences.md`: interaction and presentation preferences
 - `training/concept-gaps.md`: evidence-based persistent gaps
 - `training/gap-graph.json`: canonical typed dependency graph (`AND/OR` prerequisites, a data-driven `tiers` ladder L0–L8, optional `aliases` for renamed ids, reinforcement links)
