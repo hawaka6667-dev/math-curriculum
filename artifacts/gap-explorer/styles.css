@@ -589,3 +589,5 @@ body.is-inspector-collapsed .float-right {
 .materials-panel table { width: 100%; border-collapse: collapse; font-size: 13px; }
 .materials-panel th, .materials-panel td { border-bottom: 1px solid var(--border); padding: 6px; text-align: left; vertical-align: top; }
 .chip-stale { color: var(--muted); text-decoration: line-through; }
+
+.lean-link { color: var(--cyan); overflow-wrap: anywhere; }

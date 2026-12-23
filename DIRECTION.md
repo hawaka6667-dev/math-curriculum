@@ -31,4 +31,3 @@ The owner's intent for how this project grows and is maintained. Read before cha
 Planned, but do not start until the owner asks.
 
 - A scheduled task that periodically pulls and updates the materials.
-- Lean 4 definitions.

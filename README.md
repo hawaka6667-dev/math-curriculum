@@ -15,6 +15,7 @@ A lightweight local workspace for daily mathematical practice, paper-reading pre
 
 ## Structure
 
+- `training/lean4.json`: optional Lean 4 / Mathlib declarations per concept; CI compiles the names
 - `DIRECTION.md`: the owner's intent for development and maintenance; read before structural changes
 - `profile/preferences.md`: interaction and presentation preferences
 - `training/concept-gaps.md`: evidence-based persistent gaps

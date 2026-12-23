@@ -1,0 +1,30 @@
+name: Lean 4 names
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - "training/lean4.json"
+      - "scripts/lean4_check.py"
+      - ".github/workflows/lean4.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check every declaration against the pinned Mathlib
+        run: |
+          python3 scripts/lean4_check.py > "$RUNNER_TEMP/Check.lean"
+          ref=$(python3 -c "import json;print(json.load(open('training/lean4.json'))['refs']['mathlib4'])")
+          curl -sSfL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          git init -q "$RUNNER_TEMP/mathlib4" && cd "$RUNNER_TEMP/mathlib4"
+          git fetch -q --depth 1 https://github.com/leanprover-community/mathlib4.git "$ref"
+          git checkout -q FETCH_HEAD
+          lake exe cache get
+          lake env lean "$RUNNER_TEMP/Check.lean"

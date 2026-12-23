@@ -268,6 +268,21 @@
     `;
   }
 
+  const leanToggle = document.getElementById("show-lean");
+  leanToggle.addEventListener("change", () => render());
+
+  function leanHtml(id) {
+    if (!leanToggle.checked) return "";
+    const lean = window.GAP_LEAN4 || { refs: {}, nodes: {} };
+    const repos = { mathlib4: "leanprover-community/mathlib4", lean4: "leanprover/lean4" };
+    const rows = (lean.nodes[id] || []).map((d) => {
+      const path = d.repo === "lean4" ? `src/${d.path}` : d.path;
+      const url = `https://github.com/${repos[d.repo]}/blob/${lean.refs[d.repo]}/${path}#L${d.line}`;
+      return `<div class="kv">${escapeHtml(d.kind)} <a class="lean-link" href="${escapeHtml(url)}" target="_blank" rel="noopener"><code>${escapeHtml(d.name)}</code></a></div>`;
+    });
+    return `<h3>Lean 4</h3>${rows.join("") || "<p>Not mapped yet.</p>"}`;
+  }
+
   function renderInspector(visibleSet) {
     if (!state.selectedId || !visibleSet.has(state.selectedId)) {
       inspectorEmpty.classList.remove("hidden");
@@ -329,6 +344,7 @@
       ${n.gap_ref ? `<div class="kv">Gap Ref: <code>${escapeHtml(n.gap_ref)}</code></div>` : ""}
       ${n.evidence_ref ? `<div class="kv">Evidence: <code>${escapeHtml(n.evidence_ref)}</code></div>` : ""}
       ${pitfallHtml}
+      ${leanHtml(n.id)}
       <h3>Prerequisites Met (${prog.done}/${prog.total} · ${prog.pct}%)</h3>
       <div class="prog"><div class="prog-bar"><i style="width:${prog.pct}%"></i></div></div>
       <h3>Learn Next (${steps.length})</h3>

@@ -10,7 +10,7 @@
   <header class="topbar">
     <div class="title-wrap">
       <h1>Gap Dependency Explorer</h1>
-      <span id="version-badge" class="badge badge-muted" title="Semantic version (artifacts/README.md)">v2.1.0</span>
+      <span id="version-badge" class="badge badge-muted" title="Semantic version (artifacts/README.md)">v2.2.0</span>
       <span id="summary-badge" class="badge badge-muted">Loading...</span>
     </div>
     <div class="controls">
@@ -44,6 +44,7 @@
       </label>
       <label class="toggle"><input id="label-year" type="checkbox" /><span>Year / author</span></label>
       <label class="toggle"><input id="label-code" type="checkbox" /><span>Codes</span></label>
+      <label class="toggle"><input id="show-lean" type="checkbox" /><span>Lean 4</span></label>
       <label class="control">
         <span>Edges</span>
         <select id="edge-mode-select">
@@ -112,6 +113,7 @@
   </section>
 
   <script src="markers.js" onerror="void 0"></script>
+  <script src="lean4.js" onerror="void 0"></script>
   <script src="labels.js"></script>
   <script src="app.js"></script>
   <script src="materials-view.js"></script>

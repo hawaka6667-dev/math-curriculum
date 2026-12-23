@@ -328,6 +328,11 @@ def main() -> int:
         explorer_data_path.write_text(js_payload, encoding="utf-8")
         print(f"SYNCED: {dag_md_path}")
         print(f"SYNCED: {explorer_data_path}")
+        lean_path = root / "training" / "lean4.json"
+        lean = json.loads(lean_path.read_text(encoding="utf-8")) if lean_path.exists() else {"refs": {}, "nodes": {}}
+        (explorer_data_path.parent / "lean4.js").write_text(
+            "window.GAP_LEAN4 = " + json.dumps(lean, ensure_ascii=False) + ";\n", encoding="utf-8"
+        )
         markers_path = root / "training" / "markers.json"
         markers = json.loads(markers_path.read_text(encoding="utf-8")) if markers_path.exists() else {"nodes": {}, "codes": {}}
         (explorer_data_path.parent / "markers.js").write_text(
