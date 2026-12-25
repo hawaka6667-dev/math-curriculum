@@ -15,9 +15,9 @@
 - **FrontMath / Frontier Tracking (`materials/*.json`)** — `7` mountable problem packs (`59` problems: Hilbert's 23, Smale's 18, Millennium 7, Landau's 4, Greek Constructions 3, Other 3, Erdős 1) plus trunk-vs-leaf generality lenses (`materials/analysis/generality.json`).
 - **Bring Your Own Data (BYOD)** — core engine and data are strictly separated. Swap in custom JSON graphs, textbook packs, artifact mappings (`training/artifacts.json`), or Lean 4 manifests with no UI edits. *(Sample node states and `training/daily/` are optional reference state only.)*
 
-## Interactive Artifacts (Textbook & Theorem Suite)
+## Interactive Artifacts
 
-Self-contained HTML/CSS/JS bundles (`file://` and GitHub Pages ready) turning textbook chapters and classic theorems into inspectable, playable sandboxes:
+Turning textbooks and theorems into hands-on, playable sandboxes you can open directly in a browser (click any screenshot to launch):
 
 | | |
 | --- | --- |
@@ -41,6 +41,7 @@ python scripts/materials.py --sync      # Sync frontier problem packs (optional)
 - [ ] Broaden **Lean 4 / Mathlib** coverage across remaining DAG nodes
 - [ ] Digitize more **math textbooks** into linked DAG concepts and interactive artifacts
 - [ ] **Wiki integration** — connect DAG nodes, textbook notes, and formal proofs to a browsable knowledge wiki
+- [ ] **Paper modeling** — decompose research/arXiv papers into dependency nodes, assumptions, and interactive visual models
 
 ---
 
