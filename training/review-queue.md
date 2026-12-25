@@ -372,6 +372,104 @@ Items enter this queue only after a concept gap has been identified through obse
   - **Next review:** Later rotation
   - **Status:** upcoming
 
+- **Concept:** **<span style="color: #81C784;">Trigonometry & Identities</span>** *(unit circle, half-angle)*
+  - **Supporting evidence:** Self-reported weak trig exposure/manipulation on Session 8 Brachistochrone image (2026-12-22), echoing earlier unit-circle rustiness (2026-12-20).
+  - **Review prompt:** Recall $\sin/\cos$ at $\pi/6, \pi/4, \pi/3$ and simplify $\sqrt{1 - \cos\varphi}$ using $1 - \cos\varphi = 2\sin^2(\varphi/2)$.
+  - **Last checked:** 2026-12-22
+  - **Next review:** Later rotation
+  - **Status:** upcoming
+
+- **Concept:** **<span style="color: #64B5F6;">Snell's Law & Energy Conservation</span>** *($\sin\theta/v = \text{const}$, $v = \sqrt{2gy}$)*
+  - **Supporting evidence:** Reported not knowing any of the 3 optical Brachistochrone steps (2026-12-22).
+  - **Review prompt:** State which axis $\theta$ is measured from in Snell's Law and solve $\frac{1}{2}mv^2 = mgy$ for $v$.
+  - **Last checked:** 2026-12-22
+  - **Next review:** Later rotation
+  - **Status:** upcoming
+
+- **Concept:** **<span style="color: #CE93D8;">Lindemann–Weierstrass Theorem</span>** *(1882 / 1885)*
+  - **Supporting evidence:** `clueless` (`gap pass`) on Session 9 Item 1 (2026-12-23).
+  - **Review prompt:** Using the corollary ($e^\alpha$ transcendental for nonzero algebraic $\alpha$), explain why $e^{i\pi} = -1$ forces $\pi$ to be transcendental.
+  - **Last checked:** 2026-12-23
+  - **Next review:** Later rotation
+  - **Status:** upcoming
+
+- **Concept:** **<span style="color: #CE93D8;">Non-Euclidean Geometry</span>** *(Gaussian curvature $K$, angle sum)*
+  - **Supporting evidence:** `jit` on Session 9 Item 2 (2026-12-23); flagged missing prereqs (`K`) and requested more intro problems.
+  - **Review prompt:** Distinguish spherical ($K>0$), Euclidean ($K=0$), and hyperbolic ($K<0$) geometry by triangle angle sum and parallel lines through an external point.
+  - **Last checked:** 2026-12-23
+  - **Next review:** Next intro geometry set (user-requested)
+  - **Status:** upcoming
+
+- **Concept:** **<span style="color: #64B5F6;">Quantum Linear Algebra</span>** (bra-ket $|\psi\rangle$, **<span style="color: #CE93D8;">Born Rule</span>**)
+  - **Supporting evidence:** `jit` on Session 9 Item 3 (2026-12-23); unfamiliar with bra-ket notation.
+  - **Review prompt:** Translate $|\psi\rangle = \frac{3}{5}|0\rangle + \frac{4}{5}i|1\rangle$ into a column vector in $\mathbb{C}^2$ and compute measurement probabilities $|\alpha_0|^2, |\alpha_1|^2$.
+  - **Last checked:** 2026-12-23
+  - **Next review:** Later rotation
+  - **Status:** upcoming
+
+- **Concept:** **<span style="color: #CE93D8;">Calabi Conjecture / Yau's Theorem</span>** *(1954 / 1977)*
+  - **Supporting evidence:** `clueless` (`gap pass`) on Session 9 Item 4 (2026-12-23).
+  - **Review prompt:** From the compact Kähler statement, identify the two metric guarantees, the choice of $R$ when $c_1(M)=0$, and the word excluding $\mathbb{C}^n$.
+  - **Last checked:** 2026-12-23
+  - **Next review:** Later rotation
+  - **Status:** upcoming
+
+- **Concept:** **<span style="color: #64B5F6;">Cellular Automata</span>** & **Turing-completeness**
+  - **Supporting evidence:** `jit` on Session 9 Set 2 Item 1 (2026-12-23) — got `deterministic` and `local`; Turing-completeness intuition still forming.
+  - **Review prompt:** Name which keyword breaks if a rule depends on the entire infinite grid, and explain what Turing-completeness means via signals/logic gates.
+  - **Last checked:** 2026-12-23
+  - **Next review:** Later rotation
+  - **Status:** upcoming
+
+- **Concept:** **<span style="color: #CE93D8;">Classification of Finite Simple Groups (CFSG)</span>** *(1983 / 2004)*
+  - **Supporting evidence:** `clueless` (`gap pass`) on Session 9 Set 2 Item 2 (2026-12-23).
+  - **Review prompt:** State why $C_4$ is not a simple group and what `simple` means in group theory.
+  - **Last checked:** 2026-12-23
+  - **Next review:** Later rotation
+  - **Status:** upcoming
+
+- **Concept:** **<span style="color: #64B5F6;">Finite Fields</span>** *($\mathbb{F}_p = \mathbb{Z}/p\mathbb{Z}$)*
+  - **Supporting evidence:** Correctly computed $2 \cdot 3 \equiv 1 \pmod 5$ (labeled `3a`) on Session 9 Set 2 Item 3 (2026-12-23); other parts rusty.
+  - **Review prompt:** Give a pair of nonzero zero divisors in $\mathbb{Z}/6\mathbb{Z}$ and explain what happens when you add $1$ repeatedly in $\mathbb{F}_5$.
+  - **Last checked:** 2026-12-23
+  - **Next review:** Later rotation
+  - **Status:** upcoming
+
+- **Concept:** **<span style="color: #CE93D8;">Five Color Theorem</span>** *(1890, Heawood)*
+  - **Supporting evidence:** Terminology barrier (`gap pass`) on Session 9 Set 2 Item 4 (2026-12-23).
+  - **Review prompt:** In a proper $5$-coloring, explain why you cannot blindly recolor $v_1$ from color $1$ to color $3$, and name the fixing idea (**Kempe chain**).
+  - **Last checked:** 2026-12-23
+  - **Next review:** Later rotation
+  - **Status:** upcoming
+
+- **Concept:** **<span style="color: #64B5F6;">Homotopy Type Theory (HoTT)</span>**
+  - **Supporting evidence:** `clueless` (`gap pass`) on Session 9 Set 3 Item 1 (2026-12-23).
+  - **Review prompt:** State what geometric object represents $a = b$ in HoTT and what Univalence asserts about $A \simeq B$.
+  - **Last checked:** 2026-12-23
+  - **Next review:** Later rotation
+  - **Status:** upcoming
+
+- **Concept:** **<span style="color: #64B5F6;">Injectivity Radius</span>** ($\operatorname{inj}$)
+  - **Supporting evidence:** `clueless` (`gap pass`) on Session 9 Set 3 Item 2 (2026-12-23).
+  - **Review prompt:** Compare $\operatorname{inj}(p)$ on flat $\mathbb{R}^2$ vs. the unit sphere $S^2$.
+  - **Last checked:** 2026-12-23
+  - **Next review:** Later rotation
+  - **Status:** upcoming
+
+- **Concept:** **<span style="color: #64B5F6;">Inverse Tangent Problems</span>** *(ODEs)*
+  - **Supporting evidence:** `clueless` (`gap pass`) on Session 9 Set 3 Item 3 (2026-12-23).
+  - **Review prompt:** Label $y = x^2 \to y' = 2x$ vs. $y' = 2x \to y = x^2$ as forward or inverse.
+  - **Last checked:** 2026-12-23
+  - **Next review:** Later rotation
+  - **Status:** upcoming
+
+- **Concept:** **<span style="color: #CE93D8;">Heat & Laplace Equations</span>**
+  - **Supporting evidence:** `clueless` (`gap pass`) on Session 9 Set 3 Item 4 (2026-12-23).
+  - **Review prompt:** Set $v_t = 0$ in $v_t = \alpha \nabla^2 v$ ($\alpha > 0$) and name the resulting steady-state equation.
+  - **Last checked:** 2026-12-23
+  - **Next review:** Later rotation
+  - **Status:** upcoming
+
 ## Resolved
 
 - **Concept:** Arbitrary-modulus exponent cycles (`mod m` vs `mod 10`) & **<span style="color: #CE93D8;">FLT</span>** converse

@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2D Cellular Automaton</title>
+  <style>
+    :root {
+      --bg: #0c0f14;
+      --surface: #131822;
+      --surface-2: #1a2130;
+      --border: #263042;
+      --text: #e6ecf5;
+      --text-muted: #8a97ab;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+      --accent-strong: #0ea5e9;
+      --cell: #34d399;
+      --grid-line: rgba(148, 163, 184, 0.12);
+      --canvas-bg: #090c11;
+      --danger: #f43f5e;
+      --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.12);
+      --accent-strong: #0369a1;
+      --cell: #059669;
+      --grid-line: rgba(15, 23, 42, 0.08);
+      --canvas-bg: #f8fafc;
+      --danger: #e11d48;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+    }
+
+    /* Top Control Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+
+    .topbar-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: -0.01em;
+      padding-right: 8px;
+      margin-right: 2px;
+      border-right: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .divider {
+      width: 1px;
+      height: 20px;
+      background: var(--border);
+      margin: 0 2px;
+      flex-shrink: 0;
+    }
+
+    button, select, input[type="text"] {
+      font-family: inherit;
+      font-size: 12px;
+      color: var(--text);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      cursor: pointer;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--text-muted);
+    }
+
+    .btn:focus-visible,
+    select:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .btn-primary {
+      background: var(--accent-strong);
+      border-color: var(--accent-strong);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      border-color: var(--accent-strong);
+    }
+
+    .btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .segmented {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--surface-2);
+    }
+
+    .segmented button {
+      height: 28px;
+      padding: 0 10px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-weight: 500;
+      color: var(--text-muted);
+      white-space: nowrap;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+
+    .segmented button + button {
+      border-left: 1px solid var(--border);
+    }
+
+    .segmented button.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .segmented.full {
+      display: flex;
+      width: 100%;
+    }
+
+    .segmented.full button {
+      flex: 1;
+    }
+
+    .slider-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    input[type="range"] {
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .slider-inline input[type="range"] {
+      width: 78px;
+    }
+
+    .mono-val {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+      min-width: 44px;
+      text-align: right;
+    }
+
+    /* Main Workspace */
+    .workspace {
+      position: relative;
+      display: flex;
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .canvas-stage {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      background: var(--canvas-bg);
+      overflow: hidden;
+    }
+
+    #caCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    #caCanvas.tool-pan {
+      cursor: grab;
+    }
+
+    #caCanvas.tool-pan.dragging {
+      cursor: grabbing;
+    }
+
+    /* Floating Telemetry Pill */
+    .telemetry {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(8px);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+      pointer-events: none;
+      max-width: calc(100% - 24px);
+    }
+
+    .telemetry .item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .telemetry .lbl {
+      color: var(--text-muted);
+    }
+
+    .telemetry .val {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Parameters Drawer */
+    .drawer {
+      width: 286px;
+      flex-shrink: 0;
+      height: 100%;
+      overflow-y: auto;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .drawer.collapsed {
+      display: none;
+    }
+
+    .section {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .section-title {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .rule-input {
+      width: 100%;
+      height: 30px;
+      padding: 0 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .rule-input.invalid {
+      border-color: var(--danger);
+    }
+
+    .bitmask-row {
+      display: grid;
+      grid-template-columns: 20px repeat(9, 1fr);
+      gap: 3px;
+      align-items: center;
+    }
+
+    .bitmask-lbl {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .bit-btn {
+      height: 24px;
+      padding: 0;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: background 0.1s ease, border-color 0.1s ease, color 0.1s ease;
+    }
+
+    .bit-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .bit-btn.disabled {
+      opacity: 0.28;
+      pointer-events: none;
+    }
+
+    .chip-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 4px;
+    }
+
+    .chip {
+      height: 26px;
+      padding: 0 6px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      cursor: pointer;
+      text-align: center;
+      color: var(--text);
+      transition: border-color 0.1s ease, background 0.1s ease, color 0.1s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--text-muted);
+    }
+
+    .chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .nb-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nb-controls {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .stencil {
+      display: grid;
+      grid-template-columns: repeat(3, 12px);
+      grid-template-rows: repeat(3, 12px);
+      gap: 2px;
+      padding: 4px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      flex-shrink: 0;
+    }
+
+    .stencil-cell {
+      border-radius: 2px;
+      background: transparent;
+      border: 1px solid var(--border);
+    }
+
+    .stencil-cell.on {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .stencil-cell.center {
+      background: var(--cell);
+      border-color: var(--cell);
+    }
+
+    .select-input {
+      width: 100%;
+      height: 30px;
+      padding: 0 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .toggle-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .toggle-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-item input {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .pattern-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 4px;
+    }
+
+    .density-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .density-row input[type="range"] {
+      flex: 1;
+    }
+
+    /* Small screens: drawer overlays cleanly */
+    @media (max-width: 820px) {
+      .drawer {
+        position: absolute;
+        top: 0;
+        right: 0;
+        z-index: 20;
+        box-shadow: -8px 0 24px rgba(0, 0, 0, 0.35);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Top Control Bar -->
+    <header class="topbar">
+      <div class="topbar-group">
+        <div class="brand">2D Cellular Automaton</div>
+        <button id="btnPlay" class="btn btn-primary" type="button" title="Space">Pause</button>
+        <button id="btnStep" class="btn" type="button" title="S">Step</button>
+        <button id="btnReset" class="btn" type="button">Reset</button>
+        <button id="btnClear" class="btn" type="button" title="C">Clear</button>
+        <button id="btnRandom" class="btn" type="button" title="R">Random</button>
+      </div>
+
+      <div class="topbar-group">
+        <div class="segmented" role="group" aria-label="Tool">
+          <button id="toolDraw" type="button" class="active">Draw</button>
+          <button id="toolPan" type="button">Pan</button>
+        </div>
+
+        <div class="divider"></div>
+
+        <label class="slider-inline">
+          <span>FPS</span>
+          <input id="fpsSlider" type="range" min="1" max="60" value="12" />
+          <span id="fpsVal" class="mono-val">12</span>
+        </label>
+
+        <div class="divider"></div>
+
+        <button id="btnTheme" class="btn" type="button">Light</button>
+        <button id="btnDrawer" class="btn active" type="button">Parameters</button>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <div class="canvas-stage" id="canvasStage">
+        <canvas id="caCanvas"></canvas>
+
+        <!-- Compact Floating Telemetry Pill -->
+        <div class="telemetry" id="telemetry">
+          <span class="item"><span class="lbl">Gen</span><span id="tGen" class="val">0</span></span>
+          <span class="item"><span class="lbl">Alive</span><span id="tAlive" class="val">0</span></span>
+          <span class="item"><span class="lbl">Density</span><span id="tDensity" class="val">0.0%</span></span>
+          <span class="item"><span class="lbl">Rule</span><span id="tRule" class="val">B3/S23</span></span>
+          <span class="item"><span class="lbl">&Delta;</span><span id="tDelta" class="val">+0/-0</span></span>
+          <span class="item" id="tInspectWrap" style="display:none;">
+            <span class="lbl">|</span>
+            <span id="tInspect" class="val">(0,0) 0 -&gt; 0 (k=0)</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Compact Parameters Drawer -->
+      <aside class="drawer" id="drawer">
+        <!-- Rule (B/S) -->
+        <div class="section">
+          <div class="section-title">
+            <span>Rule (B/S)</span>
+            <span id="ruleStatus" style="font-family:var(--font-mono);color:var(--accent);">OK</span>
+          </div>
+          <input id="ruleInput" class="rule-input" type="text" value="B3/S23" spellcheck="false" autocomplete="off" aria-label="Rule B/S notation" />
+          <div class="bitmask-row" id="birthRow"></div>
+          <div class="bitmask-row" id="surviveRow"></div>
+          <div class="chip-grid" id="ruleChips">
+            <button type="button" class="chip active" data-rule="B3/S23">B3/S23</button>
+            <button type="button" class="chip" data-rule="B36/S23">B36/S23</button>
+            <button type="button" class="chip" data-rule="B2/S">B2/S</button>
+            <button type="button" class="chip" data-rule="B3678/S34678">B3678/S34678</button>
+          </div>
+        </div>
+
+        <!-- Neighborhood -->
+        <div class="section">
+          <div class="section-title"><span>Neighborhood</span></div>
+          <div class="nb-row">
+            <div class="nb-controls">
+              <div class="segmented full">
+                <button id="nbMoore" type="button" class="active">Moore (8)</button>
+                <button id="nbVon" type="button">von Neumann (4)</button>
+              </div>
+            </div>
+            <div class="stencil" id="stencilPreview" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <!-- Boundary -->
+        <div class="section">
+          <div class="section-title"><span>Boundary</span></div>
+          <div class="segmented full">
+            <button id="bdToroidal" type="button" class="active">Toroidal</button>
+            <button id="bdBounded" type="button">Bounded (0)</button>
+          </div>
+        </div>
+
+        <!-- Update -->
+        <div class="section">
+          <div class="section-title"><span>Update</span></div>
+          <div class="segmented full">
+            <button id="upSync" type="button" class="active">Synchronous</button>
+            <button id="upAsync" type="button">Asynchronous</button>
+          </div>
+        </div>
+
+        <!-- Grid Size -->
+        <div class="section">
+          <div class="section-title"><span>Grid Size</span></div>
+          <select id="gridSizeSelect" class="select-input" aria-label="Grid Size">
+            <option value="60x40">60 &times; 40</option>
+            <option value="100x70" selected>100 &times; 70</option>
+            <option value="160x100">160 &times; 100</option>
+          </select>
+        </div>
+
+        <!-- Display -->
+        <div class="section">
+          <div class="section-title"><span>Display</span></div>
+          <div class="toggle-list">
+            <label class="toggle-item">
+              <span>Grid Lines</span>
+              <input id="chkGrid" type="checkbox" checked />
+            </label>
+            <label class="toggle-item">
+              <span>Age Shading</span>
+              <input id="chkAge" type="checkbox" checked />
+            </label>
+            <label class="toggle-item">
+              <span>Hover Stencil</span>
+              <input id="chkStencil" type="checkbox" checked />
+            </label>
+          </div>
+        </div>
+
+        <!-- Patterns -->
+        <div class="section">
+          <div class="section-title"><span>Patterns</span></div>
+          <div class="pattern-grid" id="patternGrid">
+            <button type="button" class="chip active" data-pattern="gosper">Gosper Gun</button>
+            <button type="button" class="chip" data-pattern="glider">Glider</button>
+            <button type="button" class="chip" data-pattern="lwss">LWSS</button>
+            <button type="button" class="chip" data-pattern="pulsar">Pulsar</button>
+            <button type="button" class="chip" data-pattern="rpentomino">R-pentomino</button>
+            <button type="button" class="chip" data-pattern="acorn">Acorn</button>
+            <button type="button" class="chip" data-pattern="diehard">Diehard</button>
+            <button type="button" class="chip" data-pattern="blinker">Blinker</button>
+          </div>
+        </div>
+
+        <!-- Random Density -->
+        <div class="section">
+          <div class="section-title">
+            <span>Random Density</span>
+            <span id="densityVal" style="font-family:var(--font-mono);color:var(--text);">22%</span>
+          </div>
+          <div class="density-row">
+            <input id="densitySlider" type="range" min="5" max="60" step="1" value="22" />
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // ============================================================
+      // Pattern Library (exact [x, y] cell coordinates)
+      // ============================================================
+      const PATTERNS = {
+        gosper: [
+          [24,0],[22,1],[24,1],[12,2],[13,2],[20,2],[21,2],[34,2],[35,2],
+          [11,3],[15,3],[20,3],[21,3],[34,3],[35,3],[0,4],[1,4],[10,4],[16,4],
+          [20,4],[21,4],[0,5],[1,5],[10,5],[14,5],[16,5],[17,5],[22,5],[24,5],
+          [10,6],[16,6],[24,6],[11,7],[15,7],[12,8],[13,8]
+        ],
+        glider: [[1,0],[2,1],[0,2],[1,2],[2,2]],
+        lwss: [[1,0],[4,0],[0,1],[0,2],[4,2],[0,3],[1,3],[2,3],[3,3]],
+        blinker: [[0,0],[1,0],[2,0]],
+        rpentomino: [[1,0],[2,0],[0,1],[1,1],[1,2]],
+        acorn: [[1,0],[3,1],[0,2],[1,2],[4,2],[5,2],[6,2]],
+        diehard: [[6,0],[0,1],[1,1],[1,2],[5,2],[6,2],[7,2]],
+        pulsar: (() => {
+          const cells = [];
+          const outerRows = [0, 5, 7, 12];
+          const outerCols = [2, 3, 4, 8, 9, 10];
+          for (const y of outerRows) {
+            for (const x of outerCols) cells.push([x, y]);
+          }
+          const innerRows = [2, 3, 4, 8, 9, 10];
+          const innerCols = [0, 5, 7, 12];
+          for (const y of innerRows) {
+            for (const x of innerCols) cells.push([x, y]);
+          }
+          return cells;
+        })()
+      };
+
+      const MOORE_OFFSETS = [
+        [-1, -1], [0, -1], [1, -1],
+        [-1,  0],          [1,  0],
+        [-1,  1], [0,  1], [1,  1]
+      ];
+
+      const VON_NEUMANN_OFFSETS = [
+        [0, -1], [-1, 0], [1, 0], [0, 1]
+      ];
+
+      // ============================================================
+      // 1. CAEngine (Headless simulation core, zero DOM references)
+      // ============================================================
+      class CAEngine {
+        constructor(width = 100, height = 70) {
+          this.width = width;
+          this.height = height;
+          this.curr = new Uint8Array(width * height);
+          this.next = new Uint8Array(width * height);
+          this.age = new Uint16Array(width * height);
+          this.perm = new Int32Array(width * height);
+
+          this.birthMask = 0;
+          this.surviveMask = 0;
+          this.ruleString = 'B3/S23';
+          this.neighborhood = 'moore';     // 'moore' | 'vonNeumann'
+          this.boundary = 'toroidal';      // 'toroidal' | 'bounded'
+          this.updateMode = 'synchronous'; // 'synchronous' | 'asynchronous'
+
+          this.generation = 0;
+          this.aliveCount = 0;
+          this.lastBirths = 0;
+          this.lastDeaths = 0;
+
+          this.setRule('B3/S23');
+          this._initPermutation();
+        }
+
+        _initPermutation() {
+          const n = this.width * this.height;
+          if (this.perm.length !== n) {
+            this.perm = new Int32Array(n);
+          }
+          for (let i = 0; i < n; i++) this.perm[i] = i;
+        }
+
+        resize(width, height) {
+          this.width = width;
+          this.height = height;
+          this.curr = new Uint8Array(width * height);
+          this.next = new Uint8Array(width * height);
+          this.age = new Uint16Array(width * height);
+          this.generation = 0;
+          this.aliveCount = 0;
+          this.lastBirths = 0;
+          this.lastDeaths = 0;
+          this._initPermutation();
+        }
+
+        static parseRule(str) {
+          const trimmed = String(str).trim().toUpperCase();
+          if (!/^B[0-8]*\/S[0-8]*$/.test(trimmed)) return null;
+          const [bPart, sPart] = trimmed.split('/');
+          let birthMask = 0;
+          let surviveMask = 0;
+          for (let i = 1; i < bPart.length; i++) {
+            birthMask |= (1 << Number(bPart[i]));
+          }
+          for (let i = 1; i < sPart.length; i++) {
+            surviveMask |= (1 << Number(sPart[i]));
+          }
+          return {
+            birthMask,
+            surviveMask,
+            canonical: CAEngine.formatRule(birthMask, surviveMask)
+          };
+        }
+
+        static formatRule(birthMask, surviveMask) {
+          let b = '';
+          let s = '';
+          for (let i = 0; i <= 8; i++) {
+            if (birthMask & (1 << i)) b += i;
+            if (surviveMask & (1 << i)) s += i;
+          }
+          return `B${b}/S${s}`;
+        }
+
+        setRule(str) {
+          const parsed = CAEngine.parseRule(str);
+          if (!parsed) return false;
+          this.birthMask = parsed.birthMask;
+          this.surviveMask = parsed.surviveMask;
+          this.ruleString = parsed.canonical;
+          return true;
+        }
+
+        toggleRuleBit(kind, count) {
+          const bit = 1 << count;
+          if (kind === 'B') {
+            this.birthMask ^= bit;
+          } else {
+            this.surviveMask ^= bit;
+          }
+          this.ruleString = CAEngine.formatRule(this.birthMask, this.surviveMask);
+        }
+
+        getOffsets() {
+          return this.neighborhood === 'moore' ? MOORE_OFFSETS : VON_NEUMANN_OFFSETS;
+        }
+
+        _index(x, y) {
+          return y * this.width + x;
+        }
+
+        _countNeighbors(x, y, grid) {
+          const w = this.width;
+          const h = this.height;
+          const offsets = this.getOffsets();
+          const toroidal = this.boundary === 'toroidal';
+          let count = 0;
+
+          for (let i = 0; i < offsets.length; i++) {
+            let nx = x + offsets[i][0];
+            let ny = y + offsets[i][1];
+            if (toroidal) {
+              if (nx < 0) nx += w;
+              else if (nx >= w) nx -= w;
+              if (ny < 0) ny += h;
+              else if (ny >= h) ny -= h;
+              count += grid[ny * w + nx];
+            } else {
+              if (nx >= 0 && nx < w && ny >= 0 && ny < h) {
+                count += grid[ny * w + nx];
+              }
+            }
+          }
+          return count;
+        }
+
+        step() {
+          const w = this.width;
+          const h = this.height;
+          const n = w * h;
+          const bMask = this.birthMask;
+          const sMask = this.surviveMask;
+          let births = 0;
+          let deaths = 0;
+          let alive = 0;
+
+          if (this.updateMode === 'synchronous') {
+            const curr = this.curr;
+            const next = this.next;
+            const age = this.age;
+
+            for (let y = 0; y < h; y++) {
+              const row = y * w;
+              for (let x = 0; x < w; x++) {
+                const idx = row + x;
+                const state = curr[idx];
+                const k = this._countNeighbors(x, y, curr);
+                const nextState = state ? ((sMask >> k) & 1) : ((bMask >> k) & 1);
+                next[idx] = nextState;
+
+                if (nextState) {
+                  alive++;
+                  if (state) {
+                    if (age[idx] < 65535) age[idx]++;
+                  } else {
+                    age[idx] = 1;
+                    births++;
+                  }
+                } else {
+                  if (state) deaths++;
+                  age[idx] = 0;
+                }
+              }
+            }
+
+            // Swap double buffers
+            this.curr = next;
+            this.next = curr;
+          } else {
+            // Asynchronous: Fisher-Yates random permutation in-place sweep
+            const perm = this.perm;
+            for (let i = n - 1; i > 0; i--) {
+              const j = (Math.random() * (i + 1)) | 0;
+              const tmp = perm[i];
+              perm[i] = perm[j];
+              perm[j] = tmp;
+            }
+
+            const curr = this.curr;
+            const age = this.age;
+            for (let i = 0; i < n; i++) {
+              const idx = perm[i];
+              const y = (idx / w) | 0;
+              const x = idx - y * w;
+              const state = curr[idx];
+              const k = this._countNeighbors(x, y, curr);
+              const nextState = state ? ((sMask >> k) & 1) : ((bMask >> k) & 1);
+              curr[idx] = nextState;
+
+              if (nextState) {
+                if (state) {
+                  if (age[idx] < 65535) age[idx]++;
+                } else {
+                  age[idx] = 1;
+                  births++;
+                }
+              } else {
+                if (state) deaths++;
+                age[idx] = 0;
+              }
+            }
+
+            for (let i = 0; i < n; i++) alive += curr[i];
+          }
+
+          this.generation++;
+          this.aliveCount = alive;
+          this.lastBirths = births;
+          this.lastDeaths = deaths;
+        }
+
+        setCell(x, y, val) {
+          if (x < 0 || x >= this.width || y < 0 || y >= this.height) return;
+          const idx = this._index(x, y);
+          const v = val ? 1 : 0;
+          const prev = this.curr[idx];
+          if (prev === v) return;
+          this.curr[idx] = v;
+          this.age[idx] = v ? 1 : 0;
+          this.aliveCount += v ? 1 : -1;
+        }
+
+        toggleCell(x, y) {
+          if (x < 0 || x >= this.width || y < 0 || y >= this.height) return;
+          const idx = this._index(x, y);
+          this.setCell(x, y, this.curr[idx] ? 0 : 1);
+        }
+
+        clear() {
+          this.curr.fill(0);
+          this.next.fill(0);
+          this.age.fill(0);
+          this.generation = 0;
+          this.aliveCount = 0;
+          this.lastBirths = 0;
+          this.lastDeaths = 0;
+        }
+
+        randomize(density = 0.22) {
+          this.clear();
+          const n = this.curr.length;
+          let alive = 0;
+          for (let i = 0; i < n; i++) {
+            if (Math.random() < density) {
+              this.curr[i] = 1;
+              this.age[i] = 1;
+              alive++;
+            }
+          }
+          this.aliveCount = alive;
+        }
+
+        loadPattern(cells, offsetX, offsetY) {
+          this.clear();
+          for (let i = 0; i < cells.length; i++) {
+            const x = cells[i][0] + offsetX;
+            const y = cells[i][1] + offsetY;
+            this.setCell(x, y, 1);
+          }
+        }
+
+        inspectCell(x, y) {
+          if (x < 0 || x >= this.width || y < 0 || y >= this.height) return null;
+          const idx = this._index(x, y);
+          const state = this.curr[idx];
+          const neighborCount = this._countNeighbors(x, y, this.curr);
+          const nextState = state
+            ? ((this.surviveMask >> neighborCount) & 1)
+            : ((this.birthMask >> neighborCount) & 1);
+          const offsets = this.getOffsets();
+          const neighborCoords = [];
+          const w = this.width;
+          const h = this.height;
+          const toroidal = this.boundary === 'toroidal';
+
+          for (let i = 0; i < offsets.length; i++) {
+            let nx = x + offsets[i][0];
+            let ny = y + offsets[i][1];
+            if (toroidal) {
+              if (nx < 0) nx += w;
+              else if (nx >= w) nx -= w;
+              if (ny < 0) ny += h;
+              else if (ny >= h) ny -= h;
+              neighborCoords.push([nx, ny]);
+            } else if (nx >= 0 && nx < w && ny >= 0 && ny < h) {
+              neighborCoords.push([nx, ny]);
+            }
+          }
+
+          return {
+            x,
+            y,
+            state,
+            neighborCount,
+            nextState,
+            age: this.age[idx],
+            neighborCoords
+          };
+        }
+      }
+
+      // ============================================================
+      // 2. CanvasRenderer (Pure Canvas-2D view, DPR-aware, pan/zoom)
+      // ============================================================
+      class CanvasRenderer {
+        constructor(canvas, engine) {
+          this.canvas = canvas;
+          this.ctx = canvas.getContext('2d');
+          this.engine = engine;
+
+          this.viewWidth = 800;
+          this.viewHeight = 600;
+          this.dpr = 1;
+
+          this.cellSize = 10;
+          this.offsetX = 0;
+          this.offsetY = 0;
+          this.minCellSize = 2;
+          this.maxCellSize = 48;
+
+          this.showGrid = true;
+          this.ageShading = true;
+          this.showHoverStencil = true;
+          this.hoverCell = null; // { x, y }
+        }
+
+        resize() {
+          const rect = this.canvas.parentElement.getBoundingClientRect();
+          this.viewWidth = Math.max(1, Math.floor(rect.width));
+          this.viewHeight = Math.max(1, Math.floor(rect.height));
+          this.dpr = window.devicePixelRatio || 1;
+          this.canvas.width = Math.floor(this.viewWidth * this.dpr);
+          this.canvas.height = Math.floor(this.viewHeight * this.dpr);
+          this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+        }
+
+        fitGrid() {
+          const pad = 24;
+          const availW = Math.max(40, this.viewWidth - pad * 2);
+          const availH = Math.max(40, this.viewHeight - pad * 2);
+          const fit = Math.min(availW / this.engine.width, availH / this.engine.height);
+          this.cellSize = Math.max(this.minCellSize, Math.min(this.maxCellSize, fit));
+          this.offsetX = (this.viewWidth - this.engine.width * this.cellSize) / 2;
+          this.offsetY = (this.viewHeight - this.engine.height * this.cellSize) / 2;
+        }
+
+        screenToGrid(clientX, clientY) {
+          const rect = this.canvas.getBoundingClientRect();
+          const sx = clientX - rect.left;
+          const sy = clientY - rect.top;
+          const gx = Math.floor((sx - this.offsetX) / this.cellSize);
+          const gy = Math.floor((sy - this.offsetY) / this.cellSize);
+          if (gx < 0 || gx >= this.engine.width || gy < 0 || gy >= this.engine.height) {
+            return null;
+          }
+          return { x: gx, y: gy };
+        }
+
+        zoomAt(clientX, clientY, factor) {
+          const rect = this.canvas.getBoundingClientRect();
+          const sx = clientX - rect.left;
+          const sy = clientY - rect.top;
+          const prevSize = this.cellSize;
+          const nextSize = Math.max(this.minCellSize, Math.min(this.maxCellSize, prevSize * factor));
+          if (nextSize === prevSize) return;
+
+          const worldX = (sx - this.offsetX) / prevSize;
+          const worldY = (sy - this.offsetY) / prevSize;
+          this.cellSize = nextSize;
+          this.offsetX = sx - worldX * nextSize;
+          this.offsetY = sy - worldY * nextSize;
+        }
+
+        panBy(dx, dy) {
+          this.offsetX += dx;
+          this.offsetY += dy;
+        }
+
+        render() {
+          const ctx = this.ctx;
+          const w = this.engine.width;
+          const h = this.engine.height;
+          const cs = this.cellSize;
+          const ox = this.offsetX;
+          const oy = this.offsetY;
+          const styles = getComputedStyle(document.documentElement);
+          const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+
+          const canvasBg = styles.getPropertyValue('--canvas-bg').trim();
+          const gridLine = styles.getPropertyValue('--grid-line').trim();
+          const borderCol = styles.getPropertyValue('--border').trim();
+          const accent = styles.getPropertyValue('--accent').trim();
+
+          ctx.fillStyle = canvasBg;
+          ctx.fillRect(0, 0, this.viewWidth, this.viewHeight);
+
+          const boardW = w * cs;
+          const boardH = h * cs;
+
+          // Board background border
+          ctx.strokeStyle = borderCol;
+          ctx.lineWidth = 1;
+          ctx.strokeRect(ox - 0.5, oy - 0.5, boardW + 1, boardH + 1);
+
+          // Visible grid bounds for fast rendering
+          const xStart = Math.max(0, Math.floor(-ox / cs));
+          const xEnd = Math.min(w - 1, Math.ceil((this.viewWidth - ox) / cs));
+          const yStart = Math.max(0, Math.floor(-oy / cs));
+          const yEnd = Math.min(h - 1, Math.ceil((this.viewHeight - oy) / cs));
+
+          // Alive cells
+          const curr = this.engine.curr;
+          const age = this.engine.age;
+          const gap = cs >= 6 ? 1 : 0;
+          const drawSize = Math.max(1, cs - gap);
+
+          if (!this.ageShading) {
+            ctx.fillStyle = styles.getPropertyValue('--cell').trim();
+            for (let y = yStart; y <= yEnd; y++) {
+              const row = y * w;
+              const py = oy + y * cs + (gap ? 0.5 : 0);
+              for (let x = xStart; x <= xEnd; x++) {
+                if (curr[row + x]) {
+                  ctx.fillRect(ox + x * cs + (gap ? 0.5 : 0), py, drawSize, drawSize);
+                }
+              }
+            }
+          } else {
+            for (let y = yStart; y <= yEnd; y++) {
+              const row = y * w;
+              const py = oy + y * cs + (gap ? 0.5 : 0);
+              for (let x = xStart; x <= xEnd; x++) {
+                const idx = row + x;
+                if (!curr[idx]) continue;
+                const a = age[idx];
+                if (isDark) {
+                  if (a <= 1) ctx.fillStyle = '#38bdf8';       // newborn
+                  else if (a <= 5) ctx.fillStyle = '#34d399';  // young
+                  else if (a <= 20) ctx.fillStyle = '#10b981'; // mature
+                  else ctx.fillStyle = '#059669';              // old
+                } else {
+                  if (a <= 1) ctx.fillStyle = '#0284c7';
+                  else if (a <= 5) ctx.fillStyle = '#059669';
+                  else if (a <= 20) ctx.fillStyle = '#047857';
+                  else ctx.fillStyle = '#065f46';
+                }
+                ctx.fillRect(ox + x * cs + (gap ? 0.5 : 0), py, drawSize, drawSize);
+              }
+            }
+          }
+
+          // Grid lines (visible when cell size >= 6px)
+          if (this.showGrid && cs >= 6) {
+            ctx.strokeStyle = gridLine;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            for (let x = xStart; x <= xEnd + 1; x++) {
+              const px = Math.round(ox + x * cs) + 0.5;
+              ctx.moveTo(px, Math.max(oy, 0));
+              ctx.lineTo(px, Math.min(oy + boardH, this.viewHeight));
+            }
+            for (let y = yStart; y <= yEnd + 1; y++) {
+              const py = Math.round(oy + y * cs) + 0.5;
+              ctx.moveTo(Math.max(ox, 0), py);
+              ctx.lineTo(Math.min(ox + boardW, this.viewWidth), py);
+            }
+            ctx.stroke();
+          }
+
+          // Hover cell & active neighborhood stencil overlay
+          if (this.showHoverStencil && this.hoverCell) {
+            const info = this.engine.inspectCell(this.hoverCell.x, this.hoverCell.y);
+            if (info) {
+              ctx.save();
+              ctx.fillStyle = isDark ? 'rgba(56, 189, 248, 0.14)' : 'rgba(2, 132, 199, 0.12)';
+              ctx.strokeStyle = isDark ? 'rgba(56, 189, 248, 0.65)' : 'rgba(2, 132, 199, 0.65)';
+              ctx.lineWidth = Math.max(1, Math.min(2, cs * 0.14));
+
+              for (let i = 0; i < info.neighborCoords.length; i++) {
+                const [nx, ny] = info.neighborCoords[i];
+                const px = ox + nx * cs;
+                const py = oy + ny * cs;
+                ctx.fillRect(px, py, cs, cs);
+                ctx.strokeRect(px + 0.5, py + 0.5, cs - 1, cs - 1);
+              }
+
+              // Center hovered cell
+              const cx = ox + info.x * cs;
+              const cy = oy + info.y * cs;
+              ctx.strokeStyle = accent;
+              ctx.lineWidth = Math.max(1.5, Math.min(2.5, cs * 0.2));
+              ctx.strokeRect(cx + 0.5, cy + 0.5, cs - 1, cs - 1);
+              ctx.restore();
+            }
+          }
+        }
+      }
+
+      // ============================================================
+      // 3. AppController (Thin UI / event binding layer)
+      // ============================================================
+      const engine = new CAEngine(100, 70);
+      const canvas = document.getElementById('caCanvas');
+      const renderer = new CanvasRenderer(canvas, engine);
+
+      // UI Elements
+      const btnPlay = document.getElementById('btnPlay');
+      const btnStep = document.getElementById('btnStep');
+      const btnReset = document.getElementById('btnReset');
+      const btnClear = document.getElementById('btnClear');
+      const btnRandom = document.getElementById('btnRandom');
+      const toolDraw = document.getElementById('toolDraw');
+      const toolPan = document.getElementById('toolPan');
+      const fpsSlider = document.getElementById('fpsSlider');
+      const fpsVal = document.getElementById('fpsVal');
+      const btnTheme = document.getElementById('btnTheme');
+      const btnDrawer = document.getElementById('btnDrawer');
+      const drawer = document.getElementById('drawer');
+
+      const ruleInput = document.getElementById('ruleInput');
+      const ruleStatus = document.getElementById('ruleStatus');
+      const birthRow = document.getElementById('birthRow');
+      const surviveRow = document.getElementById('surviveRow');
+      const ruleChips = document.querySelectorAll('#ruleChips .chip');
+
+      const nbMoore = document.getElementById('nbMoore');
+      const nbVon = document.getElementById('nbVon');
+      const stencilPreview = document.getElementById('stencilPreview');
+
+      const bdToroidal = document.getElementById('bdToroidal');
+      const bdBounded = document.getElementById('bdBounded');
+      const upSync = document.getElementById('upSync');
+      const upAsync = document.getElementById('upAsync');
+      const gridSizeSelect = document.getElementById('gridSizeSelect');
+
+      const chkGrid = document.getElementById('chkGrid');
+      const chkAge = document.getElementById('chkAge');
+      const chkStencil = document.getElementById('chkStencil');
+
+      const patternButtons = document.querySelectorAll('#patternGrid .chip');
+      const densitySlider = document.getElementById('densitySlider');
+      const densityVal = document.getElementById('densityVal');
+
+      // Telemetry elements
+      const tGen = document.getElementById('tGen');
+      const tAlive = document.getElementById('tAlive');
+      const tDensity = document.getElementById('tDensity');
+      const tRule = document.getElementById('tRule');
+      const tDelta = document.getElementById('tDelta');
+      const tInspectWrap = document.getElementById('tInspectWrap');
+      const tInspect = document.getElementById('tInspect');
+
+      // State
+      let isPlaying = true;
+      let fps = 12;
+      let activeTool = 'draw'; // 'draw' | 'pan'
+      let activePattern = 'gosper';
+      let lastTickTime = 0;
+
+      // Pointer state
+      let isPointerDown = false;
+      let pointerAction = null; // 'draw' | 'pan'
+      let drawValue = 1;
+      let lastPanX = 0;
+      let lastPanY = 0;
+      let spaceHeld = false;
+
+      function updateTelemetry() {
+        const total = engine.width * engine.height;
+        tGen.textContent = String(engine.generation);
+        tAlive.textContent = String(engine.aliveCount);
+        tDensity.textContent = `${((engine.aliveCount / total) * 100).toFixed(1)}%`;
+        tRule.textContent = engine.ruleString;
+        tDelta.textContent = `+${engine.lastBirths}/-${engine.lastDeaths}`;
+
+        if (renderer.hoverCell) {
+          const info = engine.inspectCell(renderer.hoverCell.x, renderer.hoverCell.y);
+          if (info) {
+            tInspectWrap.style.display = 'inline-flex';
+            tInspect.textContent = `(${info.x},${info.y}) ${info.state} -> ${info.nextState} (k=${info.neighborCount})`;
+            return;
+          }
+        }
+        tInspectWrap.style.display = 'none';
+      }
+
+      function renderRuleBitmasks() {
+        const isVon = engine.neighborhood === 'vonNeumann';
+        birthRow.innerHTML = '<span class="bitmask-lbl">B</span>';
+        surviveRow.innerHTML = '<span class="bitmask-lbl">S</span>';
+
+        for (let i = 0; i <= 8; i++) {
+          const bBtn = document.createElement('button');
+          bBtn.type = 'button';
+          bBtn.className = 'bit-btn' +
+            ((engine.birthMask & (1 << i)) ? ' active' : '') +
+            ((isVon && i > 4) ? ' disabled' : '');
+          bBtn.textContent = String(i);
+          bBtn.addEventListener('click', () => {
+            engine.toggleRuleBit('B', i);
+            syncRuleUI();
+          });
+          birthRow.appendChild(bBtn);
+
+          const sBtn = document.createElement('button');
+          sBtn.type = 'button';
+          sBtn.className = 'bit-btn' +
+            ((engine.surviveMask & (1 << i)) ? ' active' : '') +
+            ((isVon && i > 4) ? ' disabled' : '');
+          sBtn.textContent = String(i);
+          sBtn.addEventListener('click', () => {
+            engine.toggleRuleBit('S', i);
+            syncRuleUI();
+          });
+          surviveRow.appendChild(sBtn);
+        }
+      }
+
+      function syncRuleUI() {
+        ruleInput.value = engine.ruleString;
+        ruleInput.classList.remove('invalid');
+        ruleStatus.textContent = 'OK';
+        ruleStatus.style.color = 'var(--accent)';
+        renderRuleBitmasks();
+        ruleChips.forEach(chip => {
+          chip.classList.toggle('active', chip.dataset.rule === engine.ruleString);
+        });
+        updateTelemetry();
+      }
+
+      function renderStencilPreview() {
+        const isMoore = engine.neighborhood === 'moore';
+        stencilPreview.innerHTML = '';
+        for (let dy = -1; dy <= 1; dy++) {
+          for (let dx = -1; dx <= 1; dx++) {
+            const el = document.createElement('div');
+            el.className = 'stencil-cell';
+            if (dx === 0 && dy === 0) el.classList.add('center');
+            else if (isMoore || Math.abs(dx) + Math.abs(dy) === 1) el.classList.add('on');
+            stencilPreview.appendChild(el);
+          }
+        }
+      }
+
+      function loadPatternByName(name) {
+        activePattern = name;
+        const cells = PATTERNS[name];
+        if (!cells) return;
+
+        let ox = 10;
+        let oy = 10;
+        if (name !== 'gosper') {
+          let maxX = 0;
+          let maxY = 0;
+          for (let i = 0; i < cells.length; i++) {
+            if (cells[i][0] > maxX) maxX = cells[i][0];
+            if (cells[i][1] > maxY) maxY = cells[i][1];
+          }
+          ox = Math.floor((engine.width - (maxX + 1)) / 2);
+          oy = Math.floor((engine.height - (maxY + 1)) / 2);
+        }
+
+        engine.loadPattern(cells, ox, oy);
+        patternButtons.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.pattern === name);
+        });
+        updateTelemetry();
+        renderer.render();
+      }
+
+      function setPlaying(play) {
+        isPlaying = play;
+        btnPlay.textContent = isPlaying ? 'Pause' : 'Play';
+      }
+
+      function setTool(tool) {
+        activeTool = tool;
+        toolDraw.classList.toggle('active', tool === 'draw');
+        toolPan.classList.toggle('active', tool === 'pan');
+        canvas.classList.toggle('tool-pan', tool === 'pan');
+      }
+
+      // Transport Events
+      btnPlay.addEventListener('click', () => setPlaying(!isPlaying));
+      btnStep.addEventListener('click', () => {
+        setPlaying(false);
+        engine.step();
+        updateTelemetry();
+        renderer.render();
+      });
+      btnReset.addEventListener('click', () => {
+        loadPatternByName(activePattern);
+        renderer.fitGrid();
+        renderer.render();
+      });
+      btnClear.addEventListener('click', () => {
+        setPlaying(false);
+        engine.clear();
+        updateTelemetry();
+        renderer.render();
+      });
+      btnRandom.addEventListener('click', () => {
+        const density = Number(densitySlider.value) / 100;
+        engine.randomize(density);
+        updateTelemetry();
+        renderer.render();
+      });
+
+      // Tools & FPS
+      toolDraw.addEventListener('click', () => setTool('draw'));
+      toolPan.addEventListener('click', () => setTool('pan'));
+      fpsSlider.addEventListener('input', () => {
+        fps = Number(fpsSlider.value);
+        fpsVal.textContent = String(fps);
+      });
+
+      // Theme & Drawer
+      btnTheme.addEventListener('click', () => {
+        const root = document.documentElement;
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        btnTheme.textContent = next === 'dark' ? 'Light' : 'Dark';
+        renderer.render();
+      });
+
+      btnDrawer.addEventListener('click', () => {
+        const collapsed = drawer.classList.toggle('collapsed');
+        btnDrawer.classList.toggle('active', !collapsed);
+        renderer.resize();
+        renderer.render();
+      });
+
+      // Rule input & chips
+      ruleInput.addEventListener('input', () => {
+        const val = ruleInput.value;
+        const parsed = CAEngine.parseRule(val);
+        if (!parsed) {
+          ruleInput.classList.add('invalid');
+          ruleStatus.textContent = 'INVALID';
+          ruleStatus.style.color = 'var(--danger)';
+          return;
+        }
+        engine.birthMask = parsed.birthMask;
+        engine.surviveMask = parsed.surviveMask;
+        engine.ruleString = parsed.canonical;
+        ruleInput.classList.remove('invalid');
+        ruleStatus.textContent = 'OK';
+        ruleStatus.style.color = 'var(--accent)';
+        renderRuleBitmasks();
+        ruleChips.forEach(chip => {
+          chip.classList.toggle('active', chip.dataset.rule === engine.ruleString);
+        });
+        updateTelemetry();
+      });
+
+      ruleChips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          engine.setRule(chip.dataset.rule);
+          syncRuleUI();
+        });
+      });
+
+      // Neighborhood
+      nbMoore.addEventListener('click', () => {
+        engine.neighborhood = 'moore';
+        nbMoore.classList.add('active');
+        nbVon.classList.remove('active');
+        renderStencilPreview();
+        renderRuleBitmasks();
+        updateTelemetry();
+        renderer.render();
+      });
+
+      nbVon.addEventListener('click', () => {
+        engine.neighborhood = 'vonNeumann';
+        nbVon.classList.add('active');
+        nbMoore.classList.remove('active');
+        renderStencilPreview();
+        renderRuleBitmasks();
+        updateTelemetry();
+        renderer.render();
+      });
+
+      // Boundary
+      bdToroidal.addEventListener('click', () => {
+        engine.boundary = 'toroidal';
+        bdToroidal.classList.add('active');
+        bdBounded.classList.remove('active');
+        updateTelemetry();
+        renderer.render();
+      });
+
+      bdBounded.addEventListener('click', () => {
+        engine.boundary = 'bounded';
+        bdBounded.classList.add('active');
+        bdToroidal.classList.remove('active');
+        updateTelemetry();
+        renderer.render();
+      });
+
+      // Update Mode
+      upSync.addEventListener('click', () => {
+        engine.updateMode = 'synchronous';
+        upSync.classList.add('active');
+        upAsync.classList.remove('active');
+      });
+
+      upAsync.addEventListener('click', () => {
+        engine.updateMode = 'asynchronous';
+        upAsync.classList.add('active');
+        upSync.classList.remove('active');
+      });
+
+      // Grid Size
+      gridSizeSelect.addEventListener('change', () => {
+        const [w, h] = gridSizeSelect.value.split('x').map(Number);
+        engine.resize(w, h);
+        loadPatternByName(activePattern);
+        renderer.fitGrid();
+        renderer.render();
+      });
+
+      // Display toggles
+      chkGrid.addEventListener('change', () => {
+        renderer.showGrid = chkGrid.checked;
+        renderer.render();
+      });
+      chkAge.addEventListener('change', () => {
+        renderer.ageShading = chkAge.checked;
+        renderer.render();
+      });
+      chkStencil.addEventListener('change', () => {
+        renderer.showHoverStencil = chkStencil.checked;
+        renderer.render();
+      });
+
+      // Patterns & Density
+      patternButtons.forEach(btn => {
+        btn.addEventListener('click', () => loadPatternByName(btn.dataset.pattern));
+      });
+      densitySlider.addEventListener('input', () => {
+        densityVal.textContent = `${densitySlider.value}%`;
+      });
+
+      // Canvas Pointer Events (Draw / Erase / Pan / Hover)
+      canvas.addEventListener('contextmenu', e => e.preventDefault());
+
+      canvas.addEventListener('pointerdown', e => {
+        canvas.setPointerCapture(e.pointerId);
+        isPointerDown = true;
+
+        const usePan = activeTool === 'pan' || e.button === 1 || e.button === 2 || spaceHeld;
+        if (usePan) {
+          pointerAction = 'pan';
+          lastPanX = e.clientX;
+          lastPanY = e.clientY;
+          canvas.classList.add('dragging');
+          return;
+        }
+
+        pointerAction = 'draw';
+        const cell = renderer.screenToGrid(e.clientX, e.clientY);
+        if (cell) {
+          const cur = engine.curr[cell.y * engine.width + cell.x];
+          drawValue = cur ? 0 : 1;
+          engine.setCell(cell.x, cell.y, drawValue);
+          renderer.hoverCell = cell;
+          updateTelemetry();
+          renderer.render();
+        }
+      });
+
+      canvas.addEventListener('pointermove', e => {
+        if (isPointerDown && pointerAction === 'pan') {
+          const dx = e.clientX - lastPanX;
+          const dy = e.clientY - lastPanY;
+          lastPanX = e.clientX;
+          lastPanY = e.clientY;
+          renderer.panBy(dx, dy);
+          renderer.render();
+          return;
+        }
+
+        const cell = renderer.screenToGrid(e.clientX, e.clientY);
+        renderer.hoverCell = cell;
+
+        if (isPointerDown && pointerAction === 'draw' && cell) {
+          engine.setCell(cell.x, cell.y, drawValue);
+        }
+
+        updateTelemetry();
+        renderer.render();
+      });
+
+      function endPointer(e) {
+        if (isPointerDown) {
+          isPointerDown = false;
+          pointerAction = null;
+          canvas.classList.remove('dragging');
+          try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+        }
+      }
+
+      canvas.addEventListener('pointerup', endPointer);
+      canvas.addEventListener('pointercancel', endPointer);
+      canvas.addEventListener('pointerleave', () => {
+        if (!isPointerDown) {
+          renderer.hoverCell = null;
+          updateTelemetry();
+          renderer.render();
+        }
+      });
+
+      // Zoom centered at cursor
+      canvas.addEventListener('wheel', e => {
+        e.preventDefault();
+        const factor = e.deltaY < 0 ? 1.12 : 1 / 1.12;
+        renderer.zoomAt(e.clientX, e.clientY, factor);
+        renderer.render();
+      }, { passive: false });
+
+      // Keyboard Shortcuts
+      window.addEventListener('keydown', e => {
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+        if (tag === 'input' || tag === 'select' || tag === 'textarea') return;
+
+        if (e.code === 'Space') {
+          e.preventDefault();
+          if (!e.repeat) setPlaying(!isPlaying);
+          spaceHeld = true;
+        } else if (e.key === 's' || e.key === 'S') {
+          setPlaying(false);
+          engine.step();
+          updateTelemetry();
+          renderer.render();
+        } else if (e.key === 'c' || e.key === 'C') {
+          setPlaying(false);
+          engine.clear();
+          updateTelemetry();
+          renderer.render();
+        } else if (e.key === 'r' || e.key === 'R') {
+          engine.randomize(Number(densitySlider.value) / 100);
+          updateTelemetry();
+          renderer.render();
+        }
+      });
+
+      window.addEventListener('keyup', e => {
+        if (e.code === 'Space') spaceHeld = false;
+      });
+
+      window.addEventListener('resize', () => {
+        renderer.resize();
+        renderer.render();
+      });
+
+      // Main Animation Loop (requestAnimationFrame throttled by FPS)
+      function loop(now) {
+        const interval = 1000 / Math.max(1, fps);
+        if (isPlaying && now - lastTickTime >= interval) {
+          lastTickTime = now;
+          engine.step();
+          updateTelemetry();
+          renderer.render();
+        }
+        requestAnimationFrame(loop);
+      }
+
+      // Initialize
+      if (window.innerWidth <= 820) {
+        drawer.classList.add('collapsed');
+        btnDrawer.classList.remove('active');
+      }
+      renderStencilPreview();
+      syncRuleUI();
+      renderer.resize();
+      loadPatternByName('gosper');
+      renderer.fitGrid();
+      renderer.render();
+      lastTickTime = performance.now();
+      requestAnimationFrame(loop);
+    })();
+  </script>
+</body>
+</html>

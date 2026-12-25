@@ -1,0 +1,2226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phyllotaxis &amp; Vogel's Spiral — Parastichy Analysis</title>
+  <style>
+    :root {
+      --bg-page: #0c0e12;
+      --bg-panel: #13171e;
+      --bg-card: #181d26;
+      --bg-canvas: #0f1218;
+      --border: #252b36;
+      --border-strong: #343d4d;
+      --text-primary: #ece8e1;
+      --text-secondary: #a0a8b4;
+      --text-muted: #707987;
+      --seed-default: #c9984c;
+      --arm-a: #ef4d3d;
+      --arm-b: #28b8ae;
+      --arm-c: #f2c14e;
+      --accent-purple: #a78bfa;
+      --accent-sage: #6ee7b7;
+      --accent-slate: #718096;
+      --font-serif: Georgia, Cambria, "Times New Roman", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      min-height: 100vh;
+      background: var(--bg-page);
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 18px;
+      padding: 10px 16px;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand h1 {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .brand .subtitle {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .status-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .stat-pill strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .quick-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons & Inputs */
+    button, select, input[type="number"] {
+      font-family: inherit;
+      font-size: 12px;
+      color: var(--text-primary);
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      padding: 5px 9px;
+      cursor: pointer;
+      transition: background 0.12s, border-color 0.12s, color 0.12s;
+    }
+
+    button:hover {
+      background: #202733;
+      border-color: #465266;
+    }
+
+    button.active {
+      background: #252e3d;
+      border-color: var(--seed-default);
+      color: #fff;
+    }
+
+    button.btn-accent-a.active {
+      border-color: var(--arm-a);
+      color: #ffdad6;
+    }
+
+    button.btn-accent-b.active {
+      border-color: var(--arm-b);
+      color: #c8f5f2;
+    }
+
+    button.btn-accent-c.active {
+      border-color: var(--arm-c);
+      color: #fff1cc;
+    }
+
+    input[type="number"] {
+      font-family: var(--font-mono);
+      cursor: text;
+      width: 100%;
+    }
+
+    input[type="number"]:focus, select:focus {
+      outline: none;
+      border-color: var(--seed-default);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--seed-default);
+      cursor: pointer;
+      height: 16px;
+    }
+
+    input[type="checkbox"] {
+      accent-color: var(--seed-default);
+      cursor: pointer;
+      width: 14px;
+      height: 14px;
+    }
+
+    /* Main Workspace */
+    .workspace {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .viewport-wrap {
+      position: relative;
+      flex: 1 1 64%;
+      min-width: 0;
+      background: var(--bg-canvas);
+      border-right: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    #main-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    #main-canvas.grabbing {
+      cursor: grabbing;
+    }
+
+    /* Floating Canvas Controls */
+    .canvas-toolbar {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(19, 23, 30, 0.88);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px;
+      z-index: 10;
+    }
+
+    .canvas-toolbar button {
+      padding: 4px 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      background: transparent;
+      border: 1px solid transparent;
+    }
+
+    .canvas-toolbar button:hover {
+      background: #232a36;
+      border-color: var(--border-strong);
+    }
+
+    .canvas-zoom-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+      padding: 0 6px;
+      min-width: 48px;
+      text-align: center;
+    }
+
+    .canvas-legend {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      background: rgba(19, 23, 30, 0.88);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--text-primary);
+    }
+
+    .legend-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .inspector-card {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      max-width: calc(100% - 24px);
+      background: rgba(19, 23, 30, 0.9);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 11px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .inspector-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--text-secondary);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .inspector-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      color: var(--text-primary);
+    }
+
+    .inspector-grid span b {
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* Right Panel */
+    .side-panel {
+      flex: 0 0 36%;
+      min-width: 340px;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-panel);
+      min-height: 0;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .tab-btn {
+      padding: 11px 8px;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      border-radius: 0;
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 12px;
+      letter-spacing: 0.02em;
+    }
+
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-primary);
+    }
+
+    .tab-btn.active {
+      background: transparent;
+      color: var(--text-primary);
+      border-bottom-color: var(--seed-default);
+    }
+
+    .tab-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 14px 20px;
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tab-content.active {
+      display: flex;
+    }
+
+    /* Cards & Sections */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .card-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 5px;
+    }
+
+    .preset-btn {
+      text-align: left;
+      padding: 6px 8px;
+      font-size: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .preset-btn .p-name {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .preset-btn .p-val {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-secondary);
+    }
+
+    .control-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .control-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .control-label code, .mono {
+      font-family: var(--font-mono);
+      color: var(--text-primary);
+    }
+
+    .inline-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 4px;
+    }
+
+    .quick-n {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+
+    .quick-n button {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 4px;
+    }
+
+    /* Parastichy Arm Rows */
+    .arm-row {
+      display: grid;
+      grid-template-columns: 10px 58px 1fr;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      background: #13171e;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+    }
+
+    .arm-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .arm-toggles {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .arm-toggles button {
+      font-size: 10px;
+      padding: 3px 6px;
+    }
+
+    .check-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px 10px;
+    }
+
+    .check-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    /* Telemetry Grid */
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .tele-box {
+      background: #13171e;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .tele-box .t-lbl {
+      font-size: 10px;
+      color: var(--text-secondary);
+    }
+
+    .tele-box .t-val {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .tele-box .t-sub {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: var(--text-muted);
+    }
+
+    /* CF Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+    }
+
+    th, td {
+      padding: 5px 6px;
+      text-align: right;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    th {
+      background: #13171e;
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 10px;
+    }
+
+    th:first-child, td:first-child {
+      text-align: left;
+    }
+
+    tbody tr {
+      cursor: pointer;
+      transition: background 0.1s;
+    }
+
+    tbody tr:hover {
+      background: rgba(201, 152, 76, 0.12);
+    }
+
+    .hurwitz-ok {
+      color: var(--accent-sage);
+    }
+
+    /* Embedded Charts */
+    .chart-canvas {
+      display: block;
+      width: 100%;
+      height: 175px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      cursor: crosshair;
+    }
+
+    .chart-caption {
+      font-size: 10.5px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    /* Rigor Notes */
+    .note-card h3 {
+      font-family: var(--font-serif);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+
+    .note-card p {
+      font-size: 11.5px;
+      color: #c8cfd8;
+      line-height: 1.5;
+    }
+
+    .math-block {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      background: #11151c;
+      border-left: 2px solid var(--seed-default);
+      padding: 6px 9px;
+      color: var(--text-primary);
+      border-radius: 0 4px 4px 0;
+      overflow-x: auto;
+    }
+
+    .action-btn {
+      align-self: flex-start;
+      font-size: 11px;
+      padding: 5px 10px;
+      background: #202836;
+      border-color: var(--seed-default);
+      color: #f3e4c8;
+    }
+
+    .action-btn:hover {
+      background: #2b3547;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-panel);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2f3745;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #424d61;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .app-shell {
+        height: auto;
+        min-height: 100vh;
+      }
+      .workspace {
+        flex-direction: column;
+        overflow: visible;
+      }
+      .viewport-wrap {
+        flex: none;
+        height: 62vh;
+        min-height: 420px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .side-panel {
+        flex: none;
+        width: 100%;
+        max-width: none;
+        min-width: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <h1>Phyllotaxis &amp; Vogel's Spiral — Parastichy Analysis</h1>
+        <div class="subtitle">Vogel's model: r<sub>n</sub> = c√n, &nbsp;θ<sub>n</sub> = ±nα</div>
+      </div>
+
+      <div class="status-strip">
+        <div class="stat-pill">α = <strong id="hdr-alpha">137.507764°</strong></div>
+        <div class="stat-pill">τ = α/360° = <strong id="hdr-tau">0.381966</strong></div>
+        <div class="stat-pill">N = <strong id="hdr-n">640</strong></div>
+        <div class="stat-pill">Zoom = <strong id="hdr-zoom">100%</strong></div>
+      </div>
+
+      <div class="quick-actions">
+        <button id="btn-quick-diagram" title="Exact 34 & 21 diagram state (Golden, N=640)">Diagram (640)</button>
+        <button id="btn-quick-lattice" title="Toggle Local Lattice Edges + Transition Rings">Lattice + Rings</button>
+        <button id="btn-quick-reset" title="Reset view & pinned seed">Reset View</button>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <!-- Left Canvas Viewport -->
+      <section class="viewport-wrap" id="viewport-wrap">
+        <canvas id="main-canvas"></canvas>
+
+        <!-- Floating Toolbar -->
+        <div class="canvas-toolbar">
+          <button id="btn-zoom-in" title="Zoom In">+</button>
+          <button id="btn-zoom-out" title="Zoom Out">−</button>
+          <button id="btn-zoom-reset" title="Fit / Reset View">Reset / Fit</button>
+          <span class="canvas-zoom-label" id="tb-zoom-pct">100%</span>
+        </div>
+
+        <!-- Floating Legend -->
+        <div class="canvas-legend" id="canvas-legend">
+          <div class="legend-item" id="leg-a"><span class="legend-dot" style="background: var(--arm-a);"></span><span id="leg-a-txt">q₁ = 34 spirals</span></div>
+          <div class="legend-item" id="leg-b"><span class="legend-dot" style="background: var(--arm-b);"></span><span id="leg-b-txt">q₂ = 21 spirals</span></div>
+          <div class="legend-item" id="leg-c" style="display:none;"><span class="legend-dot" style="background: var(--arm-c);"></span><span id="leg-c-txt">q₃ = 55 spirals</span></div>
+        </div>
+
+        <!-- Seed Inspector -->
+        <div class="inspector-card" id="inspector-card">
+          <div class="inspector-header">
+            <span id="insp-mode">Hover or click any seed to inspect &amp; pin arms</span>
+            <button id="btn-unpin" style="display:none; padding: 1px 6px; font-size: 10px;">Unpin</button>
+          </div>
+          <div class="inspector-grid" id="insp-data">
+            <span><b>n</b> —</span>
+            <span><b>r/c</b> —</span>
+            <span><b>θ</b> —</span>
+            <span><b>(x, y)</b> —</span>
+            <span><b>n mod q₁</b> —</span>
+            <span><b>n mod q₂</b> —</span>
+            <span><b>NN |Δn|</b> —</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Research Panel -->
+      <aside class="side-panel">
+        <nav class="tabs">
+          <button class="tab-btn active" data-tab="sandbox">Sandbox</button>
+          <button class="tab-btn" data-tab="diagnostics">Diagnostics</button>
+          <button class="tab-btn" data-tab="rigor">Rigor Notes</button>
+        </nav>
+
+        <!-- Tab 1: Sandbox -->
+        <div class="tab-content active" id="tab-sandbox">
+          <!-- Presets -->
+          <div class="card">
+            <div class="card-title">Angle Presets</div>
+            <div class="preset-grid" id="preset-grid">
+              <button class="preset-btn active" data-preset="golden">
+                <span class="p-name">Golden (exact)</span>
+                <span class="p-val">360°/φ² ≈ 137.507764°</span>
+              </button>
+              <button class="preset-btn" data-preset="diagram">
+                <span class="p-name">137.5° (diagram)</span>
+                <span class="p-val">55/144 × 360° = 137.5°</span>
+              </button>
+              <button class="preset-btn" data-preset="lucas">
+                <span class="p-name">Lucas [0;3,1,1,…]</span>
+                <span class="p-val">360°/(2+φ) ≈ 99.501553°</span>
+              </button>
+              <button class="preset-btn" data-preset="sqrt2">
+                <span class="p-name">√2 (Pell)</span>
+                <span class="p-val">360°(√2−1) ≈ 149.116882°</span>
+              </button>
+              <button class="preset-btn" data-preset="pi">
+                <span class="p-name">π − 3</span>
+                <span class="p-val">360°(π−3) ≈ 50.973355°</span>
+              </button>
+              <button class="preset-btn" data-preset="r13_34">
+                <span class="p-name">13/34 (rational)</span>
+                <span class="p-val">137.647059° (34 spokes)</span>
+              </button>
+              <button class="preset-btn" data-preset="r21_55">
+                <span class="p-name">21/55 (rational)</span>
+                <span class="p-val">137.454545° (55 spokes)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Angle Controls -->
+          <div class="card">
+            <div class="card-title">
+              <span>Divergence Angle α</span>
+              <span class="mono" id="lbl-alpha-readout">137.507764°</span>
+            </div>
+            <div class="control-row">
+              <div class="control-label">
+                <span>Main Angle (0° – 360°)</span>
+                <span class="mono">step 0.01°</span>
+              </div>
+              <input type="range" id="slider-alpha" min="0" max="360" step="0.01" value="137.51" />
+            </div>
+            <div class="control-row">
+              <div class="control-label">
+                <span>Fine Detune (rel. anchor)</span>
+                <span class="mono" id="lbl-detune">+0.0000°</span>
+              </div>
+              <div class="inline-row">
+                <input type="range" id="slider-detune" min="-0.3" max="0.3" step="0.0005" value="0" style="flex:1;" />
+                <button id="btn-detune-zero" style="padding:2px 7px; font-size:10px;">Zero</button>
+              </div>
+            </div>
+            <div class="inline-row">
+              <span style="font-size:11px; color:var(--text-secondary); white-space:nowrap;">Exact α (°):</span>
+              <input type="number" id="input-alpha" step="0.000001" min="0" max="360" value="137.507764" />
+            </div>
+          </div>
+
+          <!-- Seed Count & Orientation -->
+          <div class="card">
+            <div class="card-title">
+              <span>Seed Count &amp; Geometry</span>
+              <span class="mono" id="lbl-n-readout">N = 640</span>
+            </div>
+            <input type="range" id="slider-n" min="50" max="4000" step="10" value="640" />
+            <div class="quick-n">
+              <button data-n="200">200</button>
+              <button data-n="640">640</button>
+              <button data-n="1500">1500</button>
+              <button data-n="3000">3000</button>
+            </div>
+            <div class="control-row" style="margin-top:4px;">
+              <div class="control-label"><span>Chirality</span></div>
+              <div class="segmented">
+                <button id="btn-chir-cw" class="active">CW (−α)</button>
+                <button id="btn-chir-ccw">CCW (+α)</button>
+              </div>
+            </div>
+            <div class="control-row">
+              <div class="control-label"><span>Seed Radius Mode</span></div>
+              <select id="select-radius-mode">
+                <option value="growing" selected>Growing (∝ n^0.25, diagram)</option>
+                <option value="uniform">Uniform</option>
+                <option value="dense">Dense Packed</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Parastichy Arms Inspector -->
+          <div class="card">
+            <div class="card-title">
+              <span>Parastichy Arms</span>
+              <button id="btn-auto-q" style="font-size:10px; padding:2px 6px;">Set to Top Convergents</button>
+            </div>
+
+            <div class="arm-row">
+              <span class="arm-swatch" style="background: var(--arm-a);"></span>
+              <input type="number" id="input-q1" min="1" max="999" value="34" />
+              <div class="arm-toggles">
+                <button id="btn-a-vis" class="btn-accent-a active">Arm</button>
+                <button id="btn-a-all" class="btn-accent-a">All</button>
+                <button id="btn-a-line" class="btn-accent-a">Curve</button>
+              </div>
+            </div>
+
+            <div class="arm-row">
+              <span class="arm-swatch" style="background: var(--arm-b);"></span>
+              <input type="number" id="input-q2" min="1" max="999" value="21" />
+              <div class="arm-toggles">
+                <button id="btn-b-vis" class="btn-accent-b active">Arm</button>
+                <button id="btn-b-all" class="btn-accent-b">All</button>
+                <button id="btn-b-line" class="btn-accent-b">Curve</button>
+              </div>
+            </div>
+
+            <div class="arm-row">
+              <span class="arm-swatch" style="background: var(--arm-c);"></span>
+              <input type="number" id="input-q3" min="1" max="999" value="55" />
+              <div class="arm-toggles">
+                <button id="btn-c-vis" class="btn-accent-c">Arm</button>
+                <button id="btn-c-all" class="btn-accent-c">All</button>
+                <button id="btn-c-line" class="btn-accent-c">Curve</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Overlays & Growth -->
+          <div class="card">
+            <div class="card-title">Overlays &amp; Growth</div>
+            <div class="check-grid">
+              <label class="check-label"><input type="checkbox" id="chk-rings" /> Transition Rings</label>
+              <label class="check-label"><input type="checkbox" id="chk-lattice" /> Local Lattice Edges</label>
+              <label class="check-label"><input type="checkbox" id="chk-labels" /> Index Labels (n)</label>
+              <label class="check-label"><input type="checkbox" id="chk-connect-all" /> Connect Arm Curves</label>
+            </div>
+            <div class="control-row">
+              <div class="control-label"><span>Color Mode</span></div>
+              <select id="select-color-mode">
+                <option value="amber" selected>Amber (Classic)</option>
+                <option value="annulus">Annulus Pair (dominant |Δn|)</option>
+                <option value="gap">Local Gap Heatmap</option>
+              </select>
+            </div>
+            <div class="control-row" style="margin-top:2px;">
+              <div class="control-label">
+                <span>Growth Animator</span>
+                <span class="mono" id="lbl-anim-speed">Speed: 10×</span>
+              </div>
+              <div class="inline-row">
+                <button id="btn-anim-play">Play</button>
+                <button id="btn-anim-step">Step +10</button>
+                <button id="btn-anim-reset">Restart</button>
+                <input type="range" id="slider-anim-speed" min="1" max="40" value="10" style="flex:1;" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Diagnostics -->
+        <div class="tab-content" id="tab-diagnostics">
+          <div class="card">
+            <div class="card-title">Live Telemetry</div>
+            <div class="telemetry-grid">
+              <div class="tele-box">
+                <span class="t-lbl">α (degrees)</span>
+                <span class="t-val" id="tele-alpha">137.507764°</span>
+                <span class="t-sub" id="tele-tau">τ = 0.381966</span>
+              </div>
+              <div class="tele-box">
+                <span class="t-lbl">Δα vs Golden</span>
+                <span class="t-val" id="tele-dalpha">0.000000°</span>
+                <span class="t-sub" id="tele-drift">Rim drift: 0.00°</span>
+              </div>
+              <div class="tele-box">
+                <span class="t-lbl">Mean NN gap μ(d_nn/c)</span>
+                <span class="t-val" id="tele-mu">—</span>
+                <span class="t-sub" id="tele-min">min: —</span>
+              </div>
+              <div class="tele-box">
+                <span class="t-lbl">CV = σ/μ | Hex Density</span>
+                <span class="t-val" id="tele-cv">—</span>
+                <span class="t-sub" id="tele-hex">η/η_hex vs 0.9069</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>Continued Fraction &amp; Convergents</span>
+              <span class="mono" style="font-size:9.5px;">1/√5 ≈ 0.4472</span>
+            </div>
+            <div class="mono" id="cf-string" style="font-size:11px; color:var(--seed-default);">[0; 2, 1, 1, 1, …]</div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>k</th>
+                    <th>a<sub>k</sub></th>
+                    <th>p<sub>k</sub>/q<sub>k</sub></th>
+                    <th>‖q<sub>k</sub>τ‖</th>
+                    <th>q<sub>k</sub>‖q<sub>k</sub>τ‖</th>
+                    <th>Δθ(q<sub>k</sub>)</th>
+                    <th>n*(q<sub>k</sub>)</th>
+                  </tr>
+                </thead>
+                <tbody id="cf-tbody"></tbody>
+              </table>
+            </div>
+            <div class="chart-caption">Click any row to assign q<sub>k</sub> to Arm A (vermilion). Values of q<sub>k</sub>‖q<sub>k</sub>τ‖ ≤ 1/√5 are highlighted in sage.</div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Asymptotic Distance d<sub>n</sub>(q)/c vs n</div>
+            <canvas class="chart-canvas" id="chart-dist"></canvas>
+            <div class="chart-caption">d<sub>n</sub>(q)/c = √(q²/(4n) + 4π²n‖qτ‖²). Vertical dashed line marks current N; crossings mark nearest-neighbor pair transitions.</div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>Packing Sweep (min d<sub>nn</sub>/c vs α)</span>
+              <button id="btn-sweep-golden" style="font-size:10px; padding:2px 6px;">[135°, 140°]</button>
+            </div>
+            <canvas class="chart-canvas" id="chart-sweep"></canvas>
+            <div class="chart-caption">Click anywhere on the chart to set α immediately (sampled at N<sub>sweep</sub> = 400).</div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Rigor Notes -->
+        <div class="tab-content" id="tab-rigor">
+          <div class="card note-card">
+            <h3>1. Reference Diagram Audit (137.5°, 21, 34)</h3>
+            <p><strong>Rationality of label:</strong> 137.5° = (55/144) · 360° is exact rational. Its difference from the exact golden angle 360°/φ² ≈ 137.507764° is 0.007764°. At N = 640, cumulative drift N·|α − α<sub>g</sub>| ≈ 4.97°, hiding the rationality. Past N ≈ 2000–3000, the lattice locks into 144 radial spokes.</p>
+            <button class="action-btn" id="btn-note-rational">Inspect 137.5° at N = 3000</button>
+            <p style="margin-top:4px;"><strong>Global vs. Annular Parastichies:</strong> While 21 and 34 are valid constant-residue index spirals (n ≡ r mod q), they are not globally nearest neighbors across an N = 640 disk. Nearest-neighbor transitions occur at n ≈ 30: (8,13)→(13,21), n ≈ 79: (13,21)→(21,34), n ≈ 206: (21,34)→(34,55), and n ≈ 538: (34,55)→(55,89).</p>
+            <button class="action-btn" id="btn-note-rim">Inspect Rim Neighbors (N=640 + Lattice)</button>
+          </div>
+
+          <div class="card note-card">
+            <h3>2. Vogel's Model &amp; Constant Areal Density</h3>
+            <div class="math-block">r<sub>n</sub> = c√n, &nbsp;θ<sub>n</sub> = ±nα &nbsp;⇒&nbsp; A(r<sub>n</sub>) = πc²n</div>
+            <p>Because cumulative disk area scales linearly with index n, each floret occupies an asymptotically uniform area ΔA = πc². This is a static geometric ansatz chosen for uniform areal density.</p>
+          </div>
+
+          <div class="card note-card">
+            <h3>3. Transition Radius Derivation</h3>
+            <div class="math-block">d<sub>n</sub>(q)² / c² ≈ q²/(4n) + 4π²n‖qτ‖²</div>
+            <p>Minimizing via AM–GM yields the characteristic radius where parastichy q is closest to itself: n*(q) = q / (4π‖qτ‖). For Fibonacci F<sub>k</sub> and τ = 1/φ², ‖F<sub>k</sub>τ‖ ≈ 1/(√5 F<sub>k</sub>), giving n*(F<sub>k</sub>) ≈ (√5 / 4π) F<sub>k</sub>² ≈ 0.17794 F<sub>k</sub>².</p>
+          </div>
+
+          <div class="card note-card">
+            <h3>4. Hurwitz's Theorem &amp; Noble Numbers</h3>
+            <p>For every irrational τ, infinitely many rationals p/q satisfy |τ − p/q| &lt; 1/(√5 q²). The constant √5 is sharp and attained by numbers GL₂(ℤ)-equivalent to φ (noble numbers with continued fraction tail […, 1, 1, 1, …]). Thus [0; 3, 1, 1, …] produces Lucas parastichies (3, 4, 7, 11, 18, 29, 47), whereas π − 3 = [0; 7, 15, 1, 292, …] suffers catastrophic radial collapse near q = 292.</p>
+          </div>
+
+          <div class="card note-card">
+            <h3>5. Model Boundaries vs. Real Botany</h3>
+            <p>Vogel's spiral is a geometric parameterization, distinct from real morphogenetic dynamics (e.g., Douady–Couder 1992 inhibitory fields and auxin concentration maxima). Real sunflower capitula exhibit measurement noise, ~1–5% Lucas or double-Fibonacci variants, and occasional parastichy dislocations. Framing phyllotaxis solely as "maximizing sunlight" is an oversimplified teleology; local inhibitory spacing and packing uniformity are distinct mechanisms.</p>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // Mathematical Constants
+      const PHI = (1 + Math.sqrt(5)) / 2;
+      const GOLDEN_ANGLE = 360 / (PHI * PHI); // 137.50776405003785°
+      const INV_SQRT5 = 1 / Math.sqrt(5);
+      const HEX_LIMIT = Math.PI / (2 * Math.sqrt(3)); // ~0.90689968
+
+      const PRESETS = {
+        golden: { alpha: GOLDEN_ANGLE, q1: 34, q2: 21, q3: 55, label: 'Golden (exact)' },
+        diagram: { alpha: 137.5, q1: 34, q2: 21, q3: 55, label: '137.5° (diagram)' },
+        lucas: { alpha: 360 / (2 + PHI), q1: 29, q2: 18, q3: 47, label: 'Lucas [0;3,1,1,…]' },
+        sqrt2: { alpha: 360 * (Math.SQRT2 - 1), q1: 29, q2: 12, q3: 70, label: '√2 (Pell)' },
+        pi: { alpha: 360 * (Math.PI - 3), q1: 15, q2: 7, q3: 106, label: 'π − 3' },
+        r13_34: { alpha: (13 / 34) * 360, q1: 34, q2: 21, q3: 13, label: '13/34' },
+        r21_55: { alpha: (21 / 55) * 360, q1: 55, q2: 34, q3: 21, label: '21/55' }
+      };
+
+      const EDGE_COLORS = {
+        13: '#a78bfa',
+        21: '#28b8ae',
+        34: '#ef4d3d',
+        55: '#f2c14e',
+        89: '#6ee7b7',
+        default: '#64748b'
+      };
+
+      // Application State
+      const state = {
+        alpha: GOLDEN_ANGLE,
+        anchorAlpha: GOLDEN_ANGLE,
+        detune: 0,
+        activePreset: 'golden',
+        N: 640,
+        chirality: -1, // -1 CW (-alpha) matches diagram: 34 CCW up right, 21 CW bottom-left
+        radiusMode: 'growing', // 'growing' | 'uniform' | 'dense'
+        q1: 34, showA: true, allA: false, lineA: false,
+        q2: 21, showB: true, allB: false, lineB: false,
+        q3: 55, showC: false, allC: false, lineC: false,
+        connectAll: false,
+        showRings: false,
+        showLattice: false,
+        showLabels: false,
+        colorMode: 'amber', // 'amber' | 'annulus' | 'gap'
+        pinnedSeed: null,
+        hoveredSeed: null,
+        // Residue defaults matching reference diagram aesthetic
+        defaultResA: 2,
+        defaultResB: 10,
+        defaultResC: 0,
+        // Pan & Zoom
+        zoom: 1,
+        panX: 0,
+        panY: 0,
+        // Animation
+        animating: false,
+        animSpeed: 10,
+        animFrameId: null,
+        // Sweep chart center
+        sweepCenter: 137.5,
+        sweepData: null
+      };
+
+      // Precomputed buffers
+      let seeds = []; // { n, r, theta, x, y, nnDist, nn1, nn2, dn1, dn2 }
+      let cfData = { terms: [], convergents: [] };
+      let packStats = { mu: 0, min: 0, cv: 0, hexRatio: 0 };
+
+      // DOM Elements
+      const els = {
+        mainCanvas: document.getElementById('main-canvas'),
+        viewportWrap: document.getElementById('viewport-wrap'),
+        chartDist: document.getElementById('chart-dist'),
+        chartSweep: document.getElementById('chart-sweep'),
+        hdrAlpha: document.getElementById('hdr-alpha'),
+        hdrTau: document.getElementById('hdr-tau'),
+        hdrN: document.getElementById('hdr-n'),
+        hdrZoom: document.getElementById('hdr-zoom'),
+        tbZoomPct: document.getElementById('tb-zoom-pct'),
+        inspMode: document.getElementById('insp-mode'),
+        inspData: document.getElementById('insp-data'),
+        btnUnpin: document.getElementById('btn-unpin'),
+        sliderAlpha: document.getElementById('slider-alpha'),
+        sliderDetune: document.getElementById('slider-detune'),
+        inputAlpha: document.getElementById('input-alpha'),
+        lblAlphaReadout: document.getElementById('lbl-alpha-readout'),
+        lblDetune: document.getElementById('lbl-detune'),
+        sliderN: document.getElementById('slider-n'),
+        lblNReadout: document.getElementById('lbl-n-readout'),
+        btnChirCW: document.getElementById('btn-chir-cw'),
+        btnChirCCW: document.getElementById('btn-chir-ccw'),
+        selectRadiusMode: document.getElementById('select-radius-mode'),
+        inputQ1: document.getElementById('input-q1'),
+        inputQ2: document.getElementById('input-q2'),
+        inputQ3: document.getElementById('input-q3'),
+        btnAVis: document.getElementById('btn-a-vis'),
+        btnAAll: document.getElementById('btn-a-all'),
+        btnALine: document.getElementById('btn-a-line'),
+        btnBVis: document.getElementById('btn-b-vis'),
+        btnBAll: document.getElementById('btn-b-all'),
+        btnBLine: document.getElementById('btn-b-line'),
+        btnCVis: document.getElementById('btn-c-vis'),
+        btnCAll: document.getElementById('btn-c-all'),
+        btnCLine: document.getElementById('btn-c-line'),
+        chkRings: document.getElementById('chk-rings'),
+        chkLattice: document.getElementById('chk-lattice'),
+        chkLabels: document.getElementById('chk-labels'),
+        chkConnectAll: document.getElementById('chk-connect-all'),
+        selectColorMode: document.getElementById('select-color-mode'),
+        btnAnimPlay: document.getElementById('btn-anim-play'),
+        sliderAnimSpeed: document.getElementById('slider-anim-speed'),
+        lblAnimSpeed: document.getElementById('lbl-anim-speed'),
+        legA: document.getElementById('leg-a'),
+        legATxt: document.getElementById('leg-a-txt'),
+        legB: document.getElementById('leg-b'),
+        legBTxt: document.getElementById('leg-b-txt'),
+        legC: document.getElementById('leg-c'),
+        legCTxt: document.getElementById('leg-c-txt'),
+        teleAlpha: document.getElementById('tele-alpha'),
+        teleTau: document.getElementById('tele-tau'),
+        teleDalpha: document.getElementById('tele-dalpha'),
+        teleDrift: document.getElementById('tele-drift'),
+        teleMu: document.getElementById('tele-mu'),
+        teleMin: document.getElementById('tele-min'),
+        teleCv: document.getElementById('tele-cv'),
+        teleHex: document.getElementById('tele-hex'),
+        cfString: document.getElementById('cf-string'),
+        cfTbody: document.getElementById('cf-tbody')
+      };
+
+      const ctx = els.mainCanvas.getContext('2d');
+
+      // Math Helpers
+      function fracDist(x) {
+        const f = x - Math.floor(x);
+        return Math.min(f, 1 - f);
+      }
+
+      function normalizeDeg(d) {
+        return ((d % 360) + 360) % 360;
+      }
+
+      function computeCF(tau) {
+        const terms = [];
+        const convergents = [];
+        let x = tau;
+        let pPrev = 0, pCurr = 1;
+        let qPrev = 1, qCurr = 0;
+
+        for (let k = 0; k < 10; k++) {
+          const a = Math.floor(x);
+          const pNext = a * pCurr + pPrev;
+          const qNext = a * qCurr + qPrev;
+          if (k > 0 && qNext > 1000) break;
+
+          terms.push(a);
+          const dist = fracDist(qNext * tau);
+          const qDist = qNext * dist;
+          const rawDiff = (qNext * tau - Math.round(qNext * tau)) * 360;
+          const nStar = dist > 1e-10 ? qNext / (4 * Math.PI * dist) : Infinity;
+
+          convergents.push({
+            k, a, p: pNext, q: qNext, dist, qDist, rawDiff, nStar
+          });
+
+          pPrev = pCurr; pCurr = pNext;
+          qPrev = qCurr; qCurr = qNext;
+
+          const rem = x - a;
+          if (rem < 1e-9) break;
+          x = 1 / rem;
+        }
+        return { terms, convergents };
+      }
+
+      // Compute Seeds & Fast Spatial Hash Nearest Neighbors
+      function recomputeSeeds() {
+        const N = state.N;
+        const alphaRad = (state.alpha * Math.PI) / 180;
+        seeds = new Array(N);
+
+        for (let n = 0; n < N; n++) {
+          const r = Math.sqrt(n);
+          const theta = state.chirality * n * alphaRad;
+          seeds[n] = {
+            n, r, theta,
+            x: r * Math.cos(theta),
+            y: r * Math.sin(theta),
+            nnDist: Infinity,
+            nn1: -1, nn2: -1,
+            dn1: 0, dn2: 0
+          };
+        }
+
+        // Spatial grid hash for fast O(N) neighbor lookup
+        const cellSize = 3.2;
+        const grid = new Map();
+        for (let i = 0; i < N; i++) {
+          const cx = Math.floor(seeds[i].x / cellSize);
+          const cy = Math.floor(seeds[i].y / cellSize);
+          const key = cx + ',' + cy;
+          let arr = grid.get(key);
+          if (!arr) { arr = []; grid.set(key, arr); }
+          arr.push(i);
+        }
+
+        const startOuter = Math.max(1, Math.floor(N * 0.2));
+        let sumDist = 0, sumDistSq = 0, countOuter = 0, minDist = Infinity;
+
+        for (let i = 0; i < N; i++) {
+          const s = seeds[i];
+          const cx = Math.floor(s.x / cellSize);
+          const cy = Math.floor(s.y / cellSize);
+
+          const candidates = [];
+          for (let dx = -1; dx <= 1; dx++) {
+            for (let dy = -1; dy <= 1; dy++) {
+              const bucket = grid.get((cx + dx) + ',' + (cy + dy));
+              if (!bucket) continue;
+              for (let j = 0; j < bucket.length; j++) {
+                const idx = bucket[j];
+                if (idx === i) continue;
+                const ddx = seeds[idx].x - s.x;
+                const ddy = seeds[idx].y - s.y;
+                const d2 = ddx * ddx + ddy * ddy;
+                candidates.push({ idx, d2, ddx, ddy });
+              }
+            }
+          }
+
+          if (candidates.length > 0) {
+            candidates.sort((a, b) => a.d2 - b.d2);
+            const c1 = candidates[0];
+            s.nn1 = c1.idx;
+            s.dn1 = Math.abs(c1.idx - i);
+            s.nnDist = Math.sqrt(c1.d2);
+
+            // Second neighbor at roughly 35°..145° angle from first for clean mesh
+            const ang1 = Math.atan2(c1.ddy, c1.ddx);
+            let picked2 = candidates[1] || null;
+            for (let k = 1; k < Math.min(candidates.length, 8); k++) {
+              const cand = candidates[k];
+              const ang2 = Math.atan2(cand.ddy, cand.ddx);
+              let diff = Math.abs(ang2 - ang1);
+              if (diff > Math.PI) diff = 2 * Math.PI - diff;
+              if (diff >= 0.61 && diff <= 2.53) {
+                picked2 = cand;
+                break;
+              }
+            }
+            if (picked2) {
+              s.nn2 = picked2.idx;
+              s.dn2 = Math.abs(picked2.idx - i);
+            }
+
+            if (i >= startOuter) {
+              sumDist += s.nnDist;
+              sumDistSq += s.nnDist * s.nnDist;
+              countOuter++;
+              if (s.nnDist < minDist) minDist = s.nnDist;
+            }
+          }
+        }
+
+        if (countOuter > 0) {
+          const mu = sumDist / countOuter;
+          const variance = Math.max(0, sumDistSq / countOuter - mu * mu);
+          const sd = Math.sqrt(variance);
+          const hexDensity = (Math.PI / 4) * (minDist * minDist) / Math.PI;
+          packStats = {
+            mu,
+            min: minDist,
+            cv: mu > 0 ? sd / mu : 0,
+            hexRatio: hexDensity
+          };
+        } else {
+          packStats = { mu: 0, min: 0, cv: 0, hexRatio: 0 };
+        }
+      }
+
+      // Compute Packing Sweep (N_sweep = 400)
+      function computeSweepData(centerDeg) {
+        const N_SWEEP = 400;
+        const samples = 120;
+        const minA = Math.max(0, centerDeg - 2.5);
+        const maxA = Math.min(360, centerDeg + 2.5);
+        const pts = [];
+        const cellSize = 3.2;
+
+        for (let s = 0; s <= samples; s++) {
+          const deg = minA + ((maxA - minA) * s) / samples;
+          const rad = (deg * Math.PI) / 180;
+          const xs = new Float32Array(N_SWEEP);
+          const ys = new Float32Array(N_SWEEP);
+          const grid = new Map();
+
+          for (let n = 0; n < N_SWEEP; n++) {
+            const r = Math.sqrt(n);
+            const th = -n * rad;
+            const x = r * Math.cos(th);
+            const y = r * Math.sin(th);
+            xs[n] = x; ys[n] = y;
+            const key = Math.floor(x / cellSize) + ',' + Math.floor(y / cellSize);
+            let arr = grid.get(key);
+            if (!arr) { arr = []; grid.set(key, arr); }
+            arr.push(n);
+          }
+
+          let minD2 = Infinity;
+          for (let i = 40; i < N_SWEEP; i++) {
+            const cx = Math.floor(xs[i] / cellSize);
+            const cy = Math.floor(ys[i] / cellSize);
+            for (let dx = -1; dx <= 1; dx++) {
+              for (let dy = -1; dy <= 1; dy++) {
+                const bucket = grid.get((cx + dx) + ',' + (cy + dy));
+                if (!bucket) continue;
+                for (let j = 0; j < bucket.length; j++) {
+                  const idx = bucket[j];
+                  if (idx <= i) continue;
+                  const ddx = xs[idx] - xs[i];
+                  const ddy = ys[idx] - ys[i];
+                  const d2 = ddx * ddx + ddy * ddy;
+                  if (d2 < minD2) minD2 = d2;
+                }
+              }
+            }
+          }
+          pts.push({ deg, val: minD2 < Infinity ? Math.sqrt(minD2) : 0 });
+        }
+        state.sweepData = { minA, maxA, pts };
+      }
+
+      // Color helper for heatmap
+      function gapColor(d) {
+        const t = Math.max(0, Math.min(1, (d - 0.8) / 1.1));
+        if (t < 0.5) {
+          const u = t * 2;
+          const r = Math.round(239 + (242 - 239) * u);
+          const g = Math.round(77 + (193 - 77) * u);
+          const b = Math.round(61 + (78 - 61) * u);
+          return `rgb(${r},${g},${b})`;
+        } else {
+          const u = (t - 0.5) * 2;
+          const r = Math.round(242 + (40 - 242) * u);
+          const g = Math.round(193 + (184 - 193) * u);
+          const b = Math.round(78 + (174 - 78) * u);
+          return `rgb(${r},${g},${b})`;
+        }
+      }
+
+      // Coordinate Transforms
+      function getBaseScale(w, h) {
+        const maxR = Math.sqrt(Math.max(state.N, 1));
+        return (Math.min(w, h) * 0.43) / maxR;
+      }
+
+      function worldToScreen(x, y, w, h) {
+        const scale = getBaseScale(w, h) * state.zoom;
+        return {
+          sx: w / 2 + state.panX + x * scale,
+          sy: h / 2 + state.panY + y * scale
+        };
+      }
+
+      function screenToWorld(sx, sy, w, h) {
+        const scale = getBaseScale(w, h) * state.zoom;
+        return {
+          wx: (sx - w / 2 - state.panX) / scale,
+          wy: (sy - h / 2 - state.panY) / scale
+        };
+      }
+
+      // Render Main Canvas
+      function drawMainCanvas() {
+        const dpr = window.devicePixelRatio || 1;
+        const rect = els.mainCanvas.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return;
+
+        const targetW = Math.round(rect.width * dpr);
+        const targetH = Math.round(rect.height * dpr);
+        if (els.mainCanvas.width !== targetW || els.mainCanvas.height !== targetH) {
+          els.mainCanvas.width = targetW;
+          els.mainCanvas.height = targetH;
+        }
+
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const w = rect.width;
+        const h = rect.height;
+        const scale = getBaseScale(w, h) * state.zoom;
+        const cx = w / 2 + state.panX;
+        const cy = h / 2 + state.panY;
+
+        // Clear
+        ctx.fillStyle = '#0f1218';
+        ctx.fillRect(0, 0, w, h);
+
+        const resA = state.pinnedSeed !== null ? state.pinnedSeed % state.q1 : state.defaultResA % state.q1;
+        const resB = state.pinnedSeed !== null ? state.pinnedSeed % state.q2 : state.defaultResB % state.q2;
+        const resC = state.pinnedSeed !== null ? state.pinnedSeed % state.q3 : state.defaultResC % state.q3;
+
+        // 1. Transition Rings
+        if (state.showRings) {
+          const ringDefs = [
+            { n: 79, label: 'n≈79 (13,21)→(21,34)', color: '#a78bfa' },
+            { n: 206, label: 'n≈206 (21,34)→(34,55)', color: '#28b8ae' },
+            { n: 538, label: 'n≈538 (34,55)→(55,89)', color: '#f2c14e' }
+          ];
+          ctx.save();
+          ctx.setLineDash([5, 5]);
+          ctx.lineWidth = 1.25;
+          for (const ring of ringDefs) {
+            if (ring.n > state.N * 1.15) continue;
+            const rPx = Math.sqrt(ring.n) * scale;
+            ctx.strokeStyle = ring.color;
+            ctx.globalAlpha = 0.72;
+            ctx.beginPath();
+            ctx.arc(cx, cy, rPx, 0, Math.PI * 2);
+            ctx.stroke();
+
+            // Dark-pill label at top of ring
+            ctx.setLineDash([]);
+            ctx.globalAlpha = 1;
+            ctx.font = '10px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+            const tw = ctx.measureText(ring.label).width;
+            const lx = cx - tw / 2 - 5;
+            const ly = cy - rPx - 9;
+            ctx.fillStyle = 'rgba(15, 18, 24, 0.92)';
+            ctx.fillRect(lx, ly, tw + 10, 16);
+            ctx.strokeStyle = ring.color;
+            ctx.lineWidth = 1;
+            ctx.strokeRect(lx, ly, tw + 10, 16);
+            ctx.fillStyle = '#ece8e1';
+            ctx.fillText(ring.label, lx + 5, ly + 11.5);
+            ctx.setLineDash([5, 5]);
+            ctx.lineWidth = 1.25;
+          }
+          ctx.restore();
+        }
+
+        // 2. Local Lattice Edges
+        if (state.showLattice) {
+          ctx.save();
+          ctx.lineWidth = Math.max(0.8, Math.min(1.6, scale * 0.14));
+          ctx.globalAlpha = 0.55;
+          for (let i = 1; i < seeds.length; i++) {
+            const s = seeds[i];
+            const sx = cx + s.x * scale;
+            const sy = cy + s.y * scale;
+            if (sx < -40 || sx > w + 40 || sy < -40 || sy > h + 40) continue;
+
+            if (s.nn1 >= 0) {
+              const t = seeds[s.nn1];
+              ctx.strokeStyle = EDGE_COLORS[s.dn1] || EDGE_COLORS.default;
+              ctx.beginPath();
+              ctx.moveTo(sx, sy);
+              ctx.lineTo(cx + t.x * scale, cy + t.y * scale);
+              ctx.stroke();
+            }
+            if (s.nn2 >= 0) {
+              const t = seeds[s.nn2];
+              ctx.strokeStyle = EDGE_COLORS[s.dn2] || EDGE_COLORS.default;
+              ctx.beginPath();
+              ctx.moveTo(sx, sy);
+              ctx.lineTo(cx + t.x * scale, cy + t.y * scale);
+              ctx.stroke();
+            }
+          }
+          ctx.restore();
+        }
+
+        // 3. All Arms low-opacity polylines
+        function drawFamily(q, color) {
+          ctx.save();
+          ctx.strokeStyle = color;
+          ctx.globalAlpha = 0.24;
+          ctx.lineWidth = 1.05;
+          for (let r = 0; r < q; r++) {
+            ctx.beginPath();
+            let started = false;
+            for (let n = r; n < seeds.length; n += q) {
+              const sx = cx + seeds[n].x * scale;
+              const sy = cy + seeds[n].y * scale;
+              if (!started) { ctx.moveTo(sx, sy); started = true; }
+              else ctx.lineTo(sx, sy);
+            }
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        if (state.allC) drawFamily(state.q3, '#f2c14e');
+        if (state.allB) drawFamily(state.q2, '#28b8ae');
+        if (state.allA) drawFamily(state.q1, '#ef4d3d');
+
+        // 4. Highlighted single-arm curves
+        function drawSingleArmCurve(q, res, color) {
+          ctx.save();
+          ctx.strokeStyle = color;
+          ctx.globalAlpha = 0.85;
+          ctx.lineWidth = 2.0;
+          ctx.beginPath();
+          let started = false;
+          for (let n = res; n < seeds.length; n += q) {
+            const sx = cx + seeds[n].x * scale;
+            const sy = cy + seeds[n].y * scale;
+            if (!started) { ctx.moveTo(sx, sy); started = true; }
+            else ctx.lineTo(sx, sy);
+          }
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        if (state.showC && (state.lineC || state.connectAll)) drawSingleArmCurve(state.q3, resC, '#f2c14e');
+        if (state.showB && (state.lineB || state.connectAll)) drawSingleArmCurve(state.q2, resB, '#28b8ae');
+        if (state.showA && (state.lineA || state.connectAll)) drawSingleArmCurve(state.q1, resA, '#ef4d3d');
+
+        // 5. Seeds
+        const maxR = Math.sqrt(Math.max(state.N, 1));
+        for (let i = 0; i < seeds.length; i++) {
+          const s = seeds[i];
+          const sx = cx + s.x * scale;
+          const sy = cy + s.y * scale;
+          if (sx < -20 || sx > w + 20 || sy < -20 || sy > h + 20) continue;
+
+          let rad = 0.48 * scale;
+          if (state.radiusMode === 'growing') {
+            const norm = Math.pow(Math.max(1, s.n), 0.25) / Math.pow(Math.max(1, state.N), 0.25);
+            rad = (0.18 + 0.46 * norm) * scale;
+          } else if (state.radiusMode === 'dense') {
+            rad = 0.72 * scale;
+          }
+          rad = Math.max(1.2, rad);
+
+          let fill = '#c9984c';
+          if (state.colorMode === 'annulus') {
+            fill = EDGE_COLORS[s.dn1] || '#c9984c';
+          } else if (state.colorMode === 'gap') {
+            fill = gapColor(s.nnDist);
+          }
+
+          if (state.showC && s.n % state.q3 === resC) fill = '#f2c14e';
+          if (state.showB && s.n % state.q2 === resB) fill = '#28b8ae';
+          if (state.showA && s.n % state.q1 === resA) fill = '#ef4d3d';
+
+          ctx.fillStyle = fill;
+          ctx.beginPath();
+          ctx.arc(sx, sy, rad, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (state.showLabels && (state.N <= 120 || state.zoom >= 2.2) && rad >= 6) {
+            ctx.fillStyle = '#0c0e12';
+            ctx.font = `bold ${Math.min(11, Math.max(7, Math.floor(rad * 0.9)))}px ui-monospace, monospace`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(String(s.n), sx, sy + 0.5);
+          }
+        }
+
+        // 6. Hover & Pin Rings
+        const drawRing = (idx, color, lw) => {
+          if (idx === null || idx < 0 || idx >= seeds.length) return;
+          const s = seeds[idx];
+          const sx = cx + s.x * scale;
+          const sy = cy + s.y * scale;
+          ctx.save();
+          ctx.strokeStyle = color;
+          ctx.lineWidth = lw;
+          ctx.beginPath();
+          ctx.arc(sx, sy, Math.max(6, 0.75 * scale), 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        };
+
+        if (state.pinnedSeed !== null) drawRing(state.pinnedSeed, '#ffffff', 2.2);
+        if (state.hoveredSeed !== null && state.hoveredSeed !== state.pinnedSeed) {
+          drawRing(state.hoveredSeed, '#f2c14e', 1.8);
+        }
+      }
+
+      // Render Asymptotic Distance Chart
+      function drawDistChart() {
+        const canvas = els.chartDist;
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return;
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(rect.height * dpr);
+        const c = canvas.getContext('2d');
+        c.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const w = rect.width, h = rect.height;
+        const padL = 34, padR = 12, padT = 14, padB = 24;
+        const pw = w - padL - padR, ph = h - padT - padB;
+
+        c.fillStyle = '#0f1218';
+        c.fillRect(0, 0, w, h);
+
+        const nMin = 10, nMax = Math.max(800, state.N * 1.15);
+        const yMin = 0, yMax = 5.5;
+        const xOf = n => padL + ((Math.log10(n) - Math.log10(nMin)) / (Math.log10(nMax) - Math.log10(nMin))) * pw;
+        const yOf = d => padT + (1 - (d - yMin) / (yMax - yMin)) * ph;
+
+        // Grid
+        c.strokeStyle = '#1f2530';
+        c.lineWidth = 1;
+        for (let y = 1; y <= 5; y++) {
+          const py = yOf(y);
+          c.beginPath(); c.moveTo(padL, py); c.lineTo(w - padR, py); c.stroke();
+          c.fillStyle = '#707987'; c.font = '9.5px ui-monospace, monospace';
+          c.textAlign = 'right'; c.fillText(y.toFixed(0), padL - 5, py + 3);
+        }
+
+        const ticks = [10, 30, 80, 200, 600, 1500, 3000].filter(t => t <= nMax);
+        for (const t of ticks) {
+          const px = xOf(t);
+          c.beginPath(); c.moveTo(px, padT); c.lineTo(px, h - padB); c.stroke();
+          c.fillStyle = '#707987'; c.font = '9.5px ui-monospace, monospace';
+          c.textAlign = 'center'; c.fillText(String(t), px, h - 8);
+        }
+
+        // Current N vertical line
+        const curNx = xOf(Math.max(nMin, Math.min(nMax, state.N)));
+        c.save();
+        c.setLineDash([4, 3]);
+        c.strokeStyle = '#ece8e1';
+        c.globalAlpha = 0.65;
+        c.beginPath(); c.moveTo(curNx, padT); c.lineTo(curNx, h - padB); c.stroke();
+        c.restore();
+
+        // Pick top 5 convergent denominators
+        const tau = state.alpha / 360;
+        let qs = cfData.convergents.map(cv => cv.q).filter(q => q >= 5 && q <= 200);
+        if (qs.length < 3) qs = [13, 21, 34, 55, 89];
+        const palette = ['#a78bfa', '#28b8ae', '#ef4d3d', '#f2c14e', '#6ee7b7'];
+
+        qs.slice(-5).forEach((q, idx) => {
+          const norm = fracDist(q * tau);
+          c.strokeStyle = palette[idx % palette.length];
+          c.lineWidth = 1.6;
+          c.beginPath();
+          for (let i = 0; i <= 100; i++) {
+            const n = nMin * Math.pow(nMax / nMin, i / 100);
+            const d = Math.sqrt((q * q) / (4 * n) + 4 * Math.PI * Math.PI * n * norm * norm);
+            const px = xOf(n), py = yOf(Math.min(yMax, d));
+            if (i === 0) c.moveTo(px, py); else c.lineTo(px, py);
+          }
+          c.stroke();
+
+          // Legend pill
+          c.fillStyle = palette[idx % palette.length];
+          c.font = 'bold 9.5px ui-monospace, monospace';
+          c.textAlign = 'left';
+          c.fillText('q=' + q, padL + 6 + idx * 42, padT + 10);
+        });
+      }
+
+      // Render Packing Sweep Chart
+      function drawSweepChart() {
+        const canvas = els.chartSweep;
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return;
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(rect.height * dpr);
+        const c = canvas.getContext('2d');
+        c.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const w = rect.width, h = rect.height;
+        const padL = 34, padR = 12, padT = 14, padB = 24;
+        const pw = w - padL - padR, ph = h - padT - padB;
+
+        c.fillStyle = '#0f1218';
+        c.fillRect(0, 0, w, h);
+
+        if (!state.sweepData) computeSweepData(state.sweepCenter);
+        const { minA, maxA, pts } = state.sweepData;
+        const yMax = 2.0;
+        const xOf = deg => padL + ((deg - minA) / (maxA - minA)) * pw;
+        const yOf = v => padT + (1 - v / yMax) * ph;
+
+        // Grid
+        c.strokeStyle = '#1f2530';
+        c.lineWidth = 1;
+        [0.5, 1.0, 1.5].forEach(y => {
+          const py = yOf(y);
+          c.beginPath(); c.moveTo(padL, py); c.lineTo(w - padR, py); c.stroke();
+          c.fillStyle = '#707987'; c.font = '9.5px ui-monospace, monospace';
+          c.textAlign = 'right'; c.fillText(y.toFixed(1), padL - 5, py + 3);
+        });
+
+        for (let i = 0; i <= 5; i++) {
+          const d = minA + ((maxA - minA) * i) / 5;
+          const px = xOf(d);
+          c.beginPath(); c.moveTo(px, padT); c.lineTo(px, h - padB); c.stroke();
+          c.fillStyle = '#707987'; c.font = '9.5px ui-monospace, monospace';
+          c.textAlign = 'center'; c.fillText(d.toFixed(1) + '°', px, h - 8);
+        }
+
+        // Sweep curve
+        c.strokeStyle = '#28b8ae';
+        c.lineWidth = 1.6;
+        c.beginPath();
+        pts.forEach((p, idx) => {
+          const px = xOf(p.deg), py = yOf(Math.min(yMax, p.val));
+          if (idx === 0) c.moveTo(px, py); else c.lineTo(px, py);
+        });
+        c.stroke();
+
+        // Reference lines
+        const refs = [
+          { d: GOLDEN_ANGLE, lbl: 'αg', col: '#f2c14e' },
+          { d: (13 / 34) * 360, lbl: '13/34', col: '#ef4d3d' },
+          { d: (21 / 55) * 360, lbl: '21/55', col: '#a78bfa' }
+        ];
+        refs.forEach(r => {
+          if (r.d < minA || r.d > maxA) return;
+          const px = xOf(r.d);
+          c.strokeStyle = r.col;
+          c.globalAlpha = 0.65;
+          c.beginPath(); c.moveTo(px, padT); c.lineTo(px, h - padB); c.stroke();
+          c.globalAlpha = 1;
+          c.fillStyle = r.col; c.font = '9px ui-monospace, monospace';
+          c.textAlign = 'center'; c.fillText(r.lbl, px, padT + 9);
+        });
+
+        // Current alpha marker
+        if (state.alpha >= minA && state.alpha <= maxA) {
+          const cx = xOf(state.alpha);
+          c.strokeStyle = '#ece8e1';
+          c.lineWidth = 1.5;
+          c.beginPath(); c.moveTo(cx, padT); c.lineTo(cx, h - padB); c.stroke();
+        }
+      }
+
+      // Update UI Readouts
+      function updateUI() {
+        const tau = state.alpha / 360;
+        const dAlpha = state.alpha - GOLDEN_ANGLE;
+        const drift = state.N * Math.abs(dAlpha);
+
+        els.hdrAlpha.textContent = state.alpha.toFixed(6) + '°';
+        els.hdrTau.textContent = tau.toFixed(6);
+        els.hdrN.textContent = String(state.N);
+        const zPct = Math.round(state.zoom * 100) + '%';
+        els.hdrZoom.textContent = zPct;
+        els.tbZoomPct.textContent = zPct;
+
+        els.lblAlphaReadout.textContent = state.alpha.toFixed(6) + '°';
+        els.lblDetune.textContent = (state.detune >= 0 ? '+' : '') + state.detune.toFixed(4) + '°';
+        els.lblNReadout.textContent = 'N = ' + state.N;
+
+        els.sliderAlpha.value = String(state.alpha.toFixed(2));
+        els.inputAlpha.value = state.alpha.toFixed(6);
+        els.sliderDetune.value = String(state.detune);
+        els.sliderN.value = String(state.N);
+
+        els.legA.style.display = state.showA ? 'flex' : 'none';
+        els.legATxt.textContent = `q₁ = ${state.q1} spirals`;
+        els.legB.style.display = state.showB ? 'flex' : 'none';
+        els.legBTxt.textContent = `q₂ = ${state.q2} spirals`;
+        els.legC.style.display = state.showC ? 'flex' : 'none';
+        els.legCTxt.textContent = `q₃ = ${state.q3} spirals`;
+
+        els.teleAlpha.textContent = state.alpha.toFixed(6) + '°';
+        els.teleTau.textContent = 'τ = ' + tau.toFixed(6);
+        els.teleDalpha.textContent = (dAlpha >= 0 ? '+' : '') + dAlpha.toFixed(6) + '°';
+        els.teleDrift.textContent = `Rim drift: ${drift.toFixed(2)}°` + (drift > 15 ? ' (high!)' : drift > 5 ? ' (visible)' : '');
+        els.teleMu.textContent = packStats.mu.toFixed(4);
+        els.teleMin.textContent = 'min: ' + packStats.min.toFixed(4);
+        els.teleCv.textContent = packStats.cv.toFixed(4);
+        els.teleHex.textContent = `η = ${packStats.hexRatio.toFixed(3)} / ${HEX_LIMIT.toFixed(4)}`;
+
+        // CF table
+        els.cfString.textContent = `[${cfData.terms[0] || 0}; ${cfData.terms.slice(1).join(', ')}]`;
+        els.cfTbody.innerHTML = '';
+        cfData.convergents.forEach(cv => {
+          const tr = document.createElement('tr');
+          const hurwitzClass = cv.qDist <= INV_SQRT5 ? ' class="hurwitz-ok"' : '';
+          const nStarStr = isFinite(cv.nStar) ? cv.nStar.toFixed(1) : '∞';
+          tr.innerHTML = `
+            <td>${cv.k}</td>
+            <td>${cv.a}</td>
+            <td>${cv.p}/${cv.q}</td>
+            <td>${cv.dist.toExponential(2)}</td>
+            <td${hurwitzClass}>${cv.qDist.toFixed(4)}</td>
+            <td>${cv.rawDiff >= 0 ? '+' : ''}${cv.rawDiff.toFixed(2)}°</td>
+            <td>${nStarStr}</td>
+          `;
+          tr.addEventListener('click', () => {
+            state.q1 = cv.q;
+            els.inputQ1.value = cv.q;
+            updateAll();
+          });
+          els.cfTbody.appendChild(tr);
+        });
+
+        updateInspector();
+      }
+
+      function updateInspector() {
+        const idx = state.hoveredSeed !== null ? state.hoveredSeed : state.pinnedSeed;
+        els.btnUnpin.style.display = state.pinnedSeed !== null ? 'inline-block' : 'none';
+
+        if (idx === null || !seeds[idx]) {
+          els.inspMode.textContent = 'Hover or click any seed to inspect & pin arms';
+          els.inspData.innerHTML = `
+            <span><b>n</b> —</span><span><b>r/c</b> —</span><span><b>θ</b> —</span>
+            <span><b>(x, y)</b> —</span><span><b>n mod q₁</b> —</span><span><b>n mod q₂</b> —</span><span><b>NN |Δn|</b> —</span>
+          `;
+          return;
+        }
+        const s = seeds[idx];
+        els.inspMode.textContent = state.pinnedSeed === idx ? `Pinned seed n₀ = ${s.n} (arms locked)` : `Inspecting seed n = ${s.n}`;
+        const deg = normalizeDeg((s.theta * 180) / Math.PI);
+        els.inspData.innerHTML = `
+          <span><b>n</b> ${s.n}</span>
+          <span><b>r/c</b> ${s.r.toFixed(3)}</span>
+          <span><b>θ</b> ${deg.toFixed(1)}°</span>
+          <span><b>(x,y)</b> (${s.x.toFixed(1)}, ${s.y.toFixed(1)})</span>
+          <span><b>mod ${state.q1}</b> ${s.n % state.q1}</span>
+          <span><b>mod ${state.q2}</b> ${s.n % state.q2}</span>
+          <span><b>NN |Δn|</b> ${s.dn1}${s.dn2 ? ', ' + s.dn2 : ''}</span>
+        `;
+      }
+
+      function updateAll() {
+        cfData = computeCF(state.alpha / 360);
+        recomputeSeeds();
+        updateUI();
+        drawMainCanvas();
+        drawDistChart();
+        drawSweepChart();
+      }
+
+      function setPreset(key) {
+        const p = PRESETS[key];
+        if (!p) return;
+        state.activePreset = key;
+        state.anchorAlpha = p.alpha;
+        state.alpha = p.alpha;
+        state.detune = 0;
+        state.q1 = p.q1; state.q2 = p.q2; state.q3 = p.q3;
+        els.inputQ1.value = p.q1;
+        els.inputQ2.value = p.q2;
+        els.inputQ3.value = p.q3;
+        document.querySelectorAll('.preset-btn').forEach(b => b.classList.toggle('active', b.dataset.preset === key));
+        updateAll();
+      }
+
+      // Wire Tabs
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+          document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+          if (btn.dataset.tab === 'diagnostics') {
+            requestAnimationFrame(() => { drawDistChart(); drawSweepChart(); });
+          }
+        });
+      });
+
+      // Wire Presets
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => setPreset(btn.dataset.preset));
+      });
+
+      // Wire Angle Controls
+      els.sliderAlpha.addEventListener('input', e => {
+        state.alpha = parseFloat(e.target.value);
+        state.anchorAlpha = state.alpha;
+        state.detune = 0;
+        updateAll();
+      });
+
+      els.sliderDetune.addEventListener('input', e => {
+        state.detune = parseFloat(e.target.value);
+        state.alpha = Math.max(0, Math.min(360, state.anchorAlpha + state.detune));
+        updateAll();
+      });
+
+      document.getElementById('btn-detune-zero').addEventListener('click', () => {
+        state.detune = 0;
+        state.alpha = state.anchorAlpha;
+        updateAll();
+      });
+
+      els.inputAlpha.addEventListener('change', e => {
+        const val = parseFloat(e.target.value);
+        if (isFinite(val)) {
+          state.alpha = Math.max(0, Math.min(360, val));
+          state.anchorAlpha = state.alpha;
+          state.detune = 0;
+          updateAll();
+        }
+      });
+
+      // Wire N & Geometry
+      els.sliderN.addEventListener('input', e => {
+        state.N = parseInt(e.target.value, 10);
+        updateAll();
+      });
+
+      document.querySelectorAll('.quick-n button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.N = parseInt(btn.dataset.n, 10);
+          updateAll();
+        });
+      });
+
+      els.btnChirCW.addEventListener('click', () => {
+        state.chirality = -1;
+        els.btnChirCW.classList.add('active');
+        els.btnChirCCW.classList.remove('active');
+        updateAll();
+      });
+
+      els.btnChirCCW.addEventListener('click', () => {
+        state.chirality = 1;
+        els.btnChirCCW.classList.add('active');
+        els.btnChirCW.classList.remove('active');
+        updateAll();
+      });
+
+      els.selectRadiusMode.addEventListener('change', e => {
+        state.radiusMode = e.target.value;
+        drawMainCanvas();
+      });
+
+      // Wire Arms
+      const syncArmInputs = () => {
+        state.q1 = Math.max(1, parseInt(els.inputQ1.value, 10) || 1);
+        state.q2 = Math.max(1, parseInt(els.inputQ2.value, 10) || 1);
+        state.q3 = Math.max(1, parseInt(els.inputQ3.value, 10) || 1);
+        updateUI();
+        drawMainCanvas();
+      };
+      els.inputQ1.addEventListener('change', syncArmInputs);
+      els.inputQ2.addEventListener('change', syncArmInputs);
+      els.inputQ3.addEventListener('change', syncArmInputs);
+
+      const bindToggle = (btn, prop) => {
+        btn.addEventListener('click', () => {
+          state[prop] = !state[prop];
+          btn.classList.toggle('active', state[prop]);
+          updateUI();
+          drawMainCanvas();
+        });
+      };
+      bindToggle(els.btnAVis, 'showA');
+      bindToggle(els.btnAAll, 'allA');
+      bindToggle(els.btnALine, 'lineA');
+      bindToggle(els.btnBVis, 'showB');
+      bindToggle(els.btnBAll, 'allB');
+      bindToggle(els.btnBLine, 'lineB');
+      bindToggle(els.btnCVis, 'showC');
+      bindToggle(els.btnCAll, 'allC');
+      bindToggle(els.btnCLine, 'lineC');
+
+      document.getElementById('btn-auto-q').addEventListener('click', () => {
+        const qs = cfData.convergents.map(c => c.q).filter(q => q >= 3);
+        if (qs.length >= 3) {
+          state.q2 = qs[qs.length - 3];
+          state.q1 = qs[qs.length - 2];
+          state.q3 = qs[qs.length - 1];
+          els.inputQ1.value = state.q1;
+          els.inputQ2.value = state.q2;
+          els.inputQ3.value = state.q3;
+          updateAll();
+        }
+      });
+
+      // Overlays
+      els.chkRings.addEventListener('change', e => { state.showRings = e.target.checked; drawMainCanvas(); });
+      els.chkLattice.addEventListener('change', e => { state.showLattice = e.target.checked; drawMainCanvas(); });
+      els.chkLabels.addEventListener('change', e => { state.showLabels = e.target.checked; drawMainCanvas(); });
+      els.chkConnectAll.addEventListener('change', e => { state.connectAll = e.target.checked; drawMainCanvas(); });
+      els.selectColorMode.addEventListener('change', e => { state.colorMode = e.target.value; drawMainCanvas(); });
+
+      // Growth Animator
+      let animTargetN = 640;
+      function stopAnim() {
+        state.animating = false;
+        els.btnAnimPlay.textContent = 'Play';
+        if (state.animFrameId) cancelAnimationFrame(state.animFrameId);
+      }
+
+      function animTick() {
+        if (!state.animating) return;
+        state.N = Math.min(animTargetN, state.N + Math.max(1, Math.round(state.animSpeed * 0.4)));
+        recomputeSeeds();
+        updateUI();
+        drawMainCanvas();
+        if (state.N >= animTargetN) {
+          stopAnim();
+          return;
+        }
+        state.animFrameId = requestAnimationFrame(animTick);
+      }
+
+      els.btnAnimPlay.addEventListener('click', () => {
+        if (state.animating) { stopAnim(); return; }
+        animTargetN = Math.max(state.N, 640);
+        if (state.N >= animTargetN) state.N = 10;
+        state.animating = true;
+        els.btnAnimPlay.textContent = 'Pause';
+        animTick();
+      });
+
+      document.getElementById('btn-anim-step').addEventListener('click', () => {
+        stopAnim();
+        state.N = Math.min(4000, state.N + 10);
+        updateAll();
+      });
+
+      document.getElementById('btn-anim-reset').addEventListener('click', () => {
+        stopAnim();
+        state.N = 10;
+        updateAll();
+      });
+
+      els.sliderAnimSpeed.addEventListener('input', e => {
+        state.animSpeed = parseInt(e.target.value, 10);
+        els.lblAnimSpeed.textContent = 'Speed: ' + state.animSpeed + '×';
+      });
+
+      // Quick Actions & Rigor Note Buttons
+      document.getElementById('btn-quick-diagram').addEventListener('click', () => {
+        state.N = 640;
+        state.chirality = -1;
+        els.btnChirCW.classList.add('active');
+        els.btnChirCCW.classList.remove('active');
+        state.showA = true; els.btnAVis.classList.add('active');
+        state.showB = true; els.btnBVis.classList.add('active');
+        state.showC = false; els.btnCVis.classList.remove('active');
+        state.showLattice = false; els.chkLattice.checked = false;
+        state.showRings = false; els.chkRings.checked = false;
+        state.pinnedSeed = null;
+        state.zoom = 1; state.panX = 0; state.panY = 0;
+        setPreset('golden');
+      });
+
+      document.getElementById('btn-quick-lattice').addEventListener('click', () => {
+        const next = !(state.showLattice && state.showRings);
+        state.showLattice = next;
+        state.showRings = next;
+        els.chkLattice.checked = next;
+        els.chkRings.checked = next;
+        drawMainCanvas();
+      });
+
+      const resetView = () => {
+        state.zoom = 1; state.panX = 0; state.panY = 0;
+        state.pinnedSeed = null;
+        updateUI();
+        drawMainCanvas();
+      };
+      document.getElementById('btn-quick-reset').addEventListener('click', resetView);
+      document.getElementById('btn-zoom-reset').addEventListener('click', resetView);
+      els.btnUnpin.addEventListener('click', () => { state.pinnedSeed = null; updateInspector(); drawMainCanvas(); });
+
+      document.getElementById('btn-note-rational').addEventListener('click', () => {
+        state.N = 3000;
+        setPreset('diagram');
+      });
+
+      document.getElementById('btn-note-rim').addEventListener('click', () => {
+        state.N = 640;
+        state.showLattice = true; els.chkLattice.checked = true;
+        state.showRings = true; els.chkRings.checked = true;
+        setPreset('golden');
+      });
+
+      document.getElementById('btn-sweep-golden').addEventListener('click', () => {
+        state.sweepCenter = 137.5;
+        computeSweepData(137.5);
+        drawSweepChart();
+      });
+
+      // Sweep Chart Click to Set Angle
+      els.chartSweep.addEventListener('click', e => {
+        if (!state.sweepData) return;
+        const rect = els.chartSweep.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const padL = 34, padR = 12;
+        const pw = rect.width - padL - padR;
+        const frac = Math.max(0, Math.min(1, (x - padL) / pw));
+        state.alpha = state.sweepData.minA + frac * (state.sweepData.maxA - state.sweepData.minA);
+        state.anchorAlpha = state.alpha;
+        state.detune = 0;
+        updateAll();
+      });
+
+      // Zoom Buttons
+      document.getElementById('btn-zoom-in').addEventListener('click', () => {
+        state.zoom = Math.min(12, state.zoom * 1.25);
+        updateUI(); drawMainCanvas();
+      });
+      document.getElementById('btn-zoom-out').addEventListener('click', () => {
+        state.zoom = Math.max(0.35, state.zoom / 1.25);
+        updateUI(); drawMainCanvas();
+      });
+
+      // Pan, Zoom & Seed Picking on Main Canvas
+      let isDragging = false, dragMoved = false, lastX = 0, lastY = 0;
+
+      els.mainCanvas.addEventListener('wheel', e => {
+        e.preventDefault();
+        const rect = els.mainCanvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left;
+        const my = e.clientY - rect.top;
+        const before = screenToWorld(mx, my, rect.width, rect.height);
+        const factor = e.deltaY < 0 ? 1.12 : 1 / 1.12;
+        state.zoom = Math.max(0.35, Math.min(12, state.zoom * factor));
+        const after = worldToScreen(before.wx, before.wy, rect.width, rect.height);
+        state.panX += mx - after.sx;
+        state.panY += my - after.sy;
+        updateUI();
+        drawMainCanvas();
+      }, { passive: false });
+
+      els.mainCanvas.addEventListener('mousedown', e => {
+        isDragging = true; dragMoved = false;
+        lastX = e.clientX; lastY = e.clientY;
+        els.mainCanvas.classList.add('grabbing');
+      });
+
+      window.addEventListener('mousemove', e => {
+        const rect = els.mainCanvas.getBoundingClientRect();
+        if (isDragging) {
+          const dx = e.clientX - lastX;
+          const dy = e.clientY - lastY;
+          if (Math.abs(dx) > 2 || Math.abs(dy) > 2) dragMoved = true;
+          state.panX += dx;
+          state.panY += dy;
+          lastX = e.clientX; lastY = e.clientY;
+          drawMainCanvas();
+          return;
+        }
+        // Hover seed detection
+        const mx = e.clientX - rect.left;
+        const my = e.clientY - rect.top;
+        if (mx >= 0 && mx <= rect.width && my >= 0 && my <= rect.height) {
+          const { wx, wy } = screenToWorld(mx, my, rect.width, rect.height);
+          let best = null, bestD2 = 1.6 * 1.6;
+          for (let i = 0; i < seeds.length; i++) {
+            const dx = seeds[i].x - wx;
+            const dy = seeds[i].y - wy;
+            const d2 = dx * dx + dy * dy;
+            if (d2 < bestD2) { bestD2 = d2; best = i; }
+          }
+          if (best !== state.hoveredSeed) {
+            state.hoveredSeed = best;
+            updateInspector();
+            drawMainCanvas();
+          }
+        }
+      });
+
+      window.addEventListener('mouseup', e => {
+        if (!isDragging) return;
+        isDragging = false;
+        els.mainCanvas.classList.remove('grabbing');
+        if (!dragMoved && state.hoveredSeed !== null) {
+          if (e.shiftKey) state.pinnedSeed = null;
+          else state.pinnedSeed = state.hoveredSeed;
+          updateInspector();
+          drawMainCanvas();
+        }
+      });
+
+      // ResizeObserver for crisp responsive canvases
+      const ro = new ResizeObserver(() => {
+        drawMainCanvas();
+        drawDistChart();
+        drawSweepChart();
+      });
+      ro.observe(els.viewportWrap);
+      ro.observe(els.chartDist);
+      ro.observe(els.chartSweep);
+
+      // Initialize
+      updateAll();
+    })();
+  </script>
+</body>
+</html>

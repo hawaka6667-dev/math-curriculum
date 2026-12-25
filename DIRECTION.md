@@ -31,3 +31,4 @@ The owner's intent for how this project grows and is maintained. Read before cha
 Planned, but do not start until the owner asks.
 
 - A scheduled task that periodically pulls and updates the materials.
+- Upgrading static artifact diagrams (`img` / SVG) to dynamic/interactive diagrams when static figures are not expressive enough.

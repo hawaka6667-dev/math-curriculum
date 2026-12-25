@@ -391,7 +391,7 @@ window.GAP_GRAPH_DATA = {
       ],
       "requires_any": [],
       "reinforces": [],
-      "gap_ref": "Group",
+      "gap_ref": "Inverse Element",
       "evidence_ref": "training/daily/2026-12-20.md#Set2-2"
     },
     {
@@ -653,7 +653,7 @@ window.GAP_GRAPH_DATA = {
       "field": "Geometry",
       "tier": "core",
       "depth": "reading",
-      "status": "horizon",
+      "status": "improving",
       "requires_all": [
         "plane_geom"
       ],
@@ -662,7 +662,8 @@ window.GAP_GRAPH_DATA = {
         "manifolds_riemann",
         "general_relativity"
       ],
-      "pitfall": "Popular: 'Euclid's 5th postulate is false'. Standard: it is independent of the other four axioms; spherical (K>0), Euclidean (K=0), and hyperbolic (K<0) geometries are all consistent."
+      "pitfall": "Popular: 'Euclid's 5th postulate is false'. Standard: it is independent of the other four axioms; spherical (K>0), Euclidean (K=0), and hyperbolic (K<0) geometries are all consistent.",
+      "gap_ref": "Non-Euclidean Geometry"
     },
     {
       "id": "theorema_egregium",
@@ -760,7 +761,7 @@ window.GAP_GRAPH_DATA = {
       "field": "Quantum Computing / Linear Algebra",
       "tier": "bridge",
       "depth": "reading",
-      "status": "horizon",
+      "status": "improving",
       "requires_all": [
         "vec_dot_mat",
         "de_moivre_complex",
@@ -771,7 +772,8 @@ window.GAP_GRAPH_DATA = {
       "reinforces": [
         "hilbert_functional"
       ],
-      "pitfall": "Popular: 'a qubit is 0 and 1 at the same time' or 'a conscious observer collapses the state'. Standard: a state is a unit vector in C^2; measurement gives outcome i with probability |alpha_i|^2 (Born rule)."
+      "pitfall": "Popular: 'a qubit is 0 and 1 at the same time' or 'a conscious observer collapses the state'. Standard: a state is a unit vector in C^2; measurement gives outcome i with probability |alpha_i|^2 (Born rule).",
+      "gap_ref": "Quantum Linear Algebra"
     },
     {
       "id": "maxwell_em",
@@ -1409,7 +1411,7 @@ window.GAP_GRAPH_DATA = {
       "field": "Differential Equations / Calculus",
       "tier": "intermediate",
       "depth": "reading",
-      "status": "horizon",
+      "status": "active_gap",
       "requires_all": [
         "calc_integration",
         "ode_uniqueness"
@@ -1417,7 +1419,8 @@ window.GAP_GRAPH_DATA = {
       "requires_any": [],
       "reinforces": [
         "brachistochrone_variations"
-      ]
+      ],
+      "gap_ref": "Inverse Tangent Problems"
     },
     {
       "id": "laplace_heat_bvp",
@@ -1425,7 +1428,7 @@ window.GAP_GRAPH_DATA = {
       "field": "Differential Equations",
       "tier": "intermediate",
       "depth": "reading",
-      "status": "horizon",
+      "status": "active_gap",
       "requires_all": [
         "pde_core",
         "multivar_calc"
@@ -1433,7 +1436,8 @@ window.GAP_GRAPH_DATA = {
       "requires_any": [],
       "reinforces": [
         "fourier_analysis"
-      ]
+      ],
+      "gap_ref": "Heat & Laplace Equations"
     },
     {
       "id": "separation_of_variables",
@@ -1472,7 +1476,7 @@ window.GAP_GRAPH_DATA = {
       "field": "Transcendental Number Theory",
       "tier": "bridge",
       "depth": "reading",
-      "status": "horizon",
+      "status": "active_gap",
       "requires_all": [
         "calc_power_rule"
       ],
@@ -1480,7 +1484,8 @@ window.GAP_GRAPH_DATA = {
       "reinforces": [
         "greek03_squaring_circle",
         "schanuel_conjecture"
-      ]
+      ],
+      "gap_ref": "Lindemann–Weierstrass Theorem"
     },
     {
       "id": "open_irrationality_constants",
@@ -1519,14 +1524,15 @@ window.GAP_GRAPH_DATA = {
       "field": "Riemannian / Hyperbolic Geometry",
       "tier": "frontier",
       "depth": "reading",
-      "status": "horizon",
+      "status": "active_gap",
       "requires_all": [
         "manifolds_riemann"
       ],
       "requires_any": [],
       "reinforces": [
         "non_euclidean_geom"
-      ]
+      ],
+      "gap_ref": "Injectivity Radius"
     },
     {
       "id": "five_color_theorem",
@@ -1534,7 +1540,7 @@ window.GAP_GRAPH_DATA = {
       "field": "Graph Theory / Combinatorics",
       "tier": "core",
       "depth": "proof",
-      "status": "horizon",
+      "status": "active_gap",
       "requires_all": [
         "graph_primitives",
         "euler_characteristic"
@@ -1542,7 +1548,8 @@ window.GAP_GRAPH_DATA = {
       "requires_any": [],
       "reinforces": [
         "four_color_theorem"
-      ]
+      ],
+      "gap_ref": "Five Color Theorem"
     },
     {
       "id": "calabi_yau_conjecture",
@@ -1550,7 +1557,7 @@ window.GAP_GRAPH_DATA = {
       "field": "Differential / Complex Geometry (PDE)",
       "tier": "frontier",
       "depth": "reading",
-      "status": "horizon",
+      "status": "active_gap",
       "requires_all": [
         "manifolds_riemann",
         "pde_core"
@@ -1559,7 +1566,8 @@ window.GAP_GRAPH_DATA = {
       "reinforces": [
         "algebraic_geom_cohomology",
         "general_relativity"
-      ]
+      ],
+      "gap_ref": "Calabi Conjecture / Yau"
     },
     {
       "id": "nesterov_acceleration",
@@ -1583,13 +1591,502 @@ window.GAP_GRAPH_DATA = {
       "field": "Finite Group Theory / Abstract Algebra",
       "tier": "frontier",
       "depth": "reading",
-      "status": "horizon",
+      "status": "active_gap",
       "requires_all": [
         "group_subgroup"
       ],
       "requires_any": [],
       "reinforces": [
         "lean4_mathlib"
+      ],
+      "gap_ref": "Classification of Finite Simple Groups"
+    },
+    {
+      "id": "right_triangle_altitude",
+      "label": "Right Triangle Altitude / Geometric Mean Theorem (h^2 = pq, a^2 = pc, b^2 = qc)",
+      "field": "Geometry",
+      "tier": "primitive",
+      "depth": "operational",
+      "status": "horizon",
+      "requires_all": [
+        "plane_geom"
+      ],
+      "requires_any": [],
+      "reinforces": [
+        "am_gm"
+      ]
+    },
+    {
+      "id": "three_valued_logic",
+      "label": "Three-Valued Logic (true / false / unknown; Kleene K3, SQL NULL)",
+      "field": "Mathematical Logic / Non-Classical Logic",
+      "tier": "foundation",
+      "depth": "reading",
+      "status": "horizon",
+      "requires_all": [
+        "quantifier_maps"
+      ],
+      "requires_any": [],
+      "reinforces": [
+        "paraconsistent_logic"
+      ]
+    },
+    {
+      "id": "finite_fields",
+      "label": "Finite Fields (Galois Fields F_p, F_q; Prime Modulus Arithmetic)",
+      "field": "Abstract Algebra / Number Theory",
+      "tier": "core",
+      "depth": "reading",
+      "status": "improving",
+      "requires_all": [
+        "mod_m_cycles",
+        "ring_axioms"
+      ],
+      "requires_any": [],
+      "reinforces": [
+        "mod_solve"
+      ],
+      "gap_ref": "Finite Fields"
+    },
+    {
+      "id": "p_adic_numbers",
+      "label": "p-adic Numbers (Q_p, Z_p; Ultrametric Norm |p^k u|_p = p^-k)",
+      "field": "Number Theory / Analysis",
+      "tier": "intermediate",
+      "depth": "reading",
+      "status": "horizon",
+      "requires_all": [
+        "mod_m_cycles",
+        "metric_compactness"
+      ],
+      "requires_any": [],
+      "reinforces": [
+        "ring_axioms"
+      ]
+    },
+    {
+      "id": "linear_logic",
+      "label": "Linear Logic (Propositions as Resources; No Free Copy/Discard)",
+      "field": "Mathematical Logic / Non-Classical Logic",
+      "tier": "intermediate",
+      "depth": "reading",
+      "status": "horizon",
+      "requires_all": [
+        "quantifier_maps"
+      ],
+      "requires_any": [],
+      "reinforces": [
+        "lean4_mathlib"
+      ]
+    },
+    {
+      "id": "quantum_logic",
+      "label": "Quantum Logic (Non-Distributive Lattice of Measurements)",
+      "field": "Mathematical Logic / Quantum Foundations",
+      "tier": "bridge",
+      "depth": "reading",
+      "status": "horizon",
+      "requires_all": [
+        "order_lattice_theory",
+        "hilbert_functional"
+      ],
+      "requires_any": [],
+      "reinforces": [
+        "quantum_dirac_unitary"
+      ]
+    },
+    {
+      "id": "non_well_founded_sets",
+      "label": "Non-Well-Founded Set Theory (AFA; Self-Containing Sets x = {x})",
+      "field": "Set Theory / Foundations",
+      "tier": "bridge",
+      "depth": "reading",
+      "status": "horizon",
+      "requires_all": [
+        "zfc_set_theory"
+      ],
+      "requires_any": [],
+      "reinforces": []
+    },
+    {
+      "id": "surreal_hyperreal",
+      "label": "Surreal & Hyperreal Numbers (Infinitesimals, Nonstandard Analysis)",
+      "field": "Real Analysis / Foundations",
+      "tier": "intermediate",
+      "depth": "reading",
+      "status": "horizon",
+      "requires_all": [
+        "zfc_set_theory",
+        "calc_power_rule"
+      ],
+      "requires_any": [],
+      "reinforces": []
+    },
+    {
+      "id": "smooth_infinitesimal_analysis",
+      "label": "Smooth Infinitesimal Analysis (Nilsquare ε^2 = 0, Intuitionistic Logic)",
+      "field": "Differential Geometry / Logic",
+      "tier": "bridge",
+      "depth": "reading",
+      "status": "horizon",
+      "requires_all": [
+        "category_theory",
+        "calc_power_rule"
+      ],
+      "requires_any": [],
+      "reinforces": [
+        "three_valued_logic"
+      ]
+    },
+    {
+      "id": "tropical_arithmetic",
+      "label": "Tropical Arithmetic / Semiring (min-plus, Shortest-Path Matrix Product)",
+      "field": "Algebra / Combinatorics",
+      "tier": "foundation",
+      "depth": "operational",
+      "status": "horizon",
+      "requires_all": [
+        "vec_dot_mat"
+      ],
+      "requires_any": [],
+      "reinforces": [
+        "ring_axioms"
+      ]
+    },
+    {
+      "id": "octonions",
+      "label": "Octonions (O; 8D Non-Associative Normed Division Algebra)",
+      "field": "Abstract Algebra",
+      "tier": "intermediate",
+      "depth": "reading",
+      "status": "horizon",
+      "requires_all": [
+        "de_moivre_complex",
+        "ring_axioms"
+      ],
+      "requires_any": [],
+      "reinforces": [
+        "lie_algebra"
+      ]
+    },
+    {
+      "id": "homotopy_type_theory",
+      "label": "Homotopy Type Theory (HoTT; Equality as Paths, Univalence)",
+      "field": "Foundations / Formalization",
+      "tier": "frontier",
+      "depth": "reading",
+      "status": "active_gap",
+      "requires_all": [
+        "category_theory",
+        "topological_space"
+      ],
+      "requires_any": [],
+      "reinforces": [
+        "lean4_mathlib"
+      ],
+      "gap_ref": "Homotopy Type Theory"
+    },
+    {
+      "id": "cellular_automata",
+      "label": "Cellular Automata (Conway's Game of Life, Local Rules & Turing Completeness)",
+      "field": "Computability / Complexity",
+      "tier": "foundation",
+      "depth": "reading",
+      "status": "improving",
+      "requires_all": [
+        "quantifier_maps"
+      ],
+      "requires_any": [],
+      "reinforces": [
+        "diagonalization"
+      ],
+      "gap_ref": "Cellular Automata"
+    },
+    {
+      "id": "trig_identities",
+      "label": "Trigonometry & Identities (Unit Circle, sin/cos, Half-Angle, Manipulation)",
+      "field": "Trigonometry / Geometry",
+      "tier": "primitive",
+      "depth": "operational",
+      "status": "active_gap",
+      "requires_all": [
+        "plane_geom"
+      ],
+      "requires_any": [],
+      "reinforces": [
+        "de_moivre_complex",
+        "fourier_analysis",
+        "brachistochrone_variations"
+      ],
+      "gap_ref": "Trigonometry & Identities",
+      "evidence_ref": "training/daily/2026-12-22.md#Brachistochrone-Image"
+    },
+    {
+      "id": "snell_fermat_optics",
+      "label": "Snell's Law, Fermat's Principle & Energy Conservation (v = sqrt(2gy))",
+      "field": "Mathematical Physics / Optics",
+      "tier": "foundation",
+      "depth": "reading",
+      "status": "active_gap",
+      "requires_all": [
+        "trig_identities",
+        "calc_power_rule"
+      ],
+      "requires_any": [],
+      "reinforces": [
+        "brachistochrone_variations"
+      ],
+      "gap_ref": "Snell's Law & Energy Conservation",
+      "evidence_ref": "training/daily/2026-12-22.md#Brachistochrone-Image"
+    },
+    {
+      "id": "van_heuraet_rectification",
+      "label": "van Heuraet Rectification & Arc Length Integral (1659; Semicubical Parabola y^2 = x^3)",
+      "field": "Calculus / History of Analysis",
+      "tier": "intermediate",
+      "depth": "reading",
+      "status": "horizon",
+      "requires_all": [
+        "calc_power_rule"
+      ],
+      "requires_any": [],
+      "reinforces": [
+        "inverse_tangent_problems"
+      ]
+    },
+    {
+      "id": "tarski_elementary_geometry",
+      "label": "Tarski's Elementary Geometry (1948/1959; First-Order, Complete & Decidable)",
+      "field": "Mathematical Logic / Geometry",
+      "tier": "bridge",
+      "depth": "reading",
+      "status": "horizon",
+      "requires_all": [
+        "plane_geom",
+        "quantifier_maps"
+      ],
+      "requires_any": [],
+      "reinforces": [
+        "hp10_diophantine_decidability",
+        "non_euclidean_geom"
+      ]
+    },
+    {
+      "id": "hamiltonian_cycle_knuth_2026",
+      "label": "Hamiltonian Cycle Decomposition & Knuth's Cycles (2026, Z_m^3 Torus)",
+      "field": "Graph Theory / Combinatorics",
+      "tier": "intermediate",
+      "depth": "reading",
+      "status": "horizon",
+      "requires_all": [
+        "graph_primitives",
+        "mod_m_cycles"
+      ],
+      "requires_any": [],
+      "reinforces": [
+        "konigsberg_eulerian"
+      ]
+    },
+    {
+      "id": "hilbert6_boltzmann_navier_stokes",
+      "label": "Hilbert's 6th Problem: Newton -> Boltzmann -> Navier-Stokes (1900 / Lanford 1975 / Deng-Hani-Ma 2025, 2026 Fields)",
+      "field": "Mathematical Physics / PDE / Probability",
+      "tier": "frontier",
+      "depth": "reading",
+      "status": "horizon",
+      "requires_all": [
+        "ode_uniqueness",
+        "pde_core",
+        "sigma_algebra_prob"
+      ],
+      "requires_any": [],
+      "reinforces": [
+        "laplace_heat_bvp"
+      ]
+    },
+    {
+      "id": "green_tao_theorem",
+      "label": "Green-Tao Theorem (2004; Arbitrarily Long Arithmetic Progressions in Primes)",
+      "field": "Additive Combinatorics / Number Theory",
+      "tier": "frontier",
+      "depth": "reading",
+      "status": "horizon",
+      "requires_all": [
+        "analytic_number_theory",
+        "mod_m_cycles"
+      ],
+      "requires_any": [],
+      "reinforces": [
+        "hp08_prime_number_problems"
+      ]
+    },
+    {
+      "id": "ricci_flow",
+      "label": "Ricci Flow (Hamilton 1982 / Perelman 2002-2003; Poincare Conjecture)",
+      "field": "Differential Geometry / PDE",
+      "tier": "frontier",
+      "depth": "reading",
+      "status": "horizon",
+      "requires_all": [
+        "manifolds_riemann",
+        "pde_core"
+      ],
+      "requires_any": [],
+      "reinforces": [
+        "laplace_heat_bvp",
+        "calabi_yau_conjecture"
+      ]
+    },
+    {
+      "id": "modularity_flt_wiles",
+      "label": "Modularity Theorem & FLT Proof (Frey 1984 / Ribet 1986 / Wiles & Taylor-Wiles 1995)",
+      "field": "Arithmetic Geometry / Number Theory",
+      "tier": "frontier",
+      "depth": "reading",
+      "status": "horizon",
+      "requires_all": [
+        "group_subgroup",
+        "mod_m_cycles"
+      ],
+      "requires_any": [],
+      "reinforces": [
+        "non_euclidean_geom",
+        "analytic_number_theory"
+      ]
+    },
+    {
+      "id": "kakeya_conjecture",
+      "label": "Kakeya Set Conjecture (Besicovitch Sets, Hausdorff Dimension, 1917/2025 R^3)",
+      "field": "Harmonic Analysis / Geometric Measure Theory",
+      "tier": "graduate",
+      "depth": "reading",
+      "status": "horizon",
+      "requires_all": [
+        "metric_compactness",
+        "sigma_algebra_prob"
+      ],
+      "requires_any": [],
+      "reinforces": [
+        "fourier_analysis"
+      ],
+      "pitfall": "Popular: 'a needle can be turned around in almost zero area, so the problem is trivial or false'. Standard: Besicovitch sets (a unit segment in every direction) can have Lebesgue measure zero; the conjecture says they still have Hausdorff dimension n in R^n. Known for n=2 (Davies, 1971) and n=3 (Wang-Zahl, 2025); open for n>=4."
+    },
+    {
+      "id": "spec_z_schemes",
+      "label": "Schemes & Spec(Z) (Grothendieck 1960; Integers as Functions on Primes)",
+      "field": "Algebraic Geometry / Number Theory",
+      "tier": "frontier",
+      "depth": "reading",
+      "status": "horizon",
+      "requires_all": [
+        "commutative_ring_ideals",
+        "ring_axioms"
+      ],
+      "requires_any": [],
+      "reinforces": [
+        "algebraic_geom_cohomology"
+      ]
+    },
+    {
+      "id": "ramanujan_tau_deligne",
+      "label": "Ramanujan Tau Function, Modular Discriminant Δ(q) & Deligne Theorem (1916 / 1974)",
+      "field": "Modular Forms / Number Theory",
+      "tier": "frontier",
+      "depth": "reading",
+      "status": "horizon",
+      "requires_all": [
+        "mod_m_cycles",
+        "analytic_number_theory"
+      ],
+      "requires_any": [],
+      "reinforces": [
+        "modularity_flt_wiles",
+        "spec_z_schemes"
+      ]
+    },
+    {
+      "id": "noether_theorem",
+      "label": "Noether's Theorem (1918; Continuous Symmetries <=> Conservation Laws)",
+      "field": "Mathematical Physics / Calculus of Variations",
+      "tier": "graduate",
+      "depth": "reading",
+      "status": "horizon",
+      "requires_all": [
+        "lie_algebra",
+        "calc_power_rule"
+      ],
+      "requires_any": [],
+      "reinforces": [
+        "brachistochrone_variations",
+        "newton_kepler"
+      ]
+    },
+    {
+      "id": "minkowski_spacetime",
+      "label": "Minkowski Spacetime & Light Cone (1908; s^2 = c^2t^2 - x^2 - y^2 - z^2)",
+      "field": "Mathematical Physics / Geometry",
+      "tier": "intermediate",
+      "depth": "reading",
+      "status": "horizon",
+      "requires_all": [
+        "vec_dot_mat",
+        "plane_geom"
+      ],
+      "requires_any": [],
+      "reinforces": [
+        "general_relativity",
+        "noether_theorem"
+      ]
+    },
+    {
+      "id": "weierstrass_function",
+      "label": "Weierstrass Function (1872; Everywhere Continuous, Nowhere Differentiable)",
+      "field": "Real Analysis",
+      "tier": "intermediate",
+      "depth": "reading",
+      "status": "horizon",
+      "requires_all": [
+        "calc_power_rule",
+        "trig_identities"
+      ],
+      "requires_any": [],
+      "reinforces": [
+        "fractal_geometry",
+        "fourier_analysis"
+      ]
+    },
+    {
+      "id": "cauchy_residue_theorem",
+      "label": "Cauchy's Residue Theorem & Complex Contour Integration (1826)",
+      "field": "Complex Analysis",
+      "tier": "bridge",
+      "depth": "reading",
+      "status": "horizon",
+      "requires_all": [
+        "de_moivre_complex",
+        "calc_power_rule"
+      ],
+      "requires_any": [],
+      "reinforces": [
+        "analytic_number_theory",
+        "fourier_analysis"
+      ]
+    },
+    {
+      "id": "wave_equation_dalembert",
+      "label": "Wave Equation & d'Alembert's Formula (1747; u(x,t) = f(x-ct) + g(x+ct))",
+      "field": "Differential Equations / Mathematical Physics",
+      "tier": "intermediate",
+      "depth": "reading",
+      "status": "horizon",
+      "requires_all": [
+        "pde_core",
+        "calc_power_rule"
+      ],
+      "requires_any": [],
+      "reinforces": [
+        "laplace_heat_bvp",
+        "fourier_analysis"
       ]
     }
   ],

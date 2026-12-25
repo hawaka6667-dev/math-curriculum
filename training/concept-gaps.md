@@ -284,6 +284,76 @@ Record only persistent, evidence-based gaps.
 - **Repair:** Highlight the universal-vs-existential refutation pattern independent of ring theory details.
 - **Next check:** Later Invariant Theory / Logic rotation.
 
+### **<span style="color: #81C784;">Trigonometry & Identities</span>** *(unit circle, half-angle, algebraic manipulation)*
+
+- **Evidence:** On Session 8 Brachistochrone image upload (2026-12-22), explicitly reported insufficient exposure/manipulation with trigonometric identities (`鬼畜的三角函数见过的捏过的也太少`); previously also noted rusty unit-circle values on De Moivre's Theorem (2026-12-20).
+- **Diagnosis:** Missing fluent recall and algebraic manipulation of unit-circle values, $\sin^2\theta + \cos^2\theta = 1$, and half-angle identity $1 - \cos\varphi = 2\sin^2(\varphi/2)$.
+- **Repair:** One-screen identity sheet anchored on the unit circle + small hand substitutions (no calculator).
+- **Next check:** Later Trigonometry / Geometry rotation.
+
+### **<span style="color: #64B5F6;">Snell's Law & Energy Conservation</span>** *(Fermat's Principle, $v = \sqrt{2gy}$)*
+
+- **Evidence:** On Session 8 Brachistochrone image upload (2026-12-22), reported not knowing any of the 3 derivation steps (`我3个都不会`).
+- **Diagnosis:** Unfamiliar with optical refraction ($\frac{\sin\theta}{v} = \text{const}$ with $\theta$ from the normal) and gravitational energy conservation ($\frac{1}{2}mv^2 = mgy \implies v = \sqrt{2gy}$).
+- **Repair:** Contrast straight path vs. bent ray through two speed layers, then derive $v = \sqrt{2gy}$ from kinetic/potential energy equality.
+- **Next check:** Later Mathematical Physics / Calculus of Variations rotation.
+
+### **<span style="color: #CE93D8;">Lindemann–Weierstrass Theorem</span>** *(1882 / 1885)*
+
+- **Evidence:** Reported `clueless` (`gap pass`) on Session 9 Item 1 (`lindemann_weierstrass` `[read]` probe, 2026-12-23).
+- **Diagnosis:** First exposure to linear independence over $\overline{\mathbb{Q}}$ and proving transcendence of $\pi$ via contradiction with $e^{i\pi} = -1$.
+- **Repair:** Show the corollary ($e^\alpha$ transcendental for nonzero algebraic $\alpha$), $\alpha = 0$ counterexample ($e^0 = 1$), and the 2-line proof for $\pi$.
+- **Next check:** Later Transcendental Number Theory rotation.
+
+### **<span style="color: #CE93D8;">Calabi Conjecture / Yau's Theorem</span>** *(1954 / 1977)*
+
+- **Evidence:** Reported `clueless` (`gap pass`) on Session 9 Item 4 (`calabi_yau_conjecture` `[read]` probe, 2026-12-23).
+- **Diagnosis:** First exposure to Kähler geometry terminology (`compact`, `Kähler class`, `Ricci form`, `c_1(M)`); blocked by missing prerequisites `manifolds_riemann` and `pde_core`.
+- **Repair:** Read-only keyword extraction (existence + uniqueness, $R = 0$ when $c_1(M) = 0$, `compact` excludes $\mathbb{C}^n$) without needing PDE details.
+- **Next check:** Later Differential / Complex Geometry rotation (after `manifolds_riemann` and `pde_core`).
+
+### **<span style="color: #CE93D8;">Classification of Finite Simple Groups (CFSG)</span>** *(1983 / 2004)*
+
+- **Evidence:** Reported `clueless` (`gap pass`) on Session 9 Set 2 Item 2 (`cfsg_finite_simple_groups` `[read]` probe, 2026-12-23).
+- **Diagnosis:** First exposure to finite simple groups; blocked by `group_subgroup` prerequisite (`normal subgroup`).
+- **Repair:** Read-only contrast: `simple` = no nontrivial proper normal subgroup (like prime "atoms"), and $C_4$ fails because $4$ is not prime ($2\mathbb{Z}/4\mathbb{Z}$ is a normal subgroup).
+- **Next check:** Later Abstract Algebra rotation (after `group_subgroup`).
+
+### **<span style="color: #CE93D8;">Five Color Theorem</span>** *(1890, Heawood)*
+
+- **Evidence:** Reported terminology overload (`看不懂术语所以语义崩溃`, `gap pass`) on Session 9 Set 2 Item 4 (`five_color_theorem` `[audit]` probe, 2026-12-23).
+- **Diagnosis:** Blocked by vocabulary (`simple loopless planar graph`, `deg(v)`, `induction`, `proper k-coloring`) rather than the Kempe-chain argument itself.
+- **Repair:** Translate each word into plain visual meaning first (no crossings, no self-loops, adjacent dots get different colors), then show why recoloring $v_1$ to color $3$ might clash with a neighbor of $v_1$ already colored $3$.
+- **Next check:** Later Graph Theory rotation (after `graph_primitives` and `euler_characteristic`).
+
+### **<span style="color: #64B5F6;">Homotopy Type Theory (HoTT)</span>** *(2000s, Voevodsky et al.)*
+
+- **Evidence:** `clueless` (`gap pass`) on Session 9 Set 3 Item 1 (`homotopy_type_theory` `[read]` probe, 2026-12-23).
+- **Diagnosis:** First exposure to type-as-space interpretation and Voevodsky's Univalence Axiom.
+- **Repair:** Read-only extraction: proof of $a = b$ ↔ **path** from $a$ to $b$; Univalence says $A \simeq B \implies A = B$.
+- **Next check:** Later Foundations / Formalization rotation.
+
+### **<span style="color: #64B5F6;">Injectivity Radius</span>** ($\operatorname{inj}$)
+
+- **Evidence:** `clueless` (`gap pass`) on Session 9 Set 3 Item 2 (`injectivity_radius` `[read]` probe, 2026-12-23).
+- **Diagnosis:** First exposure to geodesic collision scale on manifolds ($\mathbb{R}^2$ vs. $S^2$).
+- **Repair:** Contrast flat plane rays (never re-collide, $\operatorname{inj} = \infty$) vs. Earth meridians from North Pole meeting at South Pole ($\operatorname{inj} = \pi$ on unit sphere).
+- **Next check:** Later Riemannian Geometry rotation.
+
+### **<span style="color: #64B5F6;">Inverse Tangent Problems</span>** *(1638, Debeaune / Descartes)*
+
+- **Evidence:** `clueless` (`gap pass`) on Session 9 Set 3 Item 3 (`inverse_tangent_problems` `[read]` probe, 2026-12-23).
+- **Diagnosis:** Missed connecting slope-to-curve recovery (`inverse`) with solving an ODE (e.g., $y' = 2x \implies y = x^2$).
+- **Repair:** Contrast $y = x^2 \to y' = 2x$ (forward / differentiate) vs. $y' = 2x \to y = x^2$ (inverse / ODE).
+- **Next check:** Later Differential Equations rotation.
+
+### **<span style="color: #CE93D8;">Heat & Laplace Equations</span>** *(1782 / 1822)*
+
+- **Evidence:** `clueless` (`gap pass`) on Session 9 Set 3 Item 4 (`laplace_heat_bvp` `[read]` probe, 2026-12-23).
+- **Diagnosis:** Unfamiliar with PDE time-derivative notation ($v_t = 0$ at steady state) linking Heat ($v_t = \alpha \nabla^2 v$) to Laplace ($\nabla^2 v = 0$).
+- **Repair:** Show setting $v_t = 0$ directly cancels the left side (and dividing by $\alpha > 0$ yields $\nabla^2 v = 0$).
+- **Next check:** Later PDE rotation.
+
 ## Improving
 
 ### **<span style="color: #CE93D8;">Gelfond–Schneider Theorem</span>** *(1934)*
@@ -369,6 +439,34 @@ Record only persistent, evidence-based gaps.
 - **Diagnosis:** Operator distinction (`×` vs `+`) unlocked; still needs one numerical evaluation + dependent-variable example (e.g., Hat-Check problem) to cement intuition.
 - **Repair:** Contrast long-run average interpretation + why linearity avoids full $2^n$ joint probability tables.
 - **Next check:** Later Probability rotation (evaluate $\mathbb{E}[X]$ numerically on a dependent indicator problem).
+
+### **<span style="color: #CE93D8;">Non-Euclidean Geometry</span>** *(1830s / 1854)*
+
+- **Evidence:** `jit` on Session 9 Item 2 (2026-12-23) — looked up the concept and flagged missing prerequisites (Gaussian curvature $K$, geodesics); requested more introductory non-Euclidean geometry problems.
+- **Diagnosis:** Needs concrete surface intuition ($K > 0$ sphere, $K = 0$ plane, $K < 0$ saddle) and triangle angle-sum comparisons before formal axioms.
+- **Repair:** Concrete Earth-globe triangle ($90^\circ + 90^\circ + 90^\circ = 270^\circ$) vs. plane ($180^\circ$) vs. saddle ($< 180^\circ$).
+- **Next check:** Introductory Non-Euclidean Geometry follow-up (user-requested).
+
+### **<span style="color: #64B5F6;">Quantum Linear Algebra</span>** (**Bra-Ket Notation** $|\psi\rangle$, **<span style="color: #CE93D8;">Born Rule</span>**)
+
+- **Evidence:** `jit` on Session 9 Item 3 (2026-12-23) — looked up the statement; reported unfamiliarity with bra-ket notation (`|ψ⟩`), blocking semantic parsing.
+- **Diagnosis:** Notation barrier: ket $|\psi\rangle$ is just a column vector $\begin{pmatrix}\alpha_0\\\alpha_1\end{pmatrix} \in \mathbb{C}^2$, and $|0\rangle, |1\rangle$ are the standard basis vectors $\begin{pmatrix}1\\0\end{pmatrix}, \begin{pmatrix}0\\1\end{pmatrix}$.
+- **Repair:** Direct translation table between bra-ket notation and ordinary column/row vectors + dot product.
+- **Next check:** Cold check computing $|\alpha_0|^2, |\alpha_1|^2$ from $|\psi\rangle = \frac{3}{5}|0\rangle + \frac{4}{5}i|1\rangle$.
+
+### **<span style="color: #64B5F6;">Cellular Automata</span>** *(Conway's Game of Life, 1970)*
+
+- **Evidence:** `jit` on Session 9 Set 2 Item 1 (2026-12-23) — correctly identified `deterministic` and `local`, quoted Turing-completeness definition while noting `无法理解`.
+- **Diagnosis:** Definition reading works; intuition for how simple local rules encode logic gates / universal computation is still forming.
+- **Repair:** Concrete analogy: gliders act like wires/signals, collisions act like logic gates (`AND`/`OR`/`NOT`), and chaining logic gates builds a computer.
+- **Next check:** Later Computability rotation (which keyword breaks when a rule reads the global grid).
+
+### **<span style="color: #64B5F6;">Finite Fields</span>** *($\mathbb{F}_p, \mathbb{F}_q$)*
+
+- **Evidence:** On Session 9 Set 2 Item 3 (2026-12-23), wrote $2 \cdot 3 = 6 \equiv 1 \pmod 5$ (correctly solving part (b) under label `3a`); reported remaining parts rusty (`其他不熟练`).
+- **Diagnosis:** Modular inverse check works; needs practice distinguishing **zero divisors** in composite $\mathbb{Z}/6\mathbb{Z}$ ($2 \cdot 3 \equiv 0 \pmod 6$) vs. wrap-around (`characteristic` $p$: adding $1$ $p$ times returns $0$).
+- **Repair:** Side-by-side table of $2 \cdot 3$ in $\mathbb{Z}/6\mathbb{Z}$ ($= 0$, breaks field) vs. $\mathbb{Z}/5\mathbb{Z}$ ($= 1$, inverse exists).
+- **Next check:** Later Algebra / Number Theory rotation.
 
 ## Resolved
 

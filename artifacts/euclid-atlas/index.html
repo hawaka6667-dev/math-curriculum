@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Euclid's Elements · Deductive Atlas (Books I–XV) &amp; Audit Hub</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="app-shell">
+  <!-- TOP HEADER -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 28 28" width="16" height="16">
+          <polygon points="14,3 25,23 3,23" fill="rgba(245,158,11,0.2)" stroke="#f59e0b" stroke-width="1.8"/>
+          <circle cx="14" cy="16" r="5" fill="none" stroke="#06b6d4" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div class="brand-row">
+        <span class="brand-title">Euclid's Elements</span>
+        <span class="pill pill-ver" title="Semantic version (artifacts/README.md)">v1.1.0</span>
+        <span class="pill pill-canon">465/465</span>
+        <span class="pill pill-apoc">15/15</span>
+      </div>
+    </div>
+
+    <div class="nav-tabs" id="top-nav">
+      <button class="nav-tab active" data-top="ATLAS" onclick="switchTopView('ATLAS')">Global Atlas (I–XV)</button>
+      <button class="nav-tab" data-top="BOOK" onclick="switchTopView('BOOK')">Book Micro-DAGs</button>
+      <button class="nav-tab" data-top="AUDIT" onclick="switchTopView('AUDIT')">Audit &amp; Governance</button>
+    </div>
+
+    <div class="top-actions">
+      <div class="search-wrap">
+        <span class="search-ico">⌕</span>
+        <input id="global-search" class="search-input" placeholder="Search I.47, X.111, XIII.18..." autocomplete="off" />
+        <div id="search-drop" class="search-drop"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- BOOK SELECTOR SUB-BAR (VIEW 2) -->
+  <div class="book-subbar" id="book-subbar">
+    <div class="book-pills" id="book-pills">
+      <button class="book-pill active" data-book="I" onclick="selectBook('I')">I (48)</button>
+      <button class="book-pill" data-book="II" onclick="selectBook('II')">II (14)</button>
+      <button class="book-pill" data-book="III" onclick="selectBook('III')">III (37)</button>
+      <button class="book-pill" data-book="IV" onclick="selectBook('IV')">IV (16)</button>
+      <button class="book-pill" data-book="V" onclick="selectBook('V')">V (25)</button>
+      <button class="book-pill" data-book="VI" onclick="selectBook('VI')">VI (33)</button>
+      <button class="book-pill" data-book="VII" onclick="selectBook('VII')">VII (39)</button>
+      <button class="book-pill" data-book="VIII" onclick="selectBook('VIII')">VIII (27)</button>
+      <button class="book-pill" data-book="IX" onclick="selectBook('IX')">IX (36)</button>
+      <button class="book-pill" data-book="X" onclick="selectBook('X')">X (115)</button>
+      <button class="book-pill" data-book="XI" onclick="selectBook('XI')">XI (39)</button>
+      <button class="book-pill" data-book="XII" onclick="selectBook('XII')">XII (18)</button>
+      <button class="book-pill" data-book="XIII" onclick="selectBook('XIII')">XIII (18)</button>
+      <span style="color:var(--border-hi);margin:0 3px;">|</span>
+      <button class="book-pill apoc" data-book="XIV" onclick="selectBook('XIV')">XIV [Apoc · 8]</button>
+      <button class="book-pill apoc" data-book="XV" onclick="selectBook('XV')">XV [Apoc · 7]</button>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+      <button id="btn-diagrams" class="btn on-cyan" onclick="toggleNodeDiagrams()">Node Diagrams: ON</button>
+      <button id="btn-style" class="btn on-amber" onclick="toggleDiagramStyle()">Style: Byrne</button>
+      <button id="btn-gaps" class="btn on-violet" onclick="toggleFormalGaps()">Show Formal Gaps</button>
+      <button id="btn-p5" class="btn" onclick="toggleP5Boundary()">P5 Boundary</button>
+    </div>
+  </div>
+
+  <!-- BOOK X CLUSTER FILTER SUB-BAR -->
+  <div class="cluster-subbar" id="bookx-subbar">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px;" id="bookx-clusters">
+      <span style="font-size:10px;font-weight:700;color:var(--text-dim);text-transform:uppercase;margin-right:4px;">Book X Clusters:</span>
+      <button class="cluster-pill active" data-cl="ALL" onclick="setBookXCluster('ALL')">All 115</button>
+      <button class="cluster-pill" data-cl="A" onclick="setBookXCluster('A')">A: Exhaustion &amp; Anthyphairesis (X.1–18)</button>
+      <button class="cluster-pill" data-cl="B" onclick="setBookXCluster('B')">B: Medials &amp; Lemmas (X.19–35)</button>
+      <button class="cluster-pill" data-cl="C" onclick="setBookXCluster('C')">C: 6 Additive &amp; Uniq (X.36–47)</button>
+      <button class="cluster-pill" data-cl="D" onclick="setBookXCluster('D')">D: 6 Binomials &amp; Roots (X.48–72)</button>
+      <button class="cluster-pill" data-cl="E" onclick="setBookXCluster('E')">E: 6 Subtractive &amp; Uniq (X.73–84)</button>
+      <button class="cluster-pill" data-cl="F" onclick="setBookXCluster('F')">F: 6 Apotomes &amp; Disjointness (X.85–115)</button>
+    </div>
+    <button class="btn on-amber" onclick="openTaxonomyModal()">13-Class Taxonomy Matrix ⊞</button>
+  </div>
+
+  <!-- WORKSPACE (VIEWS 1 & 2) -->
+  <div class="workspace" id="dag-workspace">
+    <div class="canvas-pane">
+      <div class="canvas-toolbar">
+        <div class="toolbar-group">
+          <button class="btn on-cyan" id="fm-full" onclick="setFocusMode('FULL')">Full Graph</button>
+          <button class="btn" id="fm-direct" onclick="setFocusMode('DIRECT')">Direct Deps</button>
+          <button class="btn" id="fm-cone" onclick="setFocusMode('CONE')">Deductive Cone</button>
+          <span style="color:var(--border-hi);">|</span>
+          <div id="landmark-bar" style="display:flex;flex-wrap:wrap;gap:4px;"></div>
+        </div>
+        <div class="toolbar-group">
+          <button class="btn" onclick="zoomBy(1.2)" title="Zoom In">+</button>
+          <button class="btn" onclick="zoomBy(0.82)" title="Zoom Out">−</button>
+          <button class="btn" onclick="fitView()" title="Fit Graph">Fit</button>
+        </div>
+      </div>
+
+      <svg id="dag-svg" class="canvas-svg">
+        <defs>
+          <marker id="arr-def" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <path d="M0,1 L9,5 L0,9 z" fill="#475569" />
+          </marker>
+          <marker id="arr-up" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0,1 L9,5 L0,9 z" fill="#f59e0b" />
+          </marker>
+          <marker id="arr-dn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0,1 L9,5 L0,9 z" fill="#06b6d4" />
+          </marker>
+          <marker id="arr-gap" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <path d="M0,1 L9,5 L0,9 z" fill="#a78bfa" />
+          </marker>
+        </defs>
+        <g id="dag-viewport">
+          <g id="dag-zones"></g>
+          <g id="dag-edges"></g>
+          <g id="dag-nodes"></g>
+        </g>
+      </svg>
+
+      <div class="canvas-legend" id="canvas-legend">
+        <span class="leg-item"><i class="leg-dot" style="background:#f59e0b;"></i>Landmark / Selected</span>
+        <span class="leg-item"><i class="leg-dot" style="background:#10b981;"></i>Axiom / Neutral (P5-Free)</span>
+        <span class="leg-item"><i class="leg-dot" style="background:#3b82f6;"></i>Proposition / Euclidean</span>
+        <span class="leg-item"><i class="leg-dot" style="background:#06b6d4;"></i>Cross-Book Import</span>
+        <span class="leg-item"><i class="leg-dot" style="background:#a78bfa;"></i>Lean 4 Hidden Formal Gap</span>
+        <span class="leg-item"><i class="leg-dot" style="background:#fb923c;"></i>Apocryphal (XIV–XV)</span>
+      </div>
+    </div>
+
+    <!-- RESIZER HANDLE -->
+    <div id="insp-resizer" class="insp-resizer" title="Drag to resize panel"></div>
+
+    <!-- RIGHT / BOTTOM INSPECTOR -->
+    <aside id="inspector" class="inspector">
+      <div class="insp-figure-stage">
+        <div class="stage-controls">
+          <button class="btn" style="padding:2px 7px;font-size:10.5px;" onclick="toggleInspectorDock()" id="stage-dock-btn" title="Move panel to Bottom / Right">↓ Bottom</button>
+          <button class="btn" style="padding:2px 7px;font-size:10.5px;" onclick="toggleDiagramStyle()" id="stage-style-btn">Byrne</button>
+          <button class="btn on-cyan" style="padding:2px 7px;font-size:10.5px;" onclick="openLightbox()">Expand ⤢</button>
+        </div>
+        <div class="stage-box" id="stage-svg-wrap"></div>
+      </div>
+
+      <div class="insp-content">
+        <div class="insp-header">
+          <div class="insp-id-row" id="insp-badges"></div>
+          <div class="insp-title" id="insp-title">Select a node</div>
+        </div>
+
+        <div class="insp-tabs">
+          <button class="insp-tab active" data-itab="lean" onclick="setInspTab('lean')">Lean 4 Code</button>
+          <button class="insp-tab" data-itab="overview" onclick="setInspTab('overview')">Overview</button>
+          <button class="insp-tab" data-itab="eco" onclick="setInspTab('eco')">Ecosystem Ref</button>
+        </div>
+
+        <div class="insp-body" id="insp-body"></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- VIEW 3: AUDIT & GOVERNANCE HUB -->
+  <section class="audit-hub" id="audit-hub">
+    <div class="audit-subnav">
+      <div class="nav-tabs" id="audit-tabs">
+        <button class="nav-tab active-audit" data-atab="progress" onclick="setAuditTab('progress')">1. Progress &amp; Coverage Matrix</button>
+        <button class="nav-tab" data-atab="auto" onclick="setAuditTab('auto')">2. Automated Graph &amp; Rigor Auditor</button>
+        <button class="nav-tab" data-atab="errata" onclick="setAuditTab('errata')">3. Errata &amp; Correction Ledger</button>
+        <button class="nav-tab" data-atab="bib" onclick="setAuditTab('bib')">4. Primary Sources &amp; Bibliography</button>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="btn on-violet" onclick="openExportModal()">Export .lean</button>
+        <button class="btn" onclick="exportAtlasJSON()">Export .json</button>
+        <button class="btn on-emerald" onclick="runAndShowAudit()">Re-Run Live Audit</button>
+        <button class="btn" onclick="exportErrataMarkdown()">Export Errata (.md)</button>
+      </div>
+    </div>
+    <div class="audit-body" id="audit-body"></div>
+  </section>
+</div>
+
+<!-- LIGHTBOX MODAL -->
+<div class="modal-backdrop" id="lightbox-modal" onclick="if(event.target===this)closeLightbox()">
+  <div class="modal-card" style="max-width:740px;">
+    <div class="modal-head">
+      <span id="lb-title" style="font-weight:700;font-size:14px;color:var(--amber);">Figure</span>
+      <div style="display:flex;gap:6px;">
+        <button class="btn on-amber" onclick="toggleDiagramStyle()">Toggle Byrne / Blueprint</button>
+        <button class="btn" onclick="closeLightbox()">Close ✕</button>
+      </div>
+    </div>
+    <div class="modal-body" style="background:#070b14;display:flex;flex-direction:column;align-items:center;">
+      <div id="lb-svg-wrap" style="width:100%;max-width:640px;height:400px;"></div>
+      <p id="lb-caption" style="margin-top:10px;font-size:12.5px;color:var(--text-muted);text-align:center;"></p>
+    </div>
+  </div>
+</div>
+
+<!-- LEAN 4 EXPORT MODAL -->
+<div class="modal-backdrop" id="export-modal" onclick="if(event.target===this)closeExportModal()">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span style="font-weight:700;font-size:14px;color:var(--violet);">Lean 4 Module Export</span>
+        <div class="nav-tabs">
+          <button class="nav-tab active" id="exp-tab-book" onclick="setExportTab('book')">Active Book</button>
+          <button class="nav-tab" id="exp-tab-all" onclick="setExportTab('all')">All 15 Books (I–XV)</button>
+          <button class="nav-tab" id="exp-tab-mathlib" onclick="setExportTab('mathlib')">Mathlib4 Ref</button>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button class="btn on-cyan" onclick="copyExportCode()">Copy</button>
+        <button class="btn on-emerald" onclick="downloadExportCode()">Download .lean</button>
+        <button class="btn" onclick="closeExportModal()">Close ✕</button>
+      </div>
+    </div>
+    <div class="modal-body" style="background:#060911;">
+      <pre class="code-box" style="border:none;padding:0;"><code id="export-code-pre"></code></pre>
+    </div>
+  </div>
+</div>
+
+<!-- 13-CLASS IRRATIONAL TAXONOMY MATRIX MODAL (BOOK X) -->
+<div class="modal-backdrop" id="taxonomy-modal" onclick="if(event.target===this)closeTaxonomyModal()">
+  <div class="modal-card" style="max-width:1060px;">
+    <div class="modal-head">
+      <div>
+        <span style="font-weight:700;font-size:14px;color:var(--amber);">Book X · Euclid’s 13-Class Irrational Taxonomy Matrix</span>
+        <span class="badge badge-cyan" style="margin-left:8px;">Pairwise Disjoint (X.111)</span>
+      </div>
+      <button class="btn" onclick="closeTaxonomyModal()">Close ✕</button>
+    </div>
+    <div class="modal-body" id="taxonomy-body"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="data.js"></script>
+<script src="diagrams.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,2801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Regular Polygons &amp; Heptadecagon — Gauss–Wantzel Overview Workbench</title>
+  <style>
+    /* =====================================================================
+     * 1. DARK COLOR SCHEME & THEME TOKENS (DEFAULT: SLATE)
+     * ===================================================================== */
+    :root {
+      color-scheme: dark;
+
+      /* Astronomical Slate (Default) */
+      --page-bg: #0c1017;
+      --card-bg: #131924;
+      --elevated: #1a2230;
+      --border: #283347;
+      --border-strong: #374661;
+      --canvas-bg: #0e141d;
+      --grid-color: #1b2638;
+      --text-primary: #eaf0f8;
+      --text-muted: #96a8c1;
+      --polygon-gold: #f0c050;
+      --polygon-gold-fill: rgba(240, 192, 80, 0.16);
+      --construct-circle: #38bdf8;
+      --construct-soft: rgba(56, 189, 248, 0.14);
+      --quad-circle: #fb923c;
+      --quad-soft: rgba(251, 146, 60, 0.14);
+      --accent-coral: #fb7185;
+      --coral-soft: rgba(251, 113, 133, 0.15);
+      --accent-mint: #34d399;
+      --mint-soft: rgba(52, 211, 153, 0.15);
+      --non-construct: #64748b;
+      --non-construct-stroke: #7c8ea6;
+      --non-construct-fill: rgba(100, 116, 139, 0.15);
+      --circle-stroke: #7c93b2;
+      --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.35);
+      --shadow-pop: 0 10px 28px rgba(0, 0, 0, 0.55);
+
+      --font-serif: "STIX Two Text", "Cambria Math", "Georgia", "Times New Roman", serif;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 12px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      color-scheme: dark;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background-color: var(--page-bg);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    /* Subtle dark scrollbars */
+    .scroll-x, .overview-scroll {
+      overflow-x: auto;
+      min-width: 0;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-strong) transparent;
+    }
+    .scroll-x::-webkit-scrollbar,
+    .overview-scroll::-webkit-scrollbar {
+      height: 7px;
+      width: 7px;
+    }
+    .scroll-x::-webkit-scrollbar-thumb,
+    .overview-scroll::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 999px;
+    }
+
+    .serif { font-family: var(--font-serif); }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .muted { color: var(--text-muted); }
+
+    .rad {
+      display: inline-flex;
+      align-items: stretch;
+      vertical-align: middle;
+      white-space: nowrap;
+      line-height: 1.15;
+    }
+    .rad-sign { font-size: 1.05em; margin-right: 1px; line-height: 1.05; }
+    .rad-body {
+      border-top: 1px solid currentColor;
+      padding: 1px 2px 0 2px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* =====================================================================
+     * 2. APP SHELL & HEADER BAR
+     * ===================================================================== */
+    .app-shell {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 12px 16px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .top-header {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      min-width: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.28rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+    .brand .subtitle {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+      min-width: 0;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .theme-picker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .ctrl-select, .jump-input {
+      background: var(--elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 4px 8px;
+      font-size: 0.78rem;
+      outline: none;
+    }
+    .ctrl-select:focus, .jump-input:focus {
+      border-color: var(--construct-circle);
+      box-shadow: 0 0 0 2px var(--construct-soft);
+    }
+    .jump-input {
+      width: 72px;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+    .jump-form {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .jump-error {
+      font-size: 0.72rem;
+      color: var(--accent-coral);
+      font-weight: 600;
+    }
+
+    /* Buttons & Badges */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-weight: 550;
+      background: var(--elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.14s, border-color 0.14s, color 0.14s;
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--border);
+      border-color: var(--construct-circle);
+    }
+    .btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+    .btn.sm { padding: 3px 8px; font-size: 0.74rem; }
+    .btn.active {
+      background: var(--coral-soft);
+      border-color: var(--accent-coral);
+      color: var(--accent-coral);
+      font-weight: 650;
+    }
+    .btn.active-cyan {
+      background: var(--construct-soft);
+      border-color: var(--construct-circle);
+      color: var(--construct-circle);
+      font-weight: 650;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.71rem;
+      font-family: var(--font-mono);
+      font-weight: 650;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .badge-mint { background: var(--mint-soft); color: var(--accent-mint); border-color: rgba(52, 211, 153, 0.35); }
+    .badge-coral { background: var(--coral-soft); color: var(--accent-coral); border-color: rgba(251, 113, 133, 0.35); }
+    .badge-cyan { background: var(--construct-soft); color: var(--construct-circle); border-color: rgba(56, 189, 248, 0.35); }
+    .badge-gold { background: var(--polygon-gold-fill); color: var(--polygon-gold); border-color: rgba(240, 192, 80, 0.4); }
+    .badge-quad { background: var(--quad-soft); color: var(--quad-circle); border-color: rgba(251, 146, 60, 0.4); }
+    .badge-muted { background: var(--elevated); color: var(--text-muted); border-color: var(--border); }
+
+    /* =====================================================================
+     * 3. HERO SPLIT GRID (SIDE-BY-SIDE ABOVE THE FOLD)
+     * ===================================================================== */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(460px, 1.06fr) minmax(420px, 0.94fr);
+      gap: 12px;
+      align-items: stretch;
+      min-width: 0;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 10px;
+      padding: 9px 14px;
+      background: var(--elevated);
+      border-bottom: 1px solid var(--border);
+      min-width: 0;
+    }
+
+    .card-title-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .card-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    /* Camera / Zoom Toolbar */
+    .zoom-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 8px;
+      padding: 7px 12px;
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--border);
+      min-width: 0;
+    }
+    .zoom-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+    }
+    .zoom-readout {
+      min-width: 48px;
+      text-align: center;
+      padding: 2px 6px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 650;
+      color: var(--construct-circle);
+      background: var(--construct-soft);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: var(--radius-sm);
+    }
+
+    /* Left Hero: Interactive Canvas */
+    .geo-canvas-wrap {
+      position: relative;
+      flex: 1 1 auto;
+      width: 100%;
+      min-height: 410px;
+      height: 455px;
+      background: var(--canvas-bg);
+      overflow: hidden;
+      touch-action: none;
+      outline: none;
+    }
+    .geo-canvas-wrap:focus-visible {
+      box-shadow: inset 0 0 0 2px var(--construct-circle);
+    }
+    .geo-canvas-wrap canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+    }
+    .geo-canvas-wrap canvas.dragging {
+      cursor: grabbing;
+    }
+
+    .canvas-hud {
+      position: absolute;
+      right: 10px;
+      bottom: 8px;
+      pointer-events: none;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: rgba(12, 16, 23, 0.86);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      color: var(--text-muted);
+      backdrop-filter: blur(4px);
+    }
+    .canvas-hint {
+      position: absolute;
+      left: 10px;
+      bottom: 8px;
+      pointer-events: none;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: rgba(12, 16, 23, 0.78);
+      border: 1px solid var(--border);
+      font-size: 0.69rem;
+      color: var(--text-muted);
+    }
+
+    /* Playback & Step Strip */
+    .control-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 7px 10px;
+      padding: 8px 12px;
+      border-top: 1px solid var(--border);
+      background: var(--elevated);
+    }
+    .ctrl-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+    .step-slider {
+      width: 96px;
+      accent-color: var(--accent-coral);
+      cursor: pointer;
+    }
+    .check-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      user-select: none;
+    }
+    .check-pill input {
+      margin: 0;
+      accent-color: var(--construct-circle);
+      cursor: pointer;
+    }
+
+    .step-caption-bar {
+      padding: 7px 12px;
+      min-height: 38px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 14px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      background: var(--card-bg);
+    }
+    .step-caption-bar strong { color: var(--text-primary); }
+    .pin-readout {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--accent-mint);
+    }
+
+    /* Right Hero: Overview Grid */
+    .overview-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 10px;
+      padding: 7px 12px;
+      border-bottom: 1px solid var(--border);
+      background: var(--card-bg);
+    }
+    .seg-group {
+      display: inline-flex;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: var(--canvas-bg);
+    }
+    .seg-btn {
+      padding: 3px 8px;
+      font-size: 0.73rem;
+      font-weight: 550;
+      border: none;
+      border-right: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .seg-btn:last-child { border-right: none; }
+    .seg-btn:hover { background: var(--elevated); color: var(--text-primary); }
+    .seg-btn.active {
+      background: var(--construct-soft);
+      color: var(--construct-circle);
+      font-weight: 650;
+    }
+
+    .overview-scroll {
+      flex: 1 1 auto;
+      padding: 12px;
+      max-height: 495px;
+      overflow-y: auto;
+      background: var(--canvas-bg);
+    }
+
+    .mod6-head {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 6px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+    .mod6-head span.prime-lane {
+      color: var(--polygon-gold);
+      font-weight: 700;
+    }
+
+    .poster-grid {
+      display: grid;
+      gap: 6px;
+    }
+    .poster-grid.cols-6 {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+    .poster-grid.cols-auto {
+      grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+    }
+
+    .poly-tile {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 7px 4px 5px;
+      background: transparent;
+      border: 1.5px solid transparent;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: transform 0.12s, background 0.12s, border-color 0.12s;
+    }
+    .poly-tile:hover {
+      background: rgba(255, 255, 255, 0.045);
+      transform: translateY(-1px);
+    }
+    .poly-tile.is-family {
+      border-color: var(--construct-circle);
+      border-style: dashed;
+      background: var(--construct-soft);
+    }
+    .poly-tile.is-selected {
+      border-color: var(--accent-coral);
+      border-style: solid;
+      background: var(--coral-soft);
+      box-shadow: 0 0 0 1px rgba(251, 113, 133, 0.25);
+    }
+    .poly-tile svg {
+      width: 46px;
+      height: 46px;
+      display: block;
+      overflow: visible;
+    }
+    .poly-tile.compact svg {
+      width: 36px;
+      height: 36px;
+    }
+    .tile-label {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.1;
+    }
+    .tile-label.is-17 {
+      color: var(--accent-coral);
+      font-weight: 700;
+    }
+    .tile-badge {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      font-family: var(--font-mono);
+      font-size: 0.56rem;
+      font-weight: 700;
+      padding: 0 3px;
+      border-radius: 3px;
+      background: var(--elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    /* m x 2^k Matrix */
+    .matrix-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 4px;
+      font-size: 0.76rem;
+    }
+    .matrix-table th {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      padding: 4px;
+      text-align: center;
+    }
+    .matrix-table th.row-head {
+      text-align: right;
+      padding-right: 8px;
+    }
+    .matrix-btn {
+      width: 100%;
+      min-width: 50px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 4px 2px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid transparent;
+      background: transparent;
+      cursor: pointer;
+    }
+    .matrix-btn:hover { background: rgba(255, 255, 255, 0.05); }
+    .matrix-btn.is-family { border-color: var(--construct-circle); border-style: dashed; background: var(--construct-soft); }
+    .matrix-btn.is-selected { border-color: var(--accent-coral); border-style: solid; background: var(--coral-soft); }
+    .matrix-btn svg { width: 30px; height: 30px; display: block; }
+
+    /* Grouped by Rule */
+    .rule-group {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--card-bg);
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+    .rule-group:last-child { margin-bottom: 0; }
+    .rule-group-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 10px;
+      background: var(--elevated);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 650;
+    }
+    .rule-group-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      padding: 8px;
+    }
+
+    .overview-legend {
+      padding: 7px 12px;
+      border-top: 1px solid var(--border);
+      background: var(--elevated);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 12px;
+      font-size: 0.73rem;
+      color: var(--text-muted);
+    }
+    .legend-items {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      display: inline-block;
+    }
+
+    /* =====================================================================
+     * 4. FULL-WIDTH INVARIANT STRIP (6 CARDS)
+     * ===================================================================== */
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 9px;
+      min-width: 0;
+    }
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .stat-label {
+      font-size: 0.66rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.045em;
+      color: var(--text-muted);
+    }
+    .stat-value {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .stat-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+    .family-btn {
+      padding: 1px 7px;
+      font-size: 0.76rem;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--construct-circle);
+      background: var(--construct-soft);
+      color: var(--construct-circle);
+      cursor: pointer;
+    }
+
+    /* =====================================================================
+     * 5. RESEARCH TABS
+     * ===================================================================== */
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px;
+      padding: 0 10px;
+      background: var(--elevated);
+      border-bottom: 1px solid var(--border);
+    }
+    .tab-btn {
+      padding: 9px 14px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: transparent;
+      border: none;
+      border-bottom: 2.5px solid transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: color 0.14s, border-color 0.14s, background 0.14s;
+    }
+    .tab-btn:hover { color: var(--text-primary); background: rgba(255, 255, 255, 0.03); }
+    .tab-btn.active {
+      color: var(--accent-coral);
+      border-bottom-color: var(--accent-coral);
+      background: var(--card-bg);
+    }
+
+    .tab-panel { display: none; padding: 15px; min-width: 0; }
+    .tab-panel.active { display: block; }
+
+    .panel-grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: 15px;
+      align-items: start;
+      min-width: 0;
+    }
+    .section-title {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .formula-box {
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--canvas-bg);
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--polygon-gold);
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      line-height: 1.75;
+      overflow-x: auto;
+      margin-bottom: 12px;
+      color: var(--text-primary);
+    }
+
+    .callout {
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.81rem;
+      line-height: 1.5;
+      border-left: 3.5px solid var(--border-strong);
+      background: var(--elevated);
+      margin-bottom: 12px;
+      color: var(--text-primary);
+    }
+    .callout.mint { border-left-color: var(--accent-mint); background: var(--mint-soft); }
+    .callout.coral { border-left-color: var(--accent-coral); background: var(--coral-soft); }
+    .callout.cyan { border-left-color: var(--construct-circle); background: var(--construct-soft); }
+
+    .table-wrap {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--canvas-bg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+      text-align: left;
+    }
+    thead th {
+      background: var(--elevated);
+      color: var(--text-muted);
+      font-weight: 650;
+      padding: 7px 9px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: 6px 9px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      vertical-align: middle;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr.clickable { cursor: pointer; }
+    tbody tr.clickable:hover { background: rgba(56, 189, 248, 0.09); }
+    tbody tr.active-row { background: var(--coral-soft); }
+
+    /* Galois */
+    .tower-chain {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin: 8px 0 12px;
+      padding: 9px 11px;
+      background: var(--canvas-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-serif);
+      font-size: 0.88rem;
+    }
+    .tower-node {
+      padding: 2px 8px;
+      background: var(--elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+    }
+    .tower-step-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent-mint);
+    }
+    .tower-step-tag.blocked { color: var(--accent-coral); }
+
+    .period-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0 12px;
+    }
+    .period-chip {
+      padding: 5px 9px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--elevated);
+      cursor: pointer;
+      text-align: left;
+    }
+    .period-chip:hover { border-color: var(--construct-circle); background: var(--construct-soft); }
+    .period-chip.active { border-color: var(--accent-coral); background: var(--coral-soft); }
+    .period-chip .p-name { font-family: var(--font-serif); font-weight: 700; font-size: 0.84rem; }
+    .period-chip .p-meta { font-family: var(--font-mono); font-size: 0.69rem; color: var(--text-muted); }
+
+    .poly-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .poly-box {
+      padding: 9px 11px;
+      max-height: 120px;
+      overflow-y: auto;
+      background: var(--canvas-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      line-height: 1.55;
+      word-break: break-word;
+    }
+
+    /* Known 31 */
+    .known31-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .k31-card {
+      padding: 7px 9px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--canvas-bg);
+      cursor: pointer;
+      text-align: left;
+    }
+    .k31-card:hover { background: var(--polygon-gold-fill); border-color: var(--polygon-gold); }
+    .k31-n { font-family: var(--font-mono); font-size: 0.77rem; font-weight: 700; word-break: break-all; }
+    .k31-sub { font-family: var(--font-mono); font-size: 0.67rem; color: var(--text-muted); margin-top: 2px; }
+
+    /* Sparsity */
+    .sparsity-wrap {
+      width: 100%;
+      height: 270px;
+      position: relative;
+      min-width: 0;
+    }
+    .sparsity-wrap canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--canvas-bg);
+      cursor: crosshair;
+    }
+    .theorem-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .theorem-card {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--construct-circle);
+      border-radius: var(--radius-sm);
+      background: var(--canvas-bg);
+      font-size: 0.8rem;
+      line-height: 1.5;
+    }
+    .theorem-card.coral-top { border-top-color: var(--accent-coral); }
+    .theorem-card.mint-top { border-top-color: var(--accent-mint); }
+    .theorem-card h4 { margin: 0 0 4px; font-family: var(--font-serif); font-size: 0.92rem; }
+
+    /* Clamped Tooltip */
+    #appTooltip {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 9999;
+      pointer-events: none;
+      max-width: 290px;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      background: rgba(12, 16, 23, 0.96);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      line-height: 1.45;
+      box-shadow: var(--shadow-pop);
+      opacity: 0;
+      transition: opacity 0.08s ease;
+    }
+
+    @media (max-width: 1080px) {
+      .hero-grid { grid-template-columns: minmax(0, 1fr); }
+      .summary-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .panel-grid-2 { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .app-shell { padding: 8px 8px 24px; }
+      .summary-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .poster-grid.cols-6 { grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); }
+      .mod6-head { display: none; }
+      .geo-canvas-wrap { height: 360px; min-height: 320px; }
+      .canvas-hint { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 1. COMPACT HEADER BAR -->
+    <header class="top-header">
+      <div class="brand">
+        <h1>Regular Polygons &amp; Heptadecagon</h1>
+        <p class="subtitle">Gauss–Wantzel Overview &amp; Richmond (1893) Workbench</p>
+      </div>
+
+      <div class="header-actions">
+        <div class="pill-row" role="group" aria-label="Quick presets">
+          <button type="button" class="btn sm active" data-jump-n="17">n=17 Heptadecagon</button>
+          <button type="button" class="btn sm" data-jump-n="5">n=5</button>
+          <button type="button" class="btn sm" data-jump-n="7">n=7</button>
+          <button type="button" class="btn sm" data-jump-n="15">n=15</button>
+          <button type="button" class="btn sm" data-jump-n="257">n=257 note</button>
+        </div>
+
+        <form class="jump-form" id="jumpForm" novalidate>
+          <input type="number" id="jumpInput" class="jump-input" min="3" max="65537" value="17" aria-label="Jump to polygon n" />
+          <button type="submit" class="btn sm">Go</button>
+          <span id="jumpError" class="jump-error" role="alert"></span>
+        </form>
+
+        <label class="theme-picker" for="selTheme">
+          Theme
+          <select id="selTheme" class="ctrl-select" aria-label="Color theme">
+            <option value="Slate" selected>Slate</option>
+            <option value="Graphite">Graphite</option>
+            <option value="Chalkboard">Chalkboard</option>
+            <option value="Blueprint">Blueprint</option>
+          </select>
+        </label>
+      </div>
+    </header>
+
+    <!-- 2. ABOVE-THE-FOLD HERO -->
+    <section class="hero-grid">
+      <!-- LEFT CARD: Interactive HiDPI Construction Canvas -->
+      <article class="card">
+        <div class="card-header">
+          <div class="card-title-group">
+            <h2 class="card-title" id="geoTitle">n = 17 &middot; Heptadecagon</h2>
+            <span class="badge badge-mint" id="geoStatusBadge">Constructible</span>
+          </div>
+          <span class="badge badge-cyan mono" id="geoModeBadge">Richmond (1893)</span>
+        </div>
+
+        <!-- Explicit Zoom & Camera Toolbar -->
+        <div class="zoom-toolbar">
+          <div class="zoom-group">
+            <button type="button" class="btn sm" id="btnZoomOut" title="Zoom out (-)">&minus;</button>
+            <span class="zoom-readout" id="zoomReadout">100%</span>
+            <button type="button" class="btn sm" id="btnZoomIn" title="Zoom in (+)">+</button>
+          </div>
+          <div class="zoom-group">
+            <button type="button" class="btn sm active-cyan" id="btnFocusFull" data-focus="full">Full</button>
+            <button type="button" class="btn sm" id="btnFocusCenter" data-focus="center">Center (O–J–K)</button>
+            <button type="button" class="btn sm" id="btnFocusApex" data-focus="apex">Apex (P₃–P₅)</button>
+            <button type="button" class="btn sm" id="btnResetCam">Reset</button>
+            <label class="check-pill"><input type="checkbox" id="chkGrid" checked /><span>Grid</span></label>
+          </div>
+        </div>
+
+        <div class="geo-canvas-wrap" id="geoCanvasWrap" tabindex="0" aria-label="Interactive construction canvas. Drag to pan, scroll to zoom, press +, -, or 0.">
+          <canvas id="geoCanvas"></canvas>
+          <div class="canvas-hint">Drag to pan &middot; Scroll/pinch to zoom &middot; Double-click to reset</div>
+          <div class="canvas-hud" id="canvasHud">(0.000, 0.000) | r = 0.000 | 0.0°</div>
+        </div>
+
+        <div class="control-strip">
+          <div class="ctrl-group">
+            <button type="button" class="btn sm" id="btnPrev">Prev</button>
+            <button type="button" class="btn sm" id="btnPlay">Play</button>
+            <button type="button" class="btn sm" id="btnNext">Next</button>
+            <input type="range" class="step-slider" id="stepSlider" min="1" max="8" step="1" value="8" aria-label="Step slider" />
+            <span class="badge badge-muted mono" id="stepBadge">8 / 8</span>
+          </div>
+          <div class="ctrl-group">
+            <label class="check-pill"><input type="checkbox" id="chkLabels" checked /><span>Labels</span></label>
+            <label class="check-pill"><input type="checkbox" id="chkAux" checked /><span>Aux lines</span></label>
+            <label class="check-pill"><input type="checkbox" id="chkDots" checked /><span>Dots</span></label>
+          </div>
+        </div>
+
+        <div class="step-caption-bar">
+          <span id="stepCaption"><strong>Step 8:</strong> Complete regular 17-gon inscribed in the unit circle.</span>
+          <span class="pin-readout" id="pinReadout">Click any point or vertex to pin</span>
+        </div>
+      </article>
+
+      <!-- RIGHT CARD: Always-Visible Pattern Overview Grid -->
+      <article class="card">
+        <div class="card-header">
+          <div class="card-title-group">
+            <h2 class="card-title">Pattern Overview Grid</h2>
+            <span class="badge badge-muted mono" id="overviewRangeBadge">3–32</span>
+          </div>
+          <div class="seg-group" role="group" aria-label="Overview view mode">
+            <button type="button" class="seg-btn active" data-layout="poster">Poster Grid</button>
+            <button type="button" class="seg-btn" data-layout="matrix">m &times; 2ᵏ Matrix</button>
+            <button type="button" class="seg-btn" data-layout="rule">Grouped by Rule</button>
+          </div>
+        </div>
+
+        <div class="overview-toolbar">
+          <div class="ctrl-group">
+            <label for="selRange" class="muted" style="font-size:0.73rem;">Range</label>
+            <select id="selRange" class="ctrl-select">
+              <option value="32" selected>3–32</option>
+              <option value="64">3–64</option>
+              <option value="100">3–100</option>
+              <option value="256">3–256</option>
+            </select>
+
+            <label for="selLens" class="muted" style="font-size:0.73rem;margin-left:4px;">Lens</label>
+            <select id="selLens" class="ctrl-select">
+              <option value="classic" selected>Classic</option>
+              <option value="failure">Failure Type</option>
+              <option value="depth">Tower Depth</option>
+            </select>
+          </div>
+
+          <div class="ctrl-group">
+            <label class="check-pill"><input type="checkbox" id="chkFamily" checked /><span>Doubling family</span></label>
+            <label class="check-pill" id="mod6Wrap"><input type="checkbox" id="chkMod6" checked /><span>mod 6 header</span></label>
+          </div>
+        </div>
+
+        <div class="overview-scroll" id="overviewBody"></div>
+
+        <div class="overview-legend">
+          <div class="legend-items" id="overviewLegend"></div>
+          <span class="mono" id="overviewStats" style="font-size:0.71rem;"></span>
+        </div>
+      </article>
+    </section>
+
+    <!-- 3. FULL-WIDTH INVARIANT STRIP -->
+    <section class="summary-strip" aria-label="Selected polygon invariants">
+      <div class="stat-card">
+        <span class="stat-label">Selected n</span>
+        <span class="stat-value" id="invSelected">17 &middot; Heptadecagon</span>
+        <span class="stat-sub" id="invAngle">Central 21.176°</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Prime Factorisation</span>
+        <span class="stat-value" id="invFactor">17 (F₂)</span>
+        <span class="stat-sub" id="invOddPart">Odd part m = 17</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Gauss–Wantzel Status</span>
+        <span class="stat-value" id="invSC">Constructible</span>
+        <span class="stat-sub" id="invClause">Distinct Fermat prime</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Totient &phi;(n)</span>
+        <span class="stat-value" id="invPhi">16</span>
+        <span class="stat-sub" id="invDeg">deg(cos 2&pi;/n) = 8</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Quadratic Tower Depth</span>
+        <span class="stat-value" id="invDepth">4 (log₂ &phi;)</span>
+        <span class="stat-sub" id="invDepthSub">Real subfield depth 3</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Origami / Pierpont</span>
+        <span class="stat-value" id="invOrigami">Yes (&phi; = 2ᵃ3ᵇ)</span>
+        <span class="stat-sub"><button type="button" class="family-btn" id="btnFamilyBase">Family m=17</button></span>
+      </div>
+    </section>
+
+    <!-- 4. FOUR RESEARCH TABS -->
+    <section class="card">
+      <nav class="tabs-bar" role="tablist">
+        <button type="button" class="tab-btn active" role="tab" data-tab="tab-construction">Construction &amp; Algebra</button>
+        <button type="button" class="tab-btn" role="tab" data-tab="tab-galois">Galois Tower &amp; Periods</button>
+        <button type="button" class="tab-btn" role="tab" data-tab="tab-fermat">Fermat Numbers &amp; Known 31</button>
+        <button type="button" class="tab-btn" role="tab" data-tab="tab-sparsity">Sparsity &amp; Notes</button>
+      </nav>
+
+      <!-- Tab 1 -->
+      <div class="tab-panel active" id="tab-construction" role="tabpanel"></div>
+
+      <!-- Tab 2 -->
+      <div class="tab-panel" id="tab-galois" role="tabpanel"></div>
+
+      <!-- Tab 3 -->
+      <div class="tab-panel" id="tab-fermat" role="tabpanel">
+        <div class="panel-grid-2">
+          <div>
+            <h3 class="section-title">Fermat Numbers <span class="serif">F<sub>k</sub> = 2<sup>2<sup>k</sup></sup> + 1</span> (F₀–F₁₀)</h3>
+            <p class="muted" style="font-size:0.79rem;margin:0 0 8px;">
+              Runtime <span class="mono">BigInt</span> multiplication verifies Euler's F₅ and Landry–Le Lasseur's F₆ factorisations directly in your browser.
+            </p>
+            <div class="table-wrap scroll-x">
+              <table>
+                <thead><tr><th>F<sub>k</sub></th><th>2<sup>k</sup></th><th>Digits</th><th>Status</th><th>Value / Verified Factorisation</th></tr></thead>
+                <tbody id="fermatTbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="section-title">Custom <span class="mono">BigInt</span> Analyzer</h3>
+            <form id="fermatCheckForm" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px;">
+              <input type="text" id="fermatCheckInput" class="jump-input" style="width:160px;" value="65535" aria-label="Custom integer" />
+              <button type="submit" class="btn sm active-cyan">Analyze</button>
+              <button type="button" class="btn sm" data-check-n="257">257</button>
+              <button type="button" class="btn sm" data-check-n="65537">65537</button>
+              <button type="button" class="btn sm" data-check-n="65535">65535</button>
+              <button type="button" class="btn sm" data-check-n="4294967295">2³²−1</button>
+            </form>
+            <div id="fermatCheckResult"></div>
+
+            <h3 class="section-title" style="margin-top:12px;">All 31 Known Odd Constructible <em>n</em>-gons</h3>
+            <div class="known31-grid" id="known31Grid"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 4 -->
+      <div class="tab-panel" id="tab-sparsity" role="tabpanel">
+        <div class="panel-grid-2">
+          <div>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+              <h3 class="section-title" style="margin:0;">Constructible Density C(N)/N (Live Computed)</h3>
+              <div class="seg-group">
+                <button type="button" class="seg-btn active" data-sp-scale="log">Log N</button>
+                <button type="button" class="seg-btn" data-sp-scale="linear">Linear N</button>
+              </div>
+            </div>
+            <div class="sparsity-wrap" id="sparsityWrap">
+              <canvas id="sparsityCanvas"></canvas>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="section-title">Checkpoints &amp; mod 6 Breakdown</h3>
+            <div class="table-wrap scroll-x" style="margin-bottom:10px;">
+              <table>
+                <thead><tr><th>N</th><th>Constructible C(N)</th><th>Density C(N)/N</th><th>Odd Cores &le; N</th></tr></thead>
+                <tbody id="sparsityTbody"></tbody>
+              </table>
+            </div>
+            <div class="table-wrap scroll-x">
+              <table>
+                <thead><tr><th>Residue (mod 6)</th><th>Constructible in 3–100</th><th>Notes</th></tr></thead>
+                <tbody id="mod6Tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="theorem-grid">
+          <div class="theorem-card mint-top">
+            <h4>Gauss (1801) — Sufficiency</h4>
+            If <em>n</em> = 2<sup>a</sup>&middot;p₁&hellip;p<sub>r</sub> with distinct Fermat primes p<sub>i</sub> = 2<sup>2<sup>k</sup></sup>+1, then &phi;(n) is a power of 2, so cos(2&pi;/n) sits in a tower of quadratic extensions and the n-gon is constructible.
+          </div>
+          <div class="theorem-card coral-top">
+            <h4>Wantzel (1837) — Necessity</h4>
+            Straightedge-and-compass steps only solve linear and quadratic equations, so coordinates have degree 2<sup>d</sup> over &Qopf;. Any non-Fermat odd prime or repeated odd prime introduces an odd factor into &phi;(n)/2.
+          </div>
+          <div class="theorem-card">
+            <h4>Pierpont / Origami Distinction</h4>
+            Origami allows trisection (cubic equations), permitting n = 2<sup>a</sup>3<sup>b</sup> &times; distinct Pierpont primes (p = 2<sup>u</sup>3<sup>v</sup>+1). Hence <em>n</em> = 7, 9, 13, 19 are origami-constructible despite failing straightedge &amp; compass.
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="appTooltip" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =====================================================================
+       * 1. CURATED DARK THEMES (ZERO WHITE BACKGROUNDS / ZERO WHITE HALOS)
+       * ===================================================================== */
+      const THEMES = {
+        Slate: {
+          pageBg: "#0c1017", cardBg: "#131924", elevated: "#1a2230",
+          border: "#283347", borderStrong: "#374661", canvasBg: "#0e141d",
+          grid: "#1b2638", textPrimary: "#eaf0f8", textMuted: "#96a8c1",
+          polygonGold: "#f0c050", polygonGoldFill: "rgba(240,192,80,0.16)",
+          constructCircle: "#38bdf8", constructSoft: "rgba(56,189,248,0.14)",
+          quadCircle: "#fb923c", quadSoft: "rgba(251,146,60,0.14)",
+          accentCoral: "#fb7185", coralSoft: "rgba(251,113,133,0.15)",
+          accentMint: "#34d399", mintSoft: "rgba(52,211,153,0.15)",
+          nonConstruct: "#64748b", nonConstructStroke: "#7c8ea6",
+          nonConstructFill: "rgba(100,116,139,0.15)", circleStroke: "#7c93b2",
+          pillBg: "rgba(14,20,29,0.92)"
+        },
+        Graphite: {
+          pageBg: "#13110f", cardBg: "#1c1916", elevated: "#26221e",
+          border: "#3a342e", borderStrong: "#4e463e", canvasBg: "#151310",
+          grid: "#28231e", textPrimary: "#f4efe8", textMuted: "#a89e92",
+          polygonGold: "#eab308", polygonGoldFill: "rgba(234,179,8,0.16)",
+          constructCircle: "#2dd4bf", constructSoft: "rgba(45,212,191,0.14)",
+          quadCircle: "#f59e0b", quadSoft: "rgba(245,158,11,0.14)",
+          accentCoral: "#f87171", coralSoft: "rgba(248,113,113,0.15)",
+          accentMint: "#4ade80", mintSoft: "rgba(74,222,128,0.15)",
+          nonConstruct: "#78716c", nonConstructStroke: "#968e88",
+          nonConstructFill: "rgba(120,113,108,0.16)", circleStroke: "#a8a29e",
+          pillBg: "rgba(21,19,16,0.92)"
+        },
+        Chalkboard: {
+          pageBg: "#0d1512", cardBg: "#141f1b", elevated: "#1c2b26",
+          border: "#2c423a", borderStrong: "#3d5b50", canvasBg: "#0f1815",
+          grid: "#1c2d27", textPrimary: "#e8f1ed", textMuted: "#94aea3",
+          polygonGold: "#fcd34d", polygonGoldFill: "rgba(252,211,77,0.16)",
+          constructCircle: "#7dd3fc", constructSoft: "rgba(125,211,252,0.14)",
+          quadCircle: "#fdba74", quadSoft: "rgba(253,186,116,0.14)",
+          accentCoral: "#fca5a5", coralSoft: "rgba(252,165,165,0.15)",
+          accentMint: "#6ee7b7", mintSoft: "rgba(110,231,183,0.15)",
+          nonConstruct: "#6e857c", nonConstructStroke: "#89a399",
+          nonConstructFill: "rgba(110,133,124,0.16)", circleStroke: "#98b2a8",
+          pillBg: "rgba(15,24,21,0.92)"
+        },
+        Blueprint: {
+          pageBg: "#091322", cardBg: "#0e1c33", elevated: "#142745",
+          border: "#243f6b", borderStrong: "#335791", canvasBg: "#0a1628",
+          grid: "#172c4d", textPrimary: "#eaf2ff", textMuted: "#8fb0de",
+          polygonGold: "#fde047", polygonGoldFill: "rgba(253,224,71,0.15)",
+          constructCircle: "#60a5fa", constructSoft: "rgba(96,165,250,0.16)",
+          quadCircle: "#fbbf24", quadSoft: "rgba(251,191,36,0.15)",
+          accentCoral: "#fb7185", coralSoft: "rgba(251,113,133,0.16)",
+          accentMint: "#5eead4", mintSoft: "rgba(94,234,212,0.15)",
+          nonConstruct: "#6482ad", nonConstructStroke: "#82a0cc",
+          nonConstructFill: "rgba(100,130,173,0.16)", circleStroke: "#89a8d4",
+          pillBg: "rgba(10,22,40,0.92)"
+        }
+      };
+
+      function applyThemeCSS(name) {
+        const t = THEMES[name] || THEMES.Slate;
+        const root = document.documentElement.style;
+        root.setProperty("--page-bg", t.pageBg);
+        root.setProperty("--card-bg", t.cardBg);
+        root.setProperty("--elevated", t.elevated);
+        root.setProperty("--border", t.border);
+        root.setProperty("--border-strong", t.borderStrong);
+        root.setProperty("--canvas-bg", t.canvasBg);
+        root.setProperty("--grid-color", t.grid);
+        root.setProperty("--text-primary", t.textPrimary);
+        root.setProperty("--text-muted", t.textMuted);
+        root.setProperty("--polygon-gold", t.polygonGold);
+        root.setProperty("--polygon-gold-fill", t.polygonGoldFill);
+        root.setProperty("--construct-circle", t.constructCircle);
+        root.setProperty("--construct-soft", t.constructSoft);
+        root.setProperty("--quad-circle", t.quadCircle);
+        root.setProperty("--quad-soft", t.quadSoft);
+        root.setProperty("--accent-coral", t.accentCoral);
+        root.setProperty("--coral-soft", t.coralSoft);
+        root.setProperty("--accent-mint", t.accentMint);
+        root.setProperty("--mint-soft", t.mintSoft);
+        root.setProperty("--non-construct", t.nonConstruct);
+        root.setProperty("--non-construct-stroke", t.nonConstructStroke);
+        root.setProperty("--non-construct-fill", t.nonConstructFill);
+        root.setProperty("--circle-stroke", t.circleStroke);
+        state.themeName = name;
+        state.theme = t;
+      }
+
+      /* =====================================================================
+       * 2. NUMBER THEORY & EXACT BIGINT ENGINE
+       * ===================================================================== */
+      const KNOWN_FERMAT_PRIMES = [3n, 5n, 17n, 257n, 65537n];
+      const FERMAT_TAG = { "3": "F₀", "5": "F₁", "17": "F₂", "257": "F₃", "65537": "F₄" };
+      const SUP = { "0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹" };
+      const SUB = { "0":"₀","1":"₁","2":"₂","3":"₃","4":"₄","5":"₅","6":"₆","7":"₇","8":"₈","9":"₉" };
+      const toSup = (x) => String(x).replace(/\d/g, (c) => SUP[c] || c);
+      const toSub = (x) => String(x).replace(/\d/g, (c) => SUB[c] || c);
+      const POLY_NAMES = {
+        3:"Triangle",4:"Square",5:"Pentagon",6:"Hexagon",7:"Heptagon",8:"Octagon",
+        9:"Enneagon",10:"Decagon",11:"Hendecagon",12:"Dodecagon",13:"Tridecagon",
+        14:"Tetradecagon",15:"Pentadecagon",16:"Hexadecagon",17:"Heptadecagon",
+        18:"Octadecagon",19:"Enneadecagon",20:"Icosagon",24:"Icositetragon",
+        30:"Triacontagon",32:"Triacontadigon",34:"Triacontakaitetragon",
+        257:"257-gon",65537:"65537-gon"
+      };
+      const getPolyName = (n) => POLY_NAMES[n] || `${n}-gon`;
+      const rad = (inner) => `<span class="rad"><span class="rad-sign">&radic;</span><span class="rad-body">${inner}</span></span>`;
+
+      function gcd(a, b) {
+        let x = Math.abs(Math.trunc(a)), y = Math.abs(Math.trunc(b));
+        while (y !== 0) { const t = x % y; x = y; y = t; }
+        return x;
+      }
+      function isPrimeNum(n) {
+        if (n < 2) return false;
+        if (n === 2 || n === 3) return true;
+        if (n % 2 === 0 || n % 3 === 0) return false;
+        for (let i = 5; i * i <= n; i += 6) {
+          if (n % i === 0 || n % (i + 2) === 0) return false;
+        }
+        return true;
+      }
+      function oddCore(n) { let x = n; while (x > 0 && x % 2 === 0) x /= 2; return x; }
+
+      function factorizeBig(nIn, maxTrial = 100000n) {
+        let n = BigInt(nIn);
+        if (n < 2n) return [];
+        const out = [];
+        for (const p of [2n, 3n]) {
+          if (n % p === 0n) {
+            let e = 0;
+            while (n % p === 0n) { n /= p; e++; }
+            out.push({ p, e, unfactored: false });
+          }
+        }
+        let d = 5n;
+        while (d * d <= n && d <= maxTrial) {
+          for (const c of [d, d + 2n]) {
+            if (n % c === 0n) {
+              let e = 0;
+              while (n % c === 0n) { n /= c; e++; }
+              out.push({ p: c, e, unfactored: false });
+            }
+          }
+          d += 6n;
+        }
+        if (n > 1n) out.push({ p: n, e: 1, unfactored: d * d <= n });
+        return out;
+      }
+
+      function formatFactors(factors, showFermat = true) {
+        if (!factors.length) return "1";
+        return factors.map(({ p, e, unfactored }) => {
+          const ps = p.toString();
+          const f = showFermat && e === 1 && FERMAT_TAG[ps] ? ` (${FERMAT_TAG[ps]})` : "";
+          return (e > 1 ? `${ps}${toSup(e)}` : ps) + f + (unfactored ? " [large cofactor]" : "");
+        }).join(" × ");
+      }
+
+      function isFermatPrimeBig(p) {
+        if (KNOWN_FERMAT_PRIMES.includes(p)) return true;
+        if (p < 3n) return false;
+        const m = p - 1n;
+        if ((m & (m - 1n)) !== 0n) return false;
+        let k = 0n, t = m;
+        while (t > 1n) { t >>= 1n; k++; }
+        if (k === 0n || (k & (k - 1n)) !== 0n) return false;
+        const f = factorizeBig(p, 100000n);
+        return f.length === 1 && f[0].e === 1 && !f[0].unfactored;
+      }
+
+      function isPierpontPrimeBig(p) {
+        if (p <= 3n) return false;
+        let m = p - 1n;
+        while (m % 2n === 0n) m /= 2n;
+        while (m % 3n === 0n) m /= 3n;
+        return m === 1n;
+      }
+
+      function classifyBig(nIn) {
+        const n = BigInt(nIn);
+        const factors = factorizeBig(n, 100000n);
+        const hasUnfactored = factors.some((f) => f.unfactored);
+        const oddFactors = factors.filter((f) => f.p > 2n);
+        let phiVal = hasUnfactored ? null : 1n;
+        if (!hasUnfactored) {
+          for (const { p, e } of factors) phiVal *= (p - 1n) * (p ** BigInt(e - 1));
+        }
+        const deg = phiVal !== null && n >= 3n ? phiVal / 2n : null;
+
+        let isSC = false, failureType = "none", clause = "", ruleGroup = "power2";
+        if (hasUnfactored) {
+          failureType = "unknown"; ruleGroup = "nonfermat"; clause = "Large unfactored cofactor";
+        } else {
+          let badP = null, rep = null;
+          for (const { p, e } of oddFactors) {
+            if (!isFermatPrimeBig(p)) { if (badP === null) badP = p; }
+            else if (e > 1 && rep === null) rep = { p, e };
+          }
+          if (badP !== null) {
+            failureType = "nonfermat"; ruleGroup = "nonfermat"; clause = `Non-Fermat prime p = ${badP}`;
+          } else if (rep !== null) {
+            failureType = "repeated"; ruleGroup = "repeated"; clause = `Repeated Fermat ${rep.p}${toSup(rep.e)}`;
+          } else {
+            isSC = true;
+            if (oddFactors.length === 0) { ruleGroup = "power2"; clause = "Pure power of 2"; }
+            else if (oddFactors.length === 1) { ruleGroup = "single"; clause = `Single Fermat prime (${oddFactors[0].p})`; }
+            else { ruleGroup = "product"; clause = `Distinct Fermat (${oddFactors.map((f) => f.p).join("×")})`; }
+          }
+        }
+
+        let isOrigami = !hasUnfactored;
+        if (isOrigami) {
+          for (const { p, e } of factors) {
+            if (p === 2n || p === 3n) continue;
+            if (e > 1 || !isPierpontPrimeBig(p)) { isOrigami = false; break; }
+          }
+        }
+
+        let towerStepsPhi = null, towerStepsReal = null;
+        if (isSC && phiVal !== null && phiVal >= 1n && (phiVal & (phiVal - 1n)) === 0n) {
+          let k = 0, x = phiVal;
+          while (x > 1n) { x >>= 1n; k++; }
+          towerStepsPhi = k;
+          towerStepsReal = Math.max(0, k - 1);
+        }
+
+        const oddCoreBig = oddFactors.reduce((acc, f) => acc * (f.p ** BigInt(f.e)), 1n);
+        return { n, factors, oddFactors, oddCoreBig, phiVal, deg, isSC, isOrigami, failureType, clause, ruleGroup, towerStepsPhi, towerStepsReal };
+      }
+
+      const infoCache = new Map();
+      const getInfo = (n) => {
+        if (!infoCache.has(n)) infoCache.set(n, classifyBig(BigInt(n)));
+        return infoCache.get(n);
+      };
+
+      /* Cyclotomic & Minimal Polynomials (exact BigInt) */
+      const cycloCache = new Map(), minimalCache = new Map();
+      function polyTrim(p) { let i = p.length - 1; while (i > 0 && p[i] === 0n) i--; return p.slice(0, i + 1); }
+      function polyDivExact(num, den) {
+        const a = num.slice(), b = polyTrim(den), db = b.length - 1, lead = b[db];
+        if (a.length - 1 < db) return [0n];
+        const q = new Array(a.length - db).fill(0n);
+        for (let i = a.length - 1; i >= db; i--) {
+          const c = a[i] / lead;
+          q[i - db] = c;
+          if (c !== 0n) for (let j = 0; j <= db; j++) a[i - db + j] -= c * b[j];
+        }
+        return polyTrim(q);
+      }
+      function getCyclotomicPoly(n) {
+        if (cycloCache.has(n)) return cycloCache.get(n);
+        let num = new Array(n + 1).fill(0n);
+        num[0] = -1n; num[n] = 1n;
+        for (let d = 1; d < n; d++) if (n % d === 0) num = polyDivExact(num, getCyclotomicPoly(d));
+        cycloCache.set(n, num);
+        return num;
+      }
+      function getMinimalPoly(n) {
+        if (minimalCache.has(n)) return minimalCache.get(n);
+        const phiP = getCyclotomicPoly(n);
+        const m = (phiP.length - 1) / 2;
+        const C = [[2n], [0n, 1n]];
+        for (let k = 2; k <= m; k++) {
+          const p1 = C[k - 1], p2 = C[k - 2], next = new Array(k + 1).fill(0n);
+          for (let i = 0; i < p1.length; i++) next[i + 1] += p1[i];
+          for (let i = 0; i < p2.length; i++) next[i] -= p2[i];
+          C.push(next);
+        }
+        const psi = new Array(m + 1).fill(0n);
+        psi[0] += phiP[m];
+        for (let k = 1; k <= m; k++) {
+          const coeff = phiP[m + k];
+          if (coeff === 0n) continue;
+          const ck = C[k];
+          for (let i = 0; i < ck.length; i++) psi[i] += coeff * ck[i];
+        }
+        const trimmed = polyTrim(psi);
+        minimalCache.set(n, trimmed);
+        return trimmed;
+      }
+      function formatPoly(coeffs, v = "x") {
+        const out = [];
+        for (let i = coeffs.length - 1; i >= 0; i--) {
+          const c = coeffs[i];
+          if (c === 0n) continue;
+          const neg = c < 0n, absC = neg ? -c : c;
+          const term = i === 0 ? absC.toString() : `${absC === 1n ? "" : absC}${v}${i > 1 ? toSup(i) : ""}`;
+          out.push(out.length === 0 ? (neg ? `−${term}` : term) : (neg ? ` − ${term}` : ` + ${term}`));
+        }
+        return out.length ? out.join("") : "0";
+      }
+      function evalPoly(coeffs, x) {
+        let acc = 0;
+        for (let i = coeffs.length - 1; i >= 0; i--) acc = acc * x + Number(coeffs[i]);
+        return acc;
+      }
+      function modPow(base, exp, mod) {
+        let res = 1, b = base % mod, e = exp;
+        while (e > 0) { if (e & 1) res = (res * b) % mod; b = (b * b) % mod; e >>= 1; }
+        return res;
+      }
+      function multOrder(a, n) {
+        if (gcd(a, n) !== 1) return 0;
+        let cur = a % n, k = 1;
+        while (cur !== 1 && k <= n) { cur = (cur * a) % n; k++; }
+        return cur === 1 ? k : 0;
+      }
+      function getPrimitiveRoots(p) {
+        const roots = [], phi = p - 1;
+        for (let g = 2; g < p; g++) if (multOrder(g, p) === phi) roots.push(g);
+        return roots;
+      }
+
+      /* =====================================================================
+       * 3. EXACT RICHMOND (1893) 17-GON GEOMETRY
+       * ===================================================================== */
+      const R17 = (() => {
+        const theta = Math.atan(4) / 4; // ∠OJE = (1/4) ∠OJA
+        const xJ = 0, yJ = 0.25;
+        const xE = 0.25 * Math.tan(theta);
+        const xF = -0.25 * Math.tan(Math.PI / 4 - theta);
+        const mX = (xF + 1) / 2;
+        const rAF = (1 - xF) / 2;
+        const yK = Math.sqrt(-xF);
+        const rE = Math.hypot(xE, yK);
+        const xN3 = xE + rE;
+        const xN5 = xE - rE;
+        const p3 = { x: Math.cos((6 * Math.PI) / 17), y: Math.sin((6 * Math.PI) / 17) };
+        const p4 = { x: Math.cos((8 * Math.PI) / 17), y: Math.sin((8 * Math.PI) / 17) };
+        const p5 = { x: Math.cos((10 * Math.PI) / 17), y: Math.sin((10 * Math.PI) / 17) };
+        const midP3P5 = { x: (p3.x + p5.x) / 2, y: (p3.y + p5.y) / 2 };
+        return {
+          theta, xJ, yJ, xE, xF, mX, rAF, yK, rE, xN3, xN5,
+          p3, p4, p5, midP3P5,
+          sideLen: Math.hypot(p3.x - p4.x, p3.y - p4.y),
+          pts: {
+            O: { id: "O", x: 0, y: 0, role: "Center of unit circle" },
+            A: { id: "A", x: 1, y: 0, role: "Vertex P₀ = (1, 0)" },
+            B: { id: "B", x: 0, y: 1, role: "Top of vertical radius OB" },
+            J: { id: "J", x: xJ, y: yJ, role: "Quarter radius OJ = ¼ OB" },
+            E: { id: "E", x: xE, y: 0, role: "∠OJE = ¼∠OJA; x_E = ¼ tan θ" },
+            F: { id: "F", x: xF, y: 0, role: "∠EJF = 45°; x_F = −¼ tan(45°−θ)" },
+            K: { id: "K", x: 0, y: yK, role: "Circle(AF) ∩ OB; y_K = √(−x_F)" },
+            N3: { id: "N₃", x: xN3, y: 0, role: "x_E + r_E = cos(6π/17)" },
+            N5: { id: "N₅", x: xN5, y: 0, role: "x_E − r_E = cos(10π/17)" },
+          }
+        };
+      })();
+
+      const STEPS_17 = [
+        { title: "Unit circle & radii", desc: "Unit circle centered at O(0,0) with perpendicular radii OA (to P₀) and OB." },
+        { title: "Locate J(0, 1/4)", desc: "Bisect OB twice to place J = (0, ¼) and draw segment JA." },
+        { title: "Quarter angle → E", desc: "Bisect ∠OJA twice so θ = ∠OJE = ¼ arctan(4); meet OA at E = (¼ tan θ, 0)." },
+        { title: "45° angle → F", desc: "Construct ∠EJF = 45° across OJ to cut negative x-axis at F = (−¼ tan(45°−θ), 0)." },
+        { title: "Circle (AF) → K", desc: "Circle on diameter AF (sky-cyan) cuts OB at K = (0, √(−x_F))." },
+        { title: "Circle (E, EK) → N₃, N₅", desc: "Circle centered at E through K (amber) cuts horizontal axis at N₃ and N₅." },
+        { title: "Perpendiculars & bisector O→P₄", desc: "Raise coral perpendiculars from N₃, N₅ to P₃, P₅; bisect ∠P₃OP₅ from O (mint ray) to P₄." },
+        { title: "Complete regular 17-gon", desc: "Step chord |P₃P₄| around the unit circle to obtain all 17 vertices." },
+      ];
+
+      function buildSteps(n) {
+        if (n === 17) return STEPS_17;
+        const info = getInfo(n);
+        if (!info.isSC) {
+          return [
+            { title: "Inscribed polygon", desc: `Regular ${n}-gon inscribed in the unit circle.` },
+            { title: "Obstruction projection", desc: `Project P₁ to cos(2π/${n}) ≈ ${Math.cos((2 * Math.PI) / n).toFixed(6)}. Blocked: ${info.clause}.` }
+          ];
+        }
+        if (n === 5) return [
+          { title: "Unit circle & axes", desc: "Orthogonal diameters through A(1,0) and B(0,1)." },
+          { title: "Midpoint M(−1/2, 0)", desc: "Bisect the negative horizontal radius to place M and join MB." },
+          { title: "Ptolemy arc → G", desc: "Circle (M, MB) cuts OA at G = ((√5−1)/2, 0); chord BG equals side s₅." },
+          { title: "Regular pentagon", desc: "Step chord BG around the unit circle to complete the 5-gon." }
+        ];
+        if (n === 15) return [
+          { title: "Inscribed 3-gon", desc: "Equilateral triangle sharing P₀(1,0)." },
+          { title: "Inscribed 5-gon", desc: "Regular pentagon sharing P₀(1,0)." },
+          { title: "Bézout arc 2π/3 − 2π/5", desc: "Difference arc is 4π/15; bisect to obtain central angle 2π/15." },
+          { title: "Complete 15-gon", desc: "Step chord 2π/15 around the circle to finish the 15-gon." }
+        ];
+        return [
+          { title: n % 2 === 0 ? `Base ${n/2}-gon` : "Unit circle", desc: n % 2 === 0 ? `Start from inscribed ${n/2}-gon (dashed cyan) sharing P₀.` : `Regular ${n}-gon (${info.clause}).` },
+          { title: `Complete ${n}-gon`, desc: n % 2 === 0 ? `Bisect every central angle of the ${n/2}-gon to double vertices to ${n}.` : `Step central angle 2π/${n} around the unit circle.` }
+        ];
+      }
+
+      /* =====================================================================
+       * 4. STATE & CAMERA (PAN + CURSOR-ANCHORED ZOOM)
+       * ===================================================================== */
+      const state = {
+        themeName: "Slate",
+        theme: THEMES.Slate,
+        n: 17,
+        step: 8,
+        steps: STEPS_17,
+        showLabels: true,
+        showAux: true,
+        showDots: true,
+        showGrid: true,
+        cam: { scale: 1.0, offsetX: 0, offsetY: 0 }, // scale in [0.6, 16]
+        focusPreset: "full",
+        layout: "poster",
+        rangeMax: 32,
+        lens: "classic",
+        showFamily: true,
+        showMod6: true,
+        activeTab: "tab-construction",
+        playTimer: null,
+        pinnedTarget: null,
+        geoHits: [],
+        galoisPrimeRoot: 3,
+        galoisDivisor: 2,
+        galoisActivePeriod: null,
+        sparsityScale: "log",
+        sparsityData: null,
+      };
+
+      const el = {
+        selTheme: document.getElementById("selTheme"),
+        jumpForm: document.getElementById("jumpForm"),
+        jumpInput: document.getElementById("jumpInput"),
+        jumpError: document.getElementById("jumpError"),
+        geoTitle: document.getElementById("geoTitle"),
+        geoStatusBadge: document.getElementById("geoStatusBadge"),
+        geoModeBadge: document.getElementById("geoModeBadge"),
+        btnZoomOut: document.getElementById("btnZoomOut"),
+        btnZoomIn: document.getElementById("btnZoomIn"),
+        zoomReadout: document.getElementById("zoomReadout"),
+        btnResetCam: document.getElementById("btnResetCam"),
+        chkGrid: document.getElementById("chkGrid"),
+        geoCanvasWrap: document.getElementById("geoCanvasWrap"),
+        geoCanvas: document.getElementById("geoCanvas"),
+        canvasHud: document.getElementById("canvasHud"),
+        btnPrev: document.getElementById("btnPrev"),
+        btnPlay: document.getElementById("btnPlay"),
+        btnNext: document.getElementById("btnNext"),
+        stepSlider: document.getElementById("stepSlider"),
+        stepBadge: document.getElementById("stepBadge"),
+        chkLabels: document.getElementById("chkLabels"),
+        chkAux: document.getElementById("chkAux"),
+        chkDots: document.getElementById("chkDots"),
+        stepCaption: document.getElementById("stepCaption"),
+        pinReadout: document.getElementById("pinReadout"),
+        overviewRangeBadge: document.getElementById("overviewRangeBadge"),
+        selRange: document.getElementById("selRange"),
+        selLens: document.getElementById("selLens"),
+        chkFamily: document.getElementById("chkFamily"),
+        chkMod6: document.getElementById("chkMod6"),
+        mod6Wrap: document.getElementById("mod6Wrap"),
+        overviewBody: document.getElementById("overviewBody"),
+        overviewLegend: document.getElementById("overviewLegend"),
+        overviewStats: document.getElementById("overviewStats"),
+        invSelected: document.getElementById("invSelected"),
+        invAngle: document.getElementById("invAngle"),
+        invFactor: document.getElementById("invFactor"),
+        invOddPart: document.getElementById("invOddPart"),
+        invSC: document.getElementById("invSC"),
+        invClause: document.getElementById("invClause"),
+        invPhi: document.getElementById("invPhi"),
+        invDeg: document.getElementById("invDeg"),
+        invDepth: document.getElementById("invDepth"),
+        invDepthSub: document.getElementById("invDepthSub"),
+        invOrigami: document.getElementById("invOrigami"),
+        btnFamilyBase: document.getElementById("btnFamilyBase"),
+        tabConstruction: document.getElementById("tab-construction"),
+        tabGalois: document.getElementById("tab-galois"),
+        fermatTbody: document.getElementById("fermatTbody"),
+        fermatCheckForm: document.getElementById("fermatCheckForm"),
+        fermatCheckInput: document.getElementById("fermatCheckInput"),
+        fermatCheckResult: document.getElementById("fermatCheckResult"),
+        known31Grid: document.getElementById("known31Grid"),
+        sparsityWrap: document.getElementById("sparsityWrap"),
+        sparsityCanvas: document.getElementById("sparsityCanvas"),
+        sparsityTbody: document.getElementById("sparsityTbody"),
+        mod6Tbody: document.getElementById("mod6Tbody"),
+        tooltip: document.getElementById("appTooltip"),
+      };
+
+      /* =====================================================================
+       * 5. TOOLTIP & HiDPI CANVAS UTILITIES (DARK PILL LABELS — NO WHITE!)
+       * ===================================================================== */
+      function showTooltip(html, cx, cy) {
+        const tt = el.tooltip;
+        tt.innerHTML = html;
+        tt.style.opacity = "1";
+        const r = tt.getBoundingClientRect();
+        let left = cx + 14, top = cy - r.height - 10;
+        if (left + r.width > window.innerWidth - 8) left = cx - r.width - 14;
+        if (left < 8) left = 8;
+        if (top < 8) top = cy + 16;
+        if (top + r.height > window.innerHeight - 8) top = window.innerHeight - r.height - 8;
+        tt.style.left = `${left}px`;
+        tt.style.top = `${top}px`;
+      }
+      const hideTooltip = () => { el.tooltip.style.opacity = "0"; };
+
+      function setupCanvas(canvas, wrap) {
+        const rect = wrap.getBoundingClientRect();
+        const w = Math.floor(rect.width), h = Math.floor(rect.height);
+        if (w < 16 || h < 16) return null;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const tw = Math.round(w * dpr), th = Math.round(h * dpr);
+        if (canvas.width !== tw || canvas.height !== th) {
+          canvas.width = tw; canvas.height = th;
+        }
+        const ctx = canvas.getContext("2d");
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx, w, h };
+      }
+
+      // Dark rounded pill badge — zero white halos anywhere!
+      function drawPillLabel(ctx, text, x, y, textColor, accentColor, font = "600 11px ui-monospace, Menlo, Consolas, monospace") {
+        if (!state.showLabels) return;
+        const T = state.theme;
+        ctx.save();
+        ctx.font = font;
+        const metrics = ctx.measureText(text);
+        const padX = 5, padY = 2.5;
+        const pw = metrics.width + padX * 2;
+        const ph = 15 + padY;
+        const rx = x - pw / 2;
+        const ry = y - ph / 2;
+
+        ctx.fillStyle = T.pillBg;
+        ctx.strokeStyle = accentColor;
+        ctx.globalAlpha = 0.96;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(rx, ry, pw, ph, 4);
+        else ctx.rect(rx, ry, pw, ph);
+        ctx.fill();
+        ctx.globalAlpha = 0.62;
+        ctx.stroke();
+
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = textColor;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(text, x, y + 0.5);
+        ctx.restore();
+      }
+
+      /* Camera helpers */
+      function getBaseScale(w, h) {
+        return Math.max(40, (Math.min(w, h) - 86) / 2);
+      }
+      function worldToScreen(wx, wy, w, h) {
+        const pxPerUnit = getBaseScale(w, h) * state.cam.scale;
+        return {
+          x: w / 2 + (wx - state.cam.offsetX) * pxPerUnit,
+          y: h / 2 - (wy - state.cam.offsetY) * pxPerUnit,
+          pxPerUnit
+        };
+      }
+      function screenToWorld(sx, sy, w, h) {
+        const pxPerUnit = getBaseScale(w, h) * state.cam.scale;
+        return {
+          x: state.cam.offsetX + (sx - w / 2) / pxPerUnit,
+          y: state.cam.offsetY - (sy - h / 2) / pxPerUnit
+        };
+      }
+      function updateZoomReadout() {
+        el.zoomReadout.textContent = `${Math.round(state.cam.scale * 100)}%`;
+        document.querySelectorAll("[data-focus]").forEach((b) => {
+          b.classList.toggle("active-cyan", b.dataset.focus === state.focusPreset);
+        });
+      }
+      function applyFocusPreset(preset) {
+        state.focusPreset = preset;
+        if (preset === "full") {
+          state.cam = { scale: 1.0, offsetX: 0, offsetY: 0 };
+        } else if (preset === "center") {
+          state.cam = { scale: 3.2, offsetX: 0.03, offsetY: 0.16 };
+        } else if (preset === "apex") {
+          state.cam = { scale: 3.2, offsetX: 0.08, offsetY: 0.88 };
+        }
+        updateZoomReadout();
+        renderGeoCanvas();
+      }
+      function zoomAt(factor, anchorSx, anchorSy) {
+        const rect = el.geoCanvasWrap.getBoundingClientRect();
+        const w = rect.width, h = rect.height;
+        const sx = anchorSx !== undefined ? anchorSx : w / 2;
+        const sy = anchorSy !== undefined ? anchorSy : h / 2;
+        const before = screenToWorld(sx, sy, w, h);
+        const nextScale = Math.max(0.6, Math.min(16, state.cam.scale * factor));
+        state.cam.scale = nextScale;
+        const pxPerUnit = getBaseScale(w, h) * nextScale;
+        state.cam.offsetX = before.x - (sx - w / 2) / pxPerUnit;
+        state.cam.offsetY = before.y + (sy - h / 2) / pxPerUnit;
+        state.focusPreset = "custom";
+        updateZoomReadout();
+        renderGeoCanvas();
+      }
+
+      /* =====================================================================
+       * 6. MAIN HiDPI GEOMETRY CANVAS RENDERER
+       * ===================================================================== */
+      function renderGeoCanvas() {
+        const setup = setupCanvas(el.geoCanvas, el.geoCanvasWrap);
+        if (!setup) return;
+        const { ctx, w, h } = setup;
+        const T = state.theme;
+        const n = state.n;
+        const info = getInfo(n);
+        const s = state.step;
+        const hits = [];
+
+        ctx.fillStyle = T.canvasBg;
+        ctx.fillRect(0, 0, w, h);
+
+        const toS = (wx, wy) => worldToScreen(wx, wy, w, h);
+        const origin = toS(0, 0);
+        const pxU = origin.pxPerUnit;
+
+        // Subtle polar & Cartesian grid
+        if (state.showGrid) {
+          ctx.save();
+          ctx.strokeStyle = T.grid;
+          ctx.lineWidth = 1;
+          // Concentric polar circles
+          for (const radR of [0.25, 0.5, 0.75, 1.0]) {
+            ctx.beginPath();
+            ctx.arc(origin.x, origin.y, radR * pxU, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+          // Cartesian grid lines (adaptive step)
+          const stepW = state.cam.scale >= 3 ? 0.25 : 0.5;
+          const leftW = screenToWorld(0, 0, w, h).x;
+          const rightW = screenToWorld(w, 0, w, h).x;
+          const topW = screenToWorld(0, 0, w, h).y;
+          const botW = screenToWorld(0, h, w, h).y;
+          const xStart = Math.floor(leftW / stepW) * stepW;
+          const yStart = Math.floor(botW / stepW) * stepW;
+          for (let gx = xStart; gx <= rightW; gx += stepW) {
+            const p = toS(gx, 0);
+            ctx.beginPath(); ctx.moveTo(p.x, 0); ctx.lineTo(p.x, h); ctx.stroke();
+          }
+          for (let gy = yStart; gy <= topW; gy += stepW) {
+            const p = toS(0, gy);
+            ctx.beginPath(); ctx.moveTo(0, p.y); ctx.lineTo(w, p.y); ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        // Main axes
+        ctx.save();
+        ctx.strokeStyle = T.circleStroke;
+        ctx.globalAlpha = 0.42;
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        ctx.moveTo(0, origin.y); ctx.lineTo(w, origin.y);
+        ctx.moveTo(origin.x, 0); ctx.lineTo(origin.x, h);
+        ctx.stroke();
+        ctx.restore();
+
+        // Unit circle
+        ctx.save();
+        ctx.strokeStyle = T.circleStroke;
+        ctx.lineWidth = 1.45;
+        ctx.beginPath();
+        ctx.arc(origin.x, origin.y, pxU, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+
+        const drawFull = n <= 512;
+        const verts = [];
+        if (drawFull) {
+          for (let k = 0; k < n; k++) {
+            const ang = (2 * Math.PI * k) / n;
+            verts.push({ k, ang, x: Math.cos(ang), y: Math.sin(ang) });
+          }
+        }
+
+        // Gaussian period overlay (if active from Tab 2)
+        if (state.galoisActivePeriod && state.galoisActivePeriod.length > 1 && drawFull) {
+          ctx.save();
+          ctx.strokeStyle = T.constructCircle;
+          ctx.globalAlpha = 0.72;
+          ctx.lineWidth = 1.5;
+          const arr = state.galoisActivePeriod;
+          for (let i = 0; i < arr.length; i++) {
+            const a = toS(Math.cos((2 * Math.PI * arr[i]) / n), Math.sin((2 * Math.PI * arr[i]) / n));
+            const b = toS(Math.cos((2 * Math.PI * arr[(i + 1) % arr.length]) / n), Math.sin((2 * Math.PI * arr[(i + 1) % arr.length]) / n));
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        if (n === 17) {
+          // Step 8: Regular 17-gon
+          if (s >= 8) {
+            ctx.save();
+            ctx.beginPath();
+            verts.forEach((v, i) => {
+              const p = toS(v.x, v.y);
+              if (i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
+            });
+            ctx.closePath();
+            ctx.fillStyle = T.polygonGoldFill;
+            ctx.fill();
+            ctx.strokeStyle = T.polygonGold;
+            ctx.lineWidth = 1.7;
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          if (state.showAux) {
+            // Step 2: JA
+            if (s >= 2) {
+              const pJ = toS(R17.xJ, R17.yJ), pA = toS(1, 0);
+              ctx.save();
+              ctx.strokeStyle = T.textMuted;
+              ctx.globalAlpha = 0.7;
+              ctx.lineWidth = 1.15;
+              ctx.beginPath(); ctx.moveTo(pJ.x, pJ.y); ctx.lineTo(pA.x, pA.y); ctx.stroke();
+              ctx.restore();
+            }
+            // Step 3: JE
+            if (s >= 3) {
+              const pJ = toS(R17.xJ, R17.yJ), pE = toS(R17.xE, 0);
+              ctx.save();
+              ctx.strokeStyle = T.constructCircle;
+              ctx.lineWidth = 1.3;
+              ctx.beginPath(); ctx.moveTo(pJ.x, pJ.y); ctx.lineTo(pE.x, pE.y); ctx.stroke();
+              ctx.restore();
+            }
+            // Step 4: JF + 45° sector in accentMint
+            if (s >= 4) {
+              const pJ = toS(R17.xJ, R17.yJ), pF = toS(R17.xF, 0);
+              ctx.save();
+              ctx.strokeStyle = T.constructCircle;
+              ctx.lineWidth = 1.3;
+              ctx.beginPath(); ctx.moveTo(pJ.x, pJ.y); ctx.lineTo(pF.x, pF.y); ctx.stroke();
+
+              const angE = Math.atan2(R17.yJ, R17.xE);
+              const angF = Math.PI - Math.atan2(R17.yJ, -R17.xF);
+              const rW = Math.max(20, Math.min(44, 0.14 * pxU));
+              ctx.fillStyle = T.mintSoft;
+              ctx.strokeStyle = T.accentMint;
+              ctx.lineWidth = 1.4;
+              ctx.beginPath();
+              ctx.moveTo(pJ.x, pJ.y);
+              ctx.arc(pJ.x, pJ.y, rW, angE, angF);
+              ctx.closePath();
+              ctx.fill();
+              ctx.beginPath();
+              ctx.arc(pJ.x, pJ.y, rW, angE, angF);
+              ctx.stroke();
+
+              const midAng = (angE + angF) / 2;
+              drawPillLabel(ctx, "45°", pJ.x + Math.cos(midAng) * (rW + 18), pJ.y + Math.sin(midAng) * (rW + 18), T.accentMint, T.accentMint, "600 10.5px ui-monospace, monospace");
+              ctx.restore();
+            }
+            // Step 5: Circle on diameter AF in luminous constructCircle cyan
+            if (s >= 5) {
+              const cAF = toS(R17.mX, 0);
+              ctx.save();
+              ctx.strokeStyle = T.constructCircle;
+              ctx.globalAlpha = 0.85;
+              ctx.lineWidth = 1.4;
+              ctx.beginPath(); ctx.arc(cAF.x, cAF.y, R17.rAF * pxU, 0, Math.PI * 2); ctx.stroke();
+              ctx.restore();
+            }
+            // Step 6: Circle centered at E through K in warm amber quadCircle
+            if (s >= 6) {
+              const cE = toS(R17.xE, 0);
+              ctx.save();
+              ctx.strokeStyle = T.quadCircle;
+              ctx.globalAlpha = 0.9;
+              ctx.lineWidth = 1.5;
+              ctx.beginPath(); ctx.arc(cE.x, cE.y, R17.rE * pxU, 0, Math.PI * 2); ctx.stroke();
+              ctx.restore();
+            }
+          }
+
+          // Step 7: Coral vertical perpendiculars + EXACT O→P₄ bisector ray (mint dashed) + chord P₃P₄
+          if (s >= 7) {
+            const pN3 = toS(R17.xN3, 0), pP3 = toS(R17.p3.x, R17.p3.y);
+            const pN5 = toS(R17.xN5, 0), pP5 = toS(R17.p5.x, R17.p5.y);
+            const pP4 = toS(R17.p4.x, R17.p4.y);
+
+            ctx.save();
+            ctx.strokeStyle = T.accentCoral;
+            ctx.lineWidth = 2.0;
+            ctx.beginPath();
+            ctx.moveTo(pN3.x, pN3.y); ctx.lineTo(pP3.x, pP3.y);
+            ctx.moveTo(pN5.x, pN5.y); ctx.lineTo(pP5.x, pP5.y);
+            ctx.stroke();
+
+            // Exact angle bisector ray from O(0,0) through midpoint of chord P₃P₅ to P₄
+            ctx.strokeStyle = T.accentMint;
+            ctx.setLineDash([5, 4]);
+            ctx.lineWidth = 1.55;
+            ctx.beginPath();
+            ctx.moveTo(origin.x, origin.y);
+            ctx.lineTo(pP4.x, pP4.y);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Vivid side chord |P₃P₄|
+            ctx.strokeStyle = T.accentCoral;
+            ctx.lineWidth = 2.6;
+            ctx.beginPath();
+            ctx.moveTo(pP3.x, pP3.y);
+            ctx.lineTo(pP4.x, pP4.y);
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          // Non-overlapping dark pill labels for key Richmond points
+          const auxSpecs = [
+            { minS: 1, pt: R17.pts.O, color: T.textMuted, dx: -16, dy: 16 },
+            { minS: 1, pt: R17.pts.B, color: T.textPrimary, dx: -18, dy: -14 },
+            { minS: 2, pt: R17.pts.J, color: T.accentMint, dx: -20, dy: -4 },
+            { minS: 3, pt: R17.pts.E, color: T.quadCircle, dx: 18, dy: 18 },
+            { minS: 4, pt: R17.pts.F, color: T.constructCircle, dx: -20, dy: 18 },
+            { minS: 5, pt: R17.pts.K, color: T.accentCoral, dx: 19, dy: -10 },
+            { minS: 6, pt: R17.pts.N3, color: T.accentCoral, dx: 2, dy: 22 },
+            { minS: 6, pt: R17.pts.N5, color: T.accentCoral, dx: -10, dy: -18 },
+          ];
+          for (const a of auxSpecs) {
+            if (s < a.minS) continue;
+            const p = toS(a.pt.x, a.pt.y);
+            ctx.fillStyle = a.color;
+            ctx.beginPath(); ctx.arc(p.x, p.y, 3.6, 0, Math.PI * 2); ctx.fill();
+            drawPillLabel(ctx, a.pt.id, p.x + a.dx, p.y + a.dy, a.color, a.color, "italic 700 11px Georgia, serif");
+            hits.push({ id: a.pt.id, x: a.pt.x, y: a.pt.y, role: a.pt.role, sx: p.x, sy: p.y });
+          }
+        } else if (n === 5) {
+          if (state.showAux && s >= 2) {
+            const pM = toS(-0.5, 0), pB = toS(0, 1);
+            ctx.fillStyle = T.constructCircle;
+            ctx.beginPath(); ctx.arc(pM.x, pM.y, 3.8, 0, Math.PI * 2); ctx.fill();
+            drawPillLabel(ctx, "M(−½,0)", pM.x, pM.y + 20, T.constructCircle, T.constructCircle);
+            ctx.strokeStyle = T.constructCircle; ctx.lineWidth = 1.25;
+            ctx.beginPath(); ctx.moveTo(pM.x, pM.y); ctx.lineTo(pB.x, pB.y); ctx.stroke();
+          }
+          if (state.showAux && s >= 3) {
+            const radM = Math.hypot(0.5, 1), pM = toS(-0.5, 0), pB = toS(0, 1);
+            const pG = toS(radM - 0.5, 0);
+            ctx.strokeStyle = T.quadCircle; ctx.lineWidth = 1.45;
+            ctx.beginPath(); ctx.arc(pM.x, pM.y, radM * pxU, 0, Math.PI * 2); ctx.stroke();
+            ctx.strokeStyle = T.accentCoral; ctx.lineWidth = 2.4;
+            ctx.beginPath(); ctx.moveTo(pB.x, pB.y); ctx.lineTo(pG.x, pG.y); ctx.stroke();
+            ctx.fillStyle = T.accentCoral;
+            ctx.beginPath(); ctx.arc(pG.x, pG.y, 4, 0, Math.PI * 2); ctx.fill();
+            drawPillLabel(ctx, "G", pG.x, pG.y + 18, T.accentCoral, T.accentCoral);
+          }
+          if (s >= 4) {
+            ctx.beginPath();
+            verts.forEach((v, i) => { const p = toS(v.x, v.y); if (i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y); });
+            ctx.closePath();
+            ctx.fillStyle = T.polygonGoldFill; ctx.fill();
+            ctx.strokeStyle = T.polygonGold; ctx.lineWidth = 1.8; ctx.stroke();
+          }
+        } else if (n === 15) {
+          if (state.showAux && s >= 1) {
+            ctx.save(); ctx.strokeStyle = T.accentCoral; ctx.setLineDash([5, 4]); ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            for (let i = 0; i < 3; i++) { const p = toS(Math.cos(2*Math.PI*i/3), Math.sin(2*Math.PI*i/3)); if (i===0) ctx.moveTo(p.x,p.y); else ctx.lineTo(p.x,p.y); }
+            ctx.closePath(); ctx.stroke(); ctx.restore();
+          }
+          if (state.showAux && s >= 2) {
+            ctx.save(); ctx.strokeStyle = T.constructCircle; ctx.setLineDash([5, 4]); ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            for (let i = 0; i < 5; i++) { const p = toS(Math.cos(2*Math.PI*i/5), Math.sin(2*Math.PI*i/5)); if (i===0) ctx.moveTo(p.x,p.y); else ctx.lineTo(p.x,p.y); }
+            ctx.closePath(); ctx.stroke(); ctx.restore();
+          }
+          if (s >= 3) {
+            ctx.save();
+            ctx.strokeStyle = T.accentMint; ctx.lineWidth = 3.2;
+            ctx.beginPath(); ctx.arc(origin.x, origin.y, pxU, -2*Math.PI/3, -2*Math.PI/5); ctx.stroke();
+            ctx.strokeStyle = T.accentCoral; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.arc(origin.x, origin.y, pxU, -2*Math.PI/15, 0); ctx.stroke();
+            ctx.restore();
+          }
+          if (s >= 4) {
+            ctx.beginPath();
+            verts.forEach((v, i) => { const p = toS(v.x, v.y); if (i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y); });
+            ctx.closePath();
+            ctx.fillStyle = T.polygonGoldFill; ctx.fill();
+            ctx.strokeStyle = T.polygonGold; ctx.lineWidth = 1.7; ctx.stroke();
+          }
+        } else {
+          ctx.beginPath();
+          if (drawFull) verts.forEach((v, i) => { const p = toS(v.x, v.y); if (i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y); });
+          else ctx.arc(origin.x, origin.y, pxU, 0, Math.PI * 2);
+          if (drawFull) ctx.closePath();
+          ctx.fillStyle = info.isSC ? T.polygonGoldFill : T.nonConstructFill;
+          ctx.strokeStyle = info.isSC ? T.polygonGold : T.nonConstructStroke;
+          ctx.lineWidth = 1.65;
+          ctx.fill(); ctx.stroke();
+
+          if (!info.isSC && s >= 2 && drawFull) {
+            const p1 = toS(verts[1].x, verts[1].y), px1 = toS(verts[1].x, 0);
+            ctx.save();
+            ctx.strokeStyle = T.constructCircle; ctx.setLineDash([4, 3]); ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(px1.x, px1.y); ctx.lineTo(p1.x, p1.y); ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.fillStyle = T.constructCircle;
+            ctx.beginPath(); ctx.arc(px1.x, px1.y, 4, 0, Math.PI * 2); ctx.fill();
+            drawPillLabel(ctx, `cos(2π/${n})`, px1.x, px1.y + 18, T.constructCircle, T.constructCircle);
+            drawPillLabel(ctx, `${info.clause} · deg=${info.deg}`, origin.x, origin.y, T.accentCoral, T.accentCoral);
+            ctx.restore();
+          }
+        }
+
+        // Vertices
+        if (drawFull && state.showDots) {
+          const periodSet = state.galoisActivePeriod ? new Set(state.galoisActivePeriod) : null;
+          for (const v of verts) {
+            const p = toS(v.x, v.y);
+            const isKey = n === 17 && s >= 7 && (v.k === 3 || v.k === 4 || v.k === 5);
+            const inP = periodSet ? periodSet.has(v.k) : false;
+            const isPin = state.pinnedTarget && state.pinnedTarget.id === `P${toSub(v.k)}`;
+            const dr = isKey || inP ? 4.4 : n <= 24 ? 3.3 : 2.1;
+
+            if (isPin) {
+              ctx.strokeStyle = T.accentMint; ctx.lineWidth = 2;
+              ctx.beginPath(); ctx.arc(p.x, p.y, dr + 4, 0, Math.PI * 2); ctx.stroke();
+            }
+            ctx.fillStyle = isKey ? T.accentCoral : inP ? T.constructCircle : info.isSC ? T.polygonGold : T.nonConstructStroke;
+            ctx.beginPath(); ctx.arc(p.x, p.y, dr, 0, Math.PI * 2); ctx.fill();
+
+            if (n <= 18 || isKey || inP || v.k === 0) {
+              const lp = toS(v.x * 1.13, v.y * 1.13);
+              drawPillLabel(ctx, `P${toSub(v.k)}`, lp.x, lp.y, isKey ? T.accentCoral : inP ? T.constructCircle : T.textPrimary, isKey ? T.accentCoral : inP ? T.constructCircle : T.borderStrong, "600 10.5px ui-monospace, monospace");
+            }
+            hits.push({ id: `P${toSub(v.k)}`, x: v.x, y: v.y, deg: (360 * v.k) / n, role: `Vertex P${toSub(v.k)} of ${n}-gon`, sx: p.x, sy: p.y });
+          }
+        }
+        state.geoHits = hits;
+      }
+
+      /* =====================================================================
+       * 7. RIGHT HERO: PATTERN OVERVIEW GRID (SVG MINI POLYGONS)
+       * ===================================================================== */
+      function buildMiniPolySvg(n, info, size = 46) {
+        const T = state.theme;
+        const pts = [];
+        for (let k = 0; k < n; k++) {
+          const a = -Math.PI / 2 + (2 * Math.PI * k) / n;
+          pts.push(`${Math.cos(a).toFixed(4)},${Math.sin(a).toFixed(4)}`);
+        }
+        let fill = T.nonConstructFill, stroke = T.nonConstructStroke;
+        if (state.lens === "classic") {
+          if (info.isSC) { fill = T.polygonGoldFill; stroke = T.polygonGold; }
+        } else if (state.lens === "failure") {
+          if (info.isSC) { fill = T.polygonGoldFill; stroke = T.polygonGold; }
+          else if (info.failureType === "repeated") { fill = T.quadSoft; stroke = T.quadCircle; }
+          else { fill = T.nonConstructFill; stroke = T.nonConstructStroke; }
+        } else {
+          if (info.isSC) {
+            const d = info.towerStepsReal ?? 0;
+            fill = T.constructSoft; stroke = d >= 3 ? T.polygonGold : T.accentMint;
+          }
+        }
+        const sw = n <= 12 ? 0.085 : n <= 24 ? 0.072 : 0.055;
+        return `<svg viewBox="-1.32 -1.32 2.64 2.64" width="${size}" height="${size}" overflow="visible" aria-hidden="true">
+          <polygon points="${pts.join(" ")}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round" />
+        </svg>`;
+      }
+
+      function getFamilySet(nVal) {
+        const s = new Set();
+        if (!state.showFamily || nVal > state.rangeMax) return s;
+        let cur = oddCore(nVal);
+        while (cur <= state.rangeMax) { if (cur >= 3) s.add(cur); cur *= 2; }
+        return s;
+      }
+
+      function renderTileBtn(k, famSet, compact = false) {
+        const info = getInfo(k);
+        const isSel = k === state.n;
+        const isFam = !isSel && famSet.has(k);
+        const cls = ["poly-tile", compact ? "compact" : "", isSel ? "is-selected" : "", isFam ? "is-family" : ""].filter(Boolean).join(" ");
+        const badge = state.lens === "depth" && info.isSC
+          ? `<span class="tile-badge">d=${info.towerStepsReal}</span>`
+          : state.lens === "failure" && !info.isSC
+            ? `<span class="tile-badge">${info.failureType === "repeated" ? "p²" : "p"}</span>`
+            : "";
+        return `<button type="button" class="${cls}" data-tile-n="${k}" aria-label="Regular ${k}-gon">
+          ${badge}${buildMiniPolySvg(k, info, compact ? 36 : 46)}
+          <span class="tile-label ${k === 17 ? "is-17" : ""}">${k}</span>
+        </button>`;
+      }
+
+      function renderOverview() {
+        const maxN = state.rangeMax, compact = maxN > 64, famSet = getFamilySet(state.n);
+        el.overviewRangeBadge.textContent = `3–${maxN}`;
+        el.mod6Wrap.style.display = (state.layout === "poster" && maxN === 32) ? "inline-flex" : "none";
+
+        let scCount = 0;
+        for (let k = 3; k <= maxN; k++) if (getInfo(k).isSC) scCount++;
+
+        if (state.layout === "poster") {
+          const isSix = maxN === 32;
+          const head = (isSix && state.showMod6) ? `<div class="mod6-head"><span>n≡3</span><span>n≡4</span><span class="prime-lane">n≡5</span><span>n≡0</span><span class="prime-lane">n≡1</span><span>n≡2</span></div>` : "";
+          const tiles = [];
+          for (let k = 3; k <= maxN; k++) tiles.push(renderTileBtn(k, famSet, compact));
+          el.overviewBody.innerHTML = `${head}<div class="poster-grid ${isSix ? "cols-6" : "cols-auto"}">${tiles.join("")}</div>`;
+        } else if (state.layout === "matrix") {
+          const cols = [1, 2, 4, 8, 16, 32, 64].filter((p) => p <= maxN);
+          const rows = [];
+          for (let m = 1; m <= maxN; m += 2) {
+            if (!cols.some((p) => m * p >= 3 && m * p <= maxN)) continue;
+            const mInfo = getInfo(m);
+            const cells = cols.map((p) => {
+              const val = m * p;
+              if (val < 3 || val > maxN) return `<td><span class="muted" style="opacity:.3;">—</span></td>`;
+              const isSel = val === state.n, isFam = !isSel && famSet.has(val);
+              return `<td><button type="button" class="matrix-btn ${isSel ? "is-selected" : ""} ${isFam ? "is-family" : ""}" data-tile-n="${val}">${buildMiniPolySvg(val, getInfo(val), 30)}<span class="tile-label ${val === 17 ? "is-17" : ""}" style="font-size:0.7rem;">${val}</span></button></td>`;
+            }).join("");
+            rows.push(`<tr><th class="row-head" style="color:${mInfo.isSC ? "var(--polygon-gold)" : "var(--text-muted)"};">m=${m}</th>${cells}</tr>`);
+          }
+          el.overviewBody.innerHTML = `<div class="scroll-x"><table class="matrix-table"><thead><tr><th>odd m</th>${cols.map((p) => `<th>&times;${p}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
+        } else {
+          const groups = [
+            { id: "power2", title: "Powers of 2 (2ᵏ)", badge: "badge-gold", items: [] },
+            { id: "single", title: "Single Fermat Prime × 2ᵏ", badge: "badge-gold", items: [] },
+            { id: "product", title: "Distinct Fermat Products × 2ᵏ", badge: "badge-gold", items: [] },
+            { id: "repeated", title: "Repeated Fermat Prime (p²)", badge: "badge-quad", items: [] },
+            { id: "nonfermat", title: "Non-Fermat Odd Prime Factor", badge: "badge-muted", items: [] },
+          ];
+          const gMap = Object.fromEntries(groups.map((g) => [g.id, g]));
+          for (let k = 3; k <= maxN; k++) gMap[getInfo(k).ruleGroup].items.push(k);
+          el.overviewBody.innerHTML = groups.map((g) => `<div class="rule-group"><div class="rule-group-head"><span>${g.title}</span><span class="badge ${g.badge}">${g.items.length}</span></div><div class="rule-group-grid">${g.items.map((k) => renderTileBtn(k, famSet, true)).join("") || '<span class="muted">None</span>'}</div></div>`).join("");
+        }
+
+        el.overviewLegend.innerHTML = `
+          <span class="legend-item"><span class="swatch" style="background:var(--polygon-gold);"></span>Constructible</span>
+          <span class="legend-item"><span class="swatch" style="background:var(--non-construct);"></span>Non-constructible</span>
+          <span class="legend-item"><span class="swatch" style="background:var(--construct-soft);border:1.5px dashed var(--construct-circle);"></span>Doubling family</span>`;
+        el.overviewStats.textContent = `${scCount} / ${maxN - 2} (${((scCount / (maxN - 2)) * 100).toFixed(1)}%)`;
+
+        el.overviewBody.querySelectorAll("[data-tile-n]").forEach((btn) => {
+          const val = Number(btn.dataset.tileN);
+          btn.addEventListener("click", () => selectN(val));
+          btn.addEventListener("mousemove", (e) => {
+            const inf = getInfo(val);
+            showTooltip(`<strong>n = ${val} · ${getPolyName(val)}</strong><br>${formatFactors(inf.factors)}<br>${inf.isSC ? "Constructible" : "Non-constructible"} · &phi;=${inf.phiVal}`, e.clientX, e.clientY);
+          });
+          btn.addEventListener("mouseleave", hideTooltip);
+        });
+      }
+
+      /* =====================================================================
+       * 8. SUMMARY STRIP & TABS
+       * ===================================================================== */
+      function renderSummaryStrip() {
+        const n = state.n, info = getInfo(n);
+        el.geoTitle.textContent = `n = ${n} · ${getPolyName(n)}`;
+        el.geoStatusBadge.textContent = info.isSC ? "Constructible" : "Non-constructible";
+        el.geoStatusBadge.className = `badge ${info.isSC ? "badge-mint" : "badge-coral"}`;
+        el.geoModeBadge.textContent = n === 17 ? "Richmond (1893)" : n === 5 ? "Ptolemy" : n === 15 ? "Bézout 3×5" : info.isSC ? "Euclidean" : "Obstructed";
+        el.invSelected.textContent = `${n} · ${getPolyName(n)}`;
+        el.invAngle.textContent = `Central ${(360 / n).toFixed(3)}°`;
+        el.invFactor.textContent = formatFactors(info.factors, true);
+        el.invOddPart.textContent = `Odd part m = ${info.oddCoreBig}`;
+        el.invSC.innerHTML = `<span style="color:${info.isSC ? "var(--accent-mint)" : "var(--accent-coral)"};">${info.isSC ? "Constructible" : "Impossible"}</span>`;
+        el.invClause.textContent = info.clause;
+        el.invPhi.textContent = info.phiVal === null ? "—" : info.phiVal.toLocaleString();
+        el.invDeg.textContent = info.deg === null ? "—" : `deg(cos 2π/n) = ${info.deg.toLocaleString()}`;
+        el.invDepth.textContent = info.isSC && info.towerStepsPhi !== null ? `${info.towerStepsPhi} (log₂ φ)` : "Blocked";
+        el.invDepthSub.textContent = info.isSC && info.towerStepsReal !== null ? `Real subfield depth ${info.towerStepsReal}` : info.clause;
+        el.invOrigami.textContent = info.isOrigami ? "Yes (φ = 2ᵃ3ᵇ)" : "No";
+        el.btnFamilyBase.textContent = `Family m=${info.oddCoreBig}`;
+      }
+
+      function renderConstructionTab() {
+        const n = state.n, info = getInfo(n);
+        const rows = state.steps.map((st, idx) => `
+          <tr class="clickable ${state.step === idx + 1 ? "active-row" : ""}" data-jump-step="${idx + 1}">
+            <td class="mono"><strong>${idx + 1}</strong></td>
+            <td><strong>${st.title}</strong></td>
+            <td class="muted">${st.desc}</td>
+          </tr>`).join("");
+
+        let rightHtml = "";
+        if (n === 17) {
+          const s17 = Math.sqrt(17), c = (m) => Math.cos((m * Math.PI) / 17);
+          const radVal = -1/16 + s17/16 + Math.sqrt(34 - 2*s17)/16 + Math.sqrt(17 + 3*s17 - Math.sqrt(34 - 2*s17) - 2*Math.sqrt(34 + 2*s17))/8;
+          const psiErr = Math.abs(evalPoly(getMinimalPoly(17), 2 * c(2)));
+          const checks = [
+            ["x_N3 = cos(6π/17)", R17.xN3, c(6)],
+            ["x_N5 = cos(10π/17)", R17.xN5, c(10)],
+            ["x_P4 = cos(8π/17)", R17.p4.x, c(8)],
+            ["|P₃P₄| = 2 sin(π/17)", R17.sideLen, 2 * Math.sin(Math.PI / 17)],
+            ["|Ψ₁₇(2cos 2π/17)|", psiErr, 0],
+          ];
+          rightHtml = `
+            <h3 class="section-title">Gauss's Exact Nested Radical for cos(2&pi;/17)</h3>
+            <div class="formula-box">
+              cos(2&pi;/17) = &minus;1/16 + (1/16)${rad("17")} + (1/16)${rad("34 &minus; 2&radic;17")} + (1/8)${rad("17 + 3&radic;17 &minus; &radic;(34 &minus; 2&radic;17) &minus; 2&radic;(34 + 2&radic;17)")}
+              <div class="mono muted" style="font-size:0.73rem;margin-top:4px;">Radical = ${radVal.toFixed(15)} &middot; Math.cos = ${c(2).toFixed(15)}</div>
+            </div>
+            <h3 class="section-title">Live Precision Verification (&lt; 10⁻¹⁵)</h3>
+            <div class="table-wrap scroll-x">
+              <table>
+                <thead><tr><th>Quantity</th><th>Richmond</th><th>Exact</th><th>|Error|</th></tr></thead>
+                <tbody>${checks.map(([l, a, b]) => `<tr><td class="mono">${l}</td><td class="mono">${a.toFixed(12)}</td><td class="mono">${b === 0 ? "0" : b.toFixed(12)}</td><td class="mono" style="color:var(--accent-mint);">${Math.abs(a - b).toExponential(2)}</td></tr>`).join("")}</tbody>
+              </table>
+            </div>`;
+        } else {
+          rightHtml = `<div class="callout ${info.isSC ? "mint" : "coral"}"><strong>n = ${n} (${info.isSC ? "Constructible" : "Impossible"}):</strong> ${info.clause}. Degree of cos(2&pi;/${n}) over &Qopf; is <strong>${info.deg}</strong>.</div>`;
+        }
+
+        el.tabConstruction.innerHTML = `<div class="panel-grid-2"><div><h3 class="section-title">Interactive Steps (click row to jump)</h3><div class="table-wrap scroll-x"><table><thead><tr><th>#</th><th>Step</th><th>Description</th></tr></thead><tbody>${rows}</tbody></table></div></div><div>${rightHtml}</div></div>`;
+        el.tabConstruction.querySelectorAll("[data-jump-step]").forEach((tr) => {
+          tr.addEventListener("click", () => {
+            stopPlay(); state.step = Number(tr.dataset.jumpStep);
+            syncStepControls(); renderGeoCanvas(); renderConstructionTab();
+          });
+        });
+      }
+
+      function renderGaloisTab() {
+        const n = state.n, info = getInfo(n);
+        let towerHtml = `<span class="tower-node">&Qopf;</span>`;
+        if (info.isSC && info.towerStepsPhi !== null) {
+          for (let i = 1; i <= info.towerStepsPhi; i++) towerHtml += `<span class="tower-step-tag">&rarr; &times;2</span><span class="tower-node">K<sub>${i}</sub></span>`;
+          towerHtml += `<span class="tower-step-tag">= &Qopf;(&zeta;<sub>${n}</sub>)</span>`;
+        } else {
+          towerHtml += `<span class="tower-step-tag blocked">&rarr; odd factor in &phi;(${n})=${info.phiVal}</span><span class="tower-node">&Qopf;(&zeta;<sub>${n}</sub>)</span>`;
+        }
+
+        let controls = "", chips = "";
+        if (isPrimeNum(n) && n <= 257) {
+          const roots = getPrimitiveRoots(n);
+          if (!roots.includes(state.galoisPrimeRoot)) state.galoisPrimeRoot = roots[0];
+          const g = state.galoisPrimeRoot, phi = n - 1, divs = [];
+          for (let d = 2; d <= Math.min(phi, 16); d++) if (phi % d === 0) divs.push(d);
+          if (!divs.includes(state.galoisDivisor)) state.galoisDivisor = divs[0] || 2;
+          const e = state.galoisDivisor;
+          const powers = Array.from({ length: phi }, (_, i) => modPow(g, i, n));
+          const groups = Array.from({ length: e }, (_, j) => powers.filter((_, i) => i % e === j).sort((a, b) => a - b));
+
+          controls = `<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px;">
+            <label class="muted" style="font-size:0.78rem;">Primitive root g <select id="selG" class="ctrl-select">${roots.slice(0, 16).map((r) => `<option value="${r}" ${r === g ? "selected" : ""}>${r}</option>`).join("")}</select></label>
+            <label class="muted" style="font-size:0.78rem;">Periods e | ${phi} <select id="selE" class="ctrl-select">${divs.map((d) => `<option value="${d}" ${d === e ? "selected" : ""}>${d}</option>`).join("")}</select></label>
+            <button type="button" class="btn sm" id="btnClrPeriod">Clear highlight</button>
+          </div>`;
+          chips = `<div class="period-chips">${groups.map((grp, j) => {
+            const sum = grp.reduce((acc, a) => acc + Math.cos((2 * Math.PI * a) / n), 0);
+            const active = state.galoisActivePeriod && state.galoisActivePeriod[0] === grp[0];
+            return `<button type="button" class="period-chip ${active ? "active" : ""}" data-p-idx="${j}"><div class="p-name">&eta;<sub>${j}</sub> (${grp.length})</div><div class="p-meta">&Sigma;cos = ${sum.toFixed(4)}</div></button>`;
+          }).join("")}</div>`;
+
+          setTimeout(() => {
+            const sG = document.getElementById("selG"), sE = document.getElementById("selE"), clr = document.getElementById("btnClrPeriod");
+            if (sG) sG.addEventListener("change", () => { state.galoisPrimeRoot = Number(sG.value); state.galoisActivePeriod = null; renderGaloisTab(); renderGeoCanvas(); });
+            if (sE) sE.addEventListener("change", () => { state.galoisDivisor = Number(sE.value); state.galoisActivePeriod = null; renderGaloisTab(); renderGeoCanvas(); });
+            if (clr) clr.addEventListener("click", () => { state.galoisActivePeriod = null; renderGaloisTab(); renderGeoCanvas(); });
+            el.tabGalois.querySelectorAll("[data-p-idx]").forEach((b) => {
+              b.addEventListener("click", () => { state.galoisActivePeriod = groups[Number(b.dataset.pIdx)]; renderGaloisTab(); renderGeoCanvas(); });
+            });
+          }, 0);
+        } else {
+          controls = `<div class="callout cyan">Click a prime <em>n</em> (e.g. 5, 7, 17, 257) to highlight Gaussian periods &eta;<sub>j</sub> live on the main unit circle canvas.</div>`;
+        }
+
+        let polyHtml = "";
+        if (n <= 256) {
+          const cyclo = getCyclotomicPoly(n), psi = getMinimalPoly(n);
+          polyHtml = `
+            <div style="margin-top:8px;"><div class="poly-header"><strong>&Phi;<sub>${n}</sub>(x) (deg ${cyclo.length - 1})</strong><button type="button" class="btn sm" id="copyPhi">Copy</button></div><div class="poly-box" id="boxPhi">${formatPoly(cyclo, "x")}</div></div>
+            <div style="margin-top:8px;"><div class="poly-header"><strong>&Psi;<sub>${n}</sub>(t) of 2cos(2&pi;/${n}) (deg ${psi.length - 1})</strong><button type="button" class="btn sm" id="copyPsi">Copy</button></div><div class="poly-box" id="boxPsi">${formatPoly(psi, "t")}</div></div>`;
+        } else {
+          polyHtml = `<div class="callout cyan">Exact <code>BigInt</code> expansion of &Phi;<sub>${n}</sub>(x) is capped at n &le; 256 for responsiveness. Theoretical degree: deg(&Phi;<sub>${n}</sub>) = ${info.phiVal}.</div>`;
+        }
+
+        el.tabGalois.innerHTML = `<div class="panel-grid-2"><div><h3 class="section-title">Gaussian Period Cosets (live on main canvas)</h3>${controls}${chips}</div><div><h3 class="section-title">Subfield Tower</h3><div class="tower-chain">${towerHtml}</div>${polyHtml}</div></div>`;
+        const cPhi = document.getElementById("copyPhi"), cPsi = document.getElementById("copyPsi");
+        if (cPhi) cPhi.addEventListener("click", () => copyText(document.getElementById("boxPhi").textContent, cPhi));
+        if (cPsi) cPsi.addEventListener("click", () => copyText(document.getElementById("boxPsi").textContent, cPsi));
+      }
+
+      function copyText(txt, btn) {
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).catch(() => {});
+        const o = btn.textContent; btn.textContent = "Copied"; setTimeout(() => { btn.textContent = o; }, 900);
+      }
+
+      function initFermatTab() {
+        const meta = [
+          { k: 0, note: "Triangle" }, { k: 1, note: "Pentagon" }, { k: 2, note: "Heptadecagon (Gauss 1796)" },
+          { k: 3, note: "Richelot 1832" }, { k: 4, note: "Hermes 1894" },
+          { k: 5, fact: [641n, 6700417n], note: "Euler 1732" },
+          { k: 6, fact: [274177n, 67280421310721n], note: "Landry 1880" },
+          { k: 7, note: "Composite · 1970" }, { k: 8, note: "Composite · 1980" },
+          { k: 9, note: "Composite · 1990" }, { k: 10, note: "Composite · 1995" },
+        ];
+        el.fermatTbody.innerHTML = meta.map((m) => {
+          const p2 = 2 ** m.k, digits = Math.floor(p2 * Math.LOG10E * Math.LN2) + 1;
+          if (m.k <= 4) {
+            const val = (1n << BigInt(p2)) + 1n;
+            return `<tr><td class="mono"><strong>F<sub>${m.k}</sub></strong></td><td class="mono">${p2}</td><td class="mono">${digits}</td><td><span class="badge badge-mint">Prime</span></td><td class="mono">${val} <span class="muted">(${m.note})</span></td></tr>`;
+          }
+          if (m.fact) {
+            const val = (1n << BigInt(p2)) + 1n, ok = (m.fact[0] * m.fact[1] === val);
+            return `<tr><td class="mono"><strong>F<sub>${m.k}</sub></strong></td><td class="mono">${p2}</td><td class="mono">${digits}</td><td><span class="badge badge-coral">Composite${ok ? " ✓" : ""}</span></td><td class="mono">${m.fact[0].toLocaleString()} × ${m.fact[1].toLocaleString()} <span class="muted">(${m.note})</span></td></tr>`;
+          }
+          return `<tr><td class="mono"><strong>F<sub>${m.k}</sub></strong></td><td class="mono">${p2}</td><td class="mono">${digits}</td><td><span class="badge badge-coral">Composite</span></td><td class="muted">${m.note}</td></tr>`;
+        }).join("");
+
+        const list = [];
+        for (let mask = 1; mask < 32; mask++) {
+          let prod = 1n; const parts = [];
+          for (let i = 0; i < 5; i++) if (mask & (1 << i)) { prod *= KNOWN_FERMAT_PRIMES[i]; parts.push(KNOWN_FERMAT_PRIMES[i]); }
+          list.push({ prod, expr: parts.join("×"), digits: prod.toString().length });
+        }
+        list.sort((a, b) => (a.prod < b.prod ? -1 : 1));
+        el.known31Grid.innerHTML = list.map((it) => `<button type="button" class="k31-card" data-check-n="${it.prod}"><div class="k31-n">${it.prod}</div><div class="k31-sub">${it.expr} · ${it.digits} digits</div></button>`).join("");
+        el.known31Grid.querySelectorAll("[data-check-n]").forEach((b) => b.addEventListener("click", () => { el.fermatCheckInput.value = b.dataset.checkN; runCustomChecker(); }));
+        runCustomChecker();
+      }
+
+      function runCustomChecker() {
+        const raw = el.fermatCheckInput.value.replace(/[,\s_]/g, "");
+        if (!/^\d+$/.test(raw)) { el.fermatCheckResult.innerHTML = `<div class="callout coral">Enter a valid integer &ge; 3.</div>`; return; }
+        const n = BigInt(raw);
+        if (n < 3n || n > 4294967297n) { el.fermatCheckResult.innerHTML = `<div class="callout coral">Supported range: 3 to 4,294,967,297.</div>`; return; }
+        const info = classifyBig(n);
+        el.fermatCheckResult.innerHTML = `<div class="callout ${info.isSC ? "mint" : "coral"}"><strong>n = ${n.toLocaleString()}</strong> = <span class="mono">${formatFactors(info.factors, true)}</span><br><span class="mono">S&amp;C: ${info.isSC ? "YES" : "NO"} · Origami: ${info.isOrigami ? "YES" : "NO"} · ${info.clause}</span></div>`;
+      }
+
+      function computeSparsityData() {
+        if (state.sparsityData) return state.sparsityData;
+        const MAX_N = 10000, cum = new Int32Array(MAX_N + 1), oddCum = new Int32Array(MAX_N + 1);
+        let c = 0, oc = 0;
+        for (let k = 3; k <= MAX_N; k++) {
+          if (getInfo(k).isSC) { c++; if (k % 2 === 1) oc++; }
+          cum[k] = c; oddCum[k] = oc;
+        }
+        state.sparsityData = { MAX_N, cum, oddCum };
+        return state.sparsityData;
+      }
+
+      function renderSparsityTables() {
+        const { cum, oddCum } = computeSparsityData();
+        const checkpoints = [32, 100, 500, 1000, 5000, 10000];
+        el.sparsityTbody.innerHTML = checkpoints.map((N) => `<tr><td class="mono"><strong>${N.toLocaleString()}</strong></td><td class="mono">${cum[N]}</td><td class="mono" style="color:var(--construct-circle);">${((cum[N] / N) * 100).toFixed(2)}%</td><td class="mono">${oddCum[N]}</td></tr>`).join("");
+        const mod6 = new Int32Array(6);
+        for (let k = 3; k <= 100; k++) if (getInfo(k).isSC) mod6[k % 6]++;
+        const notes = ["Divisible by 6 (e.g. 6, 12, 24, 30)", "Includes 17, 85", "Powers of 2 & 2×Fermat", "Divisible by 3", "Powers of 2 & 2×Fermat", "6k−1 primes (5, 17…)"];
+        el.mod6Tbody.innerHTML = [0,1,2,3,4,5].map((r) => `<tr><td class="mono">n ≡ ${r} (mod 6)</td><td class="mono">${mod6[r]}</td><td class="muted">${notes[r]}</td></tr>`).join("");
+      }
+
+      function drawSparsityChart() {
+        const setup = setupCanvas(el.sparsityCanvas, el.sparsityWrap);
+        if (!setup) return;
+        const { ctx, w, h } = setup, T = state.theme;
+        ctx.fillStyle = T.canvasBg; ctx.fillRect(0, 0, w, h);
+        const { MAX_N, cum } = computeSparsityData();
+        const isLog = state.sparsityScale === "log";
+        const padL = 44, padR = 16, padT = 20, padB = 30;
+        const cw = w - padL - padR, ch = h - padT - padB;
+        const minL = Math.log10(3), maxL = Math.log10(MAX_N);
+        const xOf = (n) => isLog ? padL + ((Math.log10(n) - minL) / (maxL - minL)) * cw : padL + ((n - 3) / (MAX_N - 3)) * cw;
+        const yDens = (d) => padT + ch - (Math.min(0.65, d) / 0.65) * ch;
+
+        ctx.strokeStyle = T.grid; ctx.lineWidth = 1;
+        ctx.font = "10px ui-monospace, monospace"; ctx.fillStyle = T.textMuted;
+        for (let i = 0; i <= 4; i++) {
+          const y = padT + (ch * i) / 4;
+          ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+          ctx.textAlign = "right"; ctx.textBaseline = "middle";
+          ctx.fillText(`${Math.round(65 * (1 - i / 4))}%`, padL - 6, y);
+        }
+        const xTicks = isLog ? [3, 10, 32, 100, 500, 1000, 5000, 10000] : [3, 2500, 5000, 7500, 10000];
+        ctx.textAlign = "center"; ctx.textBaseline = "top";
+        for (const xt of xTicks) {
+          const x = xOf(xt);
+          ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, padT + ch); ctx.stroke();
+          ctx.fillText(xt.toLocaleString(), x, padT + ch + 7);
+        }
+        ctx.strokeStyle = T.constructCircle; ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        for (let n = 3; n <= MAX_N; n += (n < 200 ? 1 : 10)) {
+          const x = xOf(n), y = yDens(cum[n] / n);
+          if (n === 3) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+
+      /* =====================================================================
+       * 9. NAVIGATION, PAN/ZOOM POINTER EVENTS & KEYBOARD SHORTCUTS
+       * ===================================================================== */
+      function stopPlay() {
+        if (state.playTimer !== null) { clearInterval(state.playTimer); state.playTimer = null; }
+        el.btnPlay.textContent = "Play";
+      }
+      function syncStepControls() {
+        const maxS = state.steps.length;
+        el.stepSlider.min = "1"; el.stepSlider.max = String(maxS); el.stepSlider.value = String(state.step);
+        el.stepBadge.textContent = `${state.step} / ${maxS}`;
+        el.btnPrev.disabled = state.step <= 1;
+        el.btnNext.disabled = state.step >= maxS;
+        const stObj = state.steps[state.step - 1] || state.steps[0];
+        el.stepCaption.innerHTML = `<strong>Step ${state.step}:</strong> ${stObj.desc}`;
+      }
+      function selectN(newN) {
+        stopPlay();
+        state.n = newN;
+        state.pinnedTarget = null;
+        state.galoisActivePeriod = null;
+        state.steps = buildSteps(newN);
+        state.step = state.steps.length;
+        state.cam = { scale: 1.0, offsetX: 0, offsetY: 0 };
+        state.focusPreset = "full";
+        el.jumpInput.value = String(newN);
+        el.jumpError.textContent = "";
+        el.pinReadout.textContent = "Click any point or vertex to pin";
+        document.querySelectorAll("[data-jump-n]").forEach((b) => b.classList.toggle("active", Number(b.dataset.jumpN) === newN));
+        updateZoomReadout();
+        syncStepControls();
+        renderGeoCanvas();
+        renderOverview();
+        renderSummaryStrip();
+        renderConstructionTab();
+        if (state.activeTab === "tab-galois") renderGaloisTab();
+      }
+
+      // Theme Switcher
+      el.selTheme.addEventListener("change", () => {
+        applyThemeCSS(el.selTheme.value);
+        renderGeoCanvas();
+        renderOverview();
+        if (state.activeTab === "tab-sparsity") drawSparsityChart();
+      });
+
+      // Header quick jumps
+      document.querySelectorAll("[data-jump-n]").forEach((b) => b.addEventListener("click", () => selectN(Number(b.dataset.jumpN))));
+      el.jumpForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const v = Number(el.jumpInput.value);
+        if (!Number.isInteger(v) || v < 3 || v > 65537) { el.jumpError.textContent = "3–65537"; return; }
+        el.jumpError.textContent = ""; selectN(v);
+      });
+
+      // Zoom toolbar
+      el.btnZoomIn.addEventListener("click", () => zoomAt(1.25));
+      el.btnZoomOut.addEventListener("click", () => zoomAt(0.8));
+      el.btnResetCam.addEventListener("click", () => applyFocusPreset("full"));
+      document.querySelectorAll("[data-focus]").forEach((b) => b.addEventListener("click", () => applyFocusPreset(b.dataset.focus)));
+      el.chkGrid.addEventListener("change", () => { state.showGrid = el.chkGrid.checked; renderGeoCanvas(); });
+
+      // Stepper
+      el.btnPrev.addEventListener("click", () => { stopPlay(); if (state.step > 1) { state.step--; syncStepControls(); renderGeoCanvas(); renderConstructionTab(); } });
+      el.btnNext.addEventListener("click", () => { stopPlay(); if (state.step < state.steps.length) { state.step++; syncStepControls(); renderGeoCanvas(); renderConstructionTab(); } });
+      el.stepSlider.addEventListener("input", () => { stopPlay(); state.step = Number(el.stepSlider.value); syncStepControls(); renderGeoCanvas(); renderConstructionTab(); });
+      el.btnPlay.addEventListener("click", () => {
+        if (state.playTimer !== null) { stopPlay(); return; }
+        if (state.step >= state.steps.length) state.step = 0;
+        el.btnPlay.textContent = "Pause";
+        state.playTimer = setInterval(() => {
+          state.step++;
+          if (state.step >= state.steps.length) { state.step = state.steps.length; stopPlay(); }
+          syncStepControls(); renderGeoCanvas(); renderConstructionTab();
+        }, 850);
+      });
+      el.chkLabels.addEventListener("change", () => { state.showLabels = el.chkLabels.checked; renderGeoCanvas(); });
+      el.chkAux.addEventListener("change", () => { state.showAux = el.chkAux.checked; renderGeoCanvas(); });
+      el.chkDots.addEventListener("change", () => { state.showDots = el.chkDots.checked; renderGeoCanvas(); });
+
+      // Overview controls
+      document.querySelectorAll("[data-layout]").forEach((b) => b.addEventListener("click", () => {
+        state.layout = b.dataset.layout;
+        document.querySelectorAll("[data-layout]").forEach((x) => x.classList.toggle("active", x === b));
+        renderOverview();
+      }));
+      el.selRange.addEventListener("change", () => { state.rangeMax = Number(el.selRange.value); renderOverview(); });
+      el.selLens.addEventListener("change", () => { state.lens = el.selLens.value; renderOverview(); });
+      el.chkFamily.addEventListener("change", () => { state.showFamily = el.chkFamily.checked; renderOverview(); });
+      el.chkMod6.addEventListener("change", () => { state.showMod6 = el.chkMod6.checked; renderOverview(); });
+      el.btnFamilyBase.addEventListener("click", () => { state.showFamily = !state.showFamily; el.chkFamily.checked = state.showFamily; renderOverview(); });
+
+      // Tabs
+      document.querySelectorAll(".tab-btn").forEach((btn) => btn.addEventListener("click", () => {
+        const target = btn.dataset.tab; state.activeTab = target;
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === target));
+        if (target === "tab-galois") renderGaloisTab();
+        if (target === "tab-sparsity") requestAnimationFrame(() => drawSparsityChart());
+      }));
+
+      el.fermatCheckForm.addEventListener("submit", (e) => { e.preventDefault(); runCustomChecker(); });
+      document.querySelectorAll("#tab-fermat [data-check-n]").forEach((b) => b.addEventListener("click", () => { el.fermatCheckInput.value = b.dataset.checkN; runCustomChecker(); }));
+      document.querySelectorAll("[data-sp-scale]").forEach((b) => b.addEventListener("click", () => {
+        state.sparsityScale = b.dataset.spScale;
+        document.querySelectorAll("[data-sp-scale]").forEach((x) => x.classList.toggle("active", x === b));
+        drawSparsityChart();
+      }));
+
+      // Pointer Pan, Two-Finger Pinch Zoom, Cursor-Anchored Wheel Zoom & Click Pinning
+      const pointers = new Map();
+      let dragMoved = false, downX = 0, downY = 0, lastPinchDist = null;
+
+      el.geoCanvas.addEventListener("pointerdown", (e) => {
+        el.geoCanvas.setPointerCapture(e.pointerId);
+        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (pointers.size === 1) {
+          downX = e.clientX; downY = e.clientY; dragMoved = false;
+          el.geoCanvas.classList.add("dragging");
+        } else if (pointers.size === 2) {
+          const pts = Array.from(pointers.values());
+          lastPinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        }
+      });
+
+      el.geoCanvas.addEventListener("pointermove", (e) => {
+        const rect = el.geoCanvas.getBoundingClientRect();
+        const sx = e.clientX - rect.left, sy = e.clientY - rect.top;
+        const wPt = screenToWorld(sx, sy, rect.width, rect.height);
+        const r = Math.hypot(wPt.x, wPt.y);
+        const deg = ((Math.atan2(wPt.y, wPt.x) * 180) / Math.PI + 360) % 360;
+        el.canvasHud.textContent = `(${wPt.x.toFixed(3)}, ${wPt.y.toFixed(3)}) | r = ${r.toFixed(3)} | ${deg.toFixed(1)}°`;
+
+        if (pointers.has(e.pointerId)) {
+          const prev = pointers.get(e.pointerId);
+          pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          if (pointers.size === 1) {
+            const dx = e.clientX - prev.x, dy = e.clientY - prev.y;
+            if (Math.hypot(e.clientX - downX, e.clientY - downY) > 4) dragMoved = true;
+            if (dragMoved) {
+              const pxPerUnit = getBaseScale(rect.width, rect.height) * state.cam.scale;
+              state.cam.offsetX -= dx / pxPerUnit;
+              state.cam.offsetY += dy / pxPerUnit;
+              state.focusPreset = "custom";
+              updateZoomReadout();
+              renderGeoCanvas();
+            }
+          } else if (pointers.size === 2) {
+            dragMoved = true;
+            const pts = Array.from(pointers.values());
+            const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+            if (lastPinchDist && dist > 10) {
+              const midX = (pts[0].x + pts[1].x) / 2 - rect.left;
+              const midY = (pts[0].y + pts[1].y) / 2 - rect.top;
+              zoomAt(dist / lastPinchDist, midX, midY);
+            }
+            lastPinchDist = dist;
+          }
+          return;
+        }
+
+        // Hover tooltip on vertices / construction points
+        let best = null, bestD = 15;
+        for (const h of state.geoHits) {
+          const d = Math.hypot(h.sx - sx, h.sy - sy);
+          if (d < bestD) { bestD = d; best = h; }
+        }
+        if (best) showTooltip(`<strong>${best.id}</strong> (${best.x.toFixed(6)}, ${best.y.toFixed(6)})<br>${best.role}`, e.clientX, e.clientY);
+        else hideTooltip();
+      });
+
+      function endPointer(e) {
+        if (!pointers.has(e.pointerId)) return;
+        const wasSingle = pointers.size === 1;
+        pointers.delete(e.pointerId);
+        if (pointers.size < 2) lastPinchDist = null;
+        if (pointers.size === 0) el.geoCanvas.classList.remove("dragging");
+        if (wasSingle && !dragMoved) {
+          const rect = el.geoCanvas.getBoundingClientRect();
+          const sx = e.clientX - rect.left, sy = e.clientY - rect.top;
+          let best = null, bestD = 16;
+          for (const h of state.geoHits) {
+            const d = Math.hypot(h.sx - sx, h.sy - sy);
+            if (d < bestD) { bestD = d; best = h; }
+          }
+          state.pinnedTarget = best;
+          el.pinReadout.textContent = best ? `Pinned ${best.id}: (${best.x.toFixed(5)}, ${best.y.toFixed(5)})` : "Click any point or vertex to pin";
+          renderGeoCanvas();
+        }
+      }
+      el.geoCanvas.addEventListener("pointerup", endPointer);
+      el.geoCanvas.addEventListener("pointercancel", endPointer);
+      el.geoCanvas.addEventListener("pointerleave", hideTooltip);
+
+      // Cursor-anchored wheel zoom
+      el.geoCanvas.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        const rect = el.geoCanvas.getBoundingClientRect();
+        const factor = e.deltaY < 0 ? 1.15 : 1 / 1.15;
+        zoomAt(factor, e.clientX - rect.left, e.clientY - rect.top);
+      }, { passive: false });
+
+      // Double-click reset
+      el.geoCanvas.addEventListener("dblclick", () => applyFocusPreset("full"));
+
+      // Keyboard zoom shortcuts when hovering/focusing canvas
+      el.geoCanvasWrap.addEventListener("keydown", (e) => {
+        if (e.key === "+" || e.key === "=") { e.preventDefault(); zoomAt(1.2); }
+        else if (e.key === "-") { e.preventDefault(); zoomAt(0.82); }
+        else if (e.key === "0") { e.preventDefault(); applyFocusPreset("full"); }
+      });
+
+      if (typeof ResizeObserver !== "undefined") {
+        const ro = new ResizeObserver(() => requestAnimationFrame(() => {
+          renderGeoCanvas();
+          if (state.activeTab === "tab-sparsity") drawSparsityChart();
+        }));
+        ro.observe(el.geoCanvasWrap);
+        ro.observe(el.sparsityWrap);
+      } else {
+        window.addEventListener("resize", () => requestAnimationFrame(() => {
+          renderGeoCanvas();
+          if (state.activeTab === "tab-sparsity") drawSparsityChart();
+        }));
+      }
+
+      // Boot
+      applyThemeCSS("Slate");
+      initFermatTab();
+      renderSparsityTables();
+      selectN(17);
+    })();
+  </script>
+</body>
+</html>

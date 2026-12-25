@@ -338,6 +338,20 @@ def main() -> int:
         (explorer_data_path.parent / "markers.js").write_text(
             "window.GAP_MARKERS = " + json.dumps(markers, indent=1, ensure_ascii=False) + ";\n", encoding="utf-8"
         )
+        artifacts_path = root / "training" / "artifacts.json"
+        artifacts = json.loads(artifacts_path.read_text(encoding="utf-8")) if artifacts_path.exists() else {"items": []}
+        artifacts_root = root / "artifacts"
+        for item in artifacts.get("items", []):
+            rel = item.get("path", "")
+            if rel and not (artifacts_root / rel).exists():
+                print(f"WARN: artifacts.json: missing file 'artifacts/{rel}'")
+            for nid in item.get("nodes", []):
+                if nid not in by_id:
+                    print(f"WARN: artifacts.json: '{item.get('id')}' references unknown node '{nid}'")
+        (explorer_data_path.parent / "artifacts.js").write_text(
+            "window.GAP_ARTIFACTS = " + json.dumps(artifacts, indent=2, ensure_ascii=False) + ";\n", encoding="utf-8"
+        )
+        print(f"SYNCED: {explorer_data_path.parent / 'artifacts.js'}")
     return 0
 
 

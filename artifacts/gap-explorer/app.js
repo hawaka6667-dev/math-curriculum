@@ -42,6 +42,17 @@
   const nodes = data.nodes;
   const byId = new Map(nodes.map((n) => [n.id, n]));
   const order = new Map(nodes.map((n, i) => [n.id, i]));
+  const artifactItems = Array.isArray(window.GAP_ARTIFACTS?.items)
+    ? window.GAP_ARTIFACTS.items
+    : [];
+  const artifactsByNode = new Map();
+  for (const item of artifactItems) {
+    for (const nid of item.nodes || []) {
+      if (!artifactsByNode.has(nid)) artifactsByNode.set(nid, []);
+      artifactsByNode.get(nid).push(item);
+    }
+  }
+  const artifactHref = (relPath) => `../${String(relPath || "").replace(/^\/+/, "")}`;
   const childrenMap = new Map(nodes.map((n) => [n.id, []]));
   for (const n of nodes) {
     for (const p of n.requires_all || []) childrenMap.get(p)?.push(n.id);
@@ -260,11 +271,30 @@
       ...nearH.map((n) => chipHtml(n, "improving deps")),
     ].join("");
 
+    const artifactsListHtml = artifactItems.length
+      ? `<div class="artifact-list">${artifactItems
+          .map((item) => {
+            const linked = (item.nodes || []).filter((id) => byId.has(id));
+            const chips = linked
+              .map((id) => {
+                const n = byId.get(id);
+                return `<button class="chip" data-jump="${escapeHtml(id)}" title="${escapeHtml(n.label)}">${escapeHtml(window.gapLabels.text(id, n.label))}</button>`;
+              })
+              .join("");
+            return `<div class="artifact-item">
+              <a class="chip artifact-link" href="${escapeHtml(artifactHref(item.path))}" target="_blank" rel="noopener">↗ ${escapeHtml(item.title)}${item.kind ? ` <small>(${escapeHtml(item.kind)})</small>` : ""}</a>
+              ${chips ? `<div class="chip-list artifact-nodes">${chips}</div>` : ""}
+            </div>`;
+          })
+          .join("")}</div>`
+      : "";
+
     frontierQuick.innerHTML = `
       <h3>Unblocked Horizon (${readyH.length + nearH.length})</h3>
       <div class="chip-list">${horizonChips || '<span class="kv">None strictly unblocked</span>'}</div>
       <h3>Unblocked Active Gaps (${readyG.length})</h3>
       <div class="chip-list">${readyG.map((n) => chipHtml(n)).join("")}</div>
+      ${artifactItems.length ? `<h3>Interactive Artifacts (${artifactItems.length})</h3>${artifactsListHtml}` : ""}
     `;
   }
 
@@ -281,6 +311,18 @@
       return `<div class="kv">${escapeHtml(d.kind)} <a class="lean-link" href="${escapeHtml(url)}" target="_blank" rel="noopener"><code>${escapeHtml(d.name)}</code></a></div>`;
     });
     return `<h3>Lean 4</h3>${rows.join("") || "<p>Not mapped yet.</p>"}`;
+  }
+
+  function artifactsHtml(id) {
+    const items = artifactsByNode.get(id) || [];
+    if (!items.length) return "";
+    const links = items
+      .map(
+        (item) =>
+          `<a class="chip artifact-link" href="${escapeHtml(artifactHref(item.path))}" target="_blank" rel="noopener" title="${escapeHtml(item.path)}">↗ ${escapeHtml(item.title)}${item.kind ? ` <small>(${escapeHtml(item.kind)})</small>` : ""}</a>`
+      )
+      .join("");
+    return `<h3>Artifacts (${items.length})</h3><div class="chip-list">${links}</div>`;
   }
 
   function renderInspector(visibleSet) {
@@ -344,6 +386,7 @@
       ${n.gap_ref ? `<div class="kv">Gap Ref: <code>${escapeHtml(n.gap_ref)}</code></div>` : ""}
       ${n.evidence_ref ? `<div class="kv">Evidence: <code>${escapeHtml(n.evidence_ref)}</code></div>` : ""}
       ${pitfallHtml}
+      ${artifactsHtml(n.id)}
       ${leanHtml(n.id)}
       <h3>Prerequisites Met (${prog.done}/${prog.total} · ${prog.pct}%)</h3>
       <div class="prog"><div class="prog-bar"><i style="width:${prog.pct}%"></i></div></div>
@@ -554,11 +597,16 @@
                   <div class="prog-bar"><i style="width:${prog.pct}%"></i></div>
                 </div>`
               : "";
+          const nodeArtifacts = artifactsByNode.get(n.id) || [];
+          const artifactBadge = nodeArtifacts.length
+            ? `<span class="badge badge-artifact" title="${escapeHtml(nodeArtifacts.map((a) => a.title).join(" · "))}">↗ ${nodeArtifacts.length}</span>`
+            : "";
           card.innerHTML = `
             <div class="node-title" title="${escapeHtml(n.label)}">${escapeHtml(window.gapLabels.text(n.id, n.label))}</div>
             <div class="node-meta">
               <span class="badge badge-${escapeHtml(n.status)}">${escapeHtml(STATUS_LABEL[n.status] || n.status)}</span>
               <span class="badge">${escapeHtml(n.depth)}</span>
+              ${artifactBadge}
             </div>
             ${progHtml}
           `;

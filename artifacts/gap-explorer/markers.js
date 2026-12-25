@@ -93,6 +93,142 @@ window.GAP_MARKERS = {
     ]
    ]
   },
+  "right_triangle_altitude": {
+   "events": [
+    [
+     "c. 300 BCE",
+     "Euclid"
+    ]
+   ]
+  },
+  "three_valued_logic": {
+   "events": [
+    [
+     "1920",
+     "Łukasiewicz"
+    ],
+    [
+     "1938",
+     "Kleene"
+    ]
+   ]
+  },
+  "finite_fields": {
+   "events": [
+    [
+     "1830",
+     "Galois"
+    ]
+   ]
+  },
+  "p_adic_numbers": {
+   "events": [
+    [
+     "1897",
+     "Hensel"
+    ]
+   ]
+  },
+  "linear_logic": {
+   "events": [
+    [
+     "1987",
+     "Girard"
+    ]
+   ]
+  },
+  "quantum_logic": {
+   "events": [
+    [
+     "1936",
+     "Birkhoff–von Neumann"
+    ]
+   ]
+  },
+  "non_well_founded_sets": {
+   "events": [
+    [
+     "1988",
+     "Aczel"
+    ]
+   ]
+  },
+  "surreal_hyperreal": {
+   "events": [
+    [
+     "1961",
+     "Robinson"
+    ],
+    [
+     "1974",
+     "Conway"
+    ]
+   ]
+  },
+  "smooth_infinitesimal_analysis": {
+   "events": [
+    [
+     "1967",
+     "Lawvere"
+    ]
+   ]
+  },
+  "tropical_arithmetic": {
+   "events": [
+    [
+     "1980s",
+     "Simon"
+    ]
+   ]
+  },
+  "octonions": {
+   "events": [
+    [
+     "1843",
+     "Graves"
+    ],
+    [
+     "1845",
+     "Cayley"
+    ]
+   ]
+  },
+  "homotopy_type_theory": {
+   "events": [
+    [
+     "2006",
+     "Voevodsky"
+    ]
+   ]
+  },
+  "cellular_automata": {
+   "events": [
+    [
+     "1970",
+     "Conway"
+    ]
+   ]
+  },
+  "trig_identities": {
+   "events": [
+    [
+     "c. 150 CE",
+     "Ptolemy"
+    ]
+   ]
+  },
+  "snell_fermat_optics": {
+   "events": [
+    [
+     "1621",
+     "Snell"
+    ],
+    [
+     "1662",
+     "Fermat"
+    ]
+   ]
+  },
   "diagonalization": {
    "events": [
     [
