@@ -39,10 +39,13 @@ python scripts/materials.py --sync      # Sync frontier problem packs (optional)
 - [x] Lean 4 / Mathlib CI verification pipeline (`59` nodes, `117` declarations)
 - [x] `8` interactive textbook & theorem artifacts (including the 544-node *Euclid's Elements* atlas)
 - [ ] Broaden **Lean 4 / Mathlib** coverage across remaining DAG nodes
-- [ ] Digitize more **math textbooks** into linked DAG concepts and interactive artifacts
+- [ ] **More classic math textbooks** — build structured DAGs and interactive atlases for additional canonical textbooks
+- [ ] **More artifacts & teaching tools** — expand theorem sandboxes, guided tutorials, and dedicated visual tools
+- [ ] **3D dependency graph** — explore large-scale prerequisite DAGs and cross-field links in interactive 3D
 - [ ] **Wiki integration** — connect DAG nodes, textbook notes, and formal proofs to a browsable knowledge wiki
 - [ ] **Paper modeling** — decompose research/arXiv papers into dependency nodes, assumptions, and interactive visual models
 - [ ] **Lean 4 documentation modeling** — turn Lean 4 / Mathlib docs and proof trees into interactive, visual dependency maps
+- [ ] **Interdisciplinary expansion (`PhysLib`, etc.)** — extend DAG mapping and formal links into physics and adjacent sciences
 
 ---
 
