@@ -1,134 +1,134 @@
 # Math Curriculum
 
-> **Turning the dependency graph of mathematics into interactive, Lean 4-verified learning artifacts.**
+> **A zero-dependency math dependency DAG, frontier problem tracker, and Lean 4-verified interactive artifact framework.**
 
-`math-curriculum` maps how mathematical concepts and theorems actually depend on one another as a **typed directed acyclic graph (DAG)**, and builds self-contained, browser-based **interactive artifact tutorials** on top of it — so learners can see *what unlocks what*, play with the underlying intuition, and jump straight to the matching **Lean 4 / Mathlib** formal declarations.
+`math-curriculum` organizes mathematical concepts and theorems into a **typed directed acyclic graph (DAG)**, tracks **frontier / FrontMath** problem collections against their prerequisite bottlenecks, and pairs each node with browser-based **interactive artifact tutorials** and **CI-verified Lean 4 / Mathlib declarations**.
 
-![Gap Dependency Explorer](docs/screenshots/gap-explorer.png)
+Built with a strict **engine-vs-data separation**: institutions, research teams, and curriculum builders can inspect the reference dataset out of the box or **import their own JSON graphs, problem packs, textbook mappings, and Lean 4 manifests** without modifying the UI or toolchain.
 
-## Why This Exists
+<p align="center">
+  <img src="./docs/screenshots/gap-explorer.png" alt="Gap Dependency Explorer v2.2.0" width="100%" />
+</p>
 
-Most math learning is linear and opaque: textbooks assume hidden prerequisites, proofs hide the intuition behind terse prose, and it is hard to tell which concepts are load-bearing **trunks** versus isolated **leaves**.
+## Why This Matters (Product & Architecture Intent)
 
-This project aims to make mathematics navigable, playable, and verifiable:
+Evaluating mathematical readiness, curriculum coverage, or frontier problem bottlenecks usually breaks down into disconnected spreadsheets, static PDFs, and unverified links. This repository provides a **reviewable, machine-validated foundation**:
 
-1. **Map the dependency DAG** — organize concepts from elementary primitives to research frontiers into a validated `AND/OR` prerequisite graph (`training/gap-graph.json`).
-2. **Build interactive artifact tutorials** — turn theorems and models into zero-dependency, browser-runnable interactive demos and game-like tutorials that anyone can explore by hand.
-3. **Bridge textbooks and intuition** — translate and distill classic and modern math textbooks into structured, plain-language concepts anchored to standard references and real problem sets.
-4. **Integrate Lean 4 progressively** — link concepts directly to pinned **Mathlib 4** declarations and verify every declaration name in CI so informal intuition stays grounded in formal proof.
+- **Frontier / FrontMath Problem Tracking** — map open and landmark problem collections (Hilbert, Smale, Clay Millennium, Landau, Greek Constructions, Erdős, or custom internal benchmarks) onto a canonical dependency DAG. Inspect prerequisite cones, resistance age signals, and **trunk vs. leaf** generality lenses (`materials/analysis/generality.json`) to separate load-bearing theorems from isolated problems.
+- **Typed Dependency DAG (`AND/OR`)** — model exact prerequisite structure across tiers (`primitive` → `frontier`) with zero-dependency cycle detection, tier-order validation, alias resolution, and automated frontier reporting (`scripts/validate_dag.py`).
+- **Interactive Artifact Tutorials** — turn abstract theorems and dynamical models into self-contained, browser-runnable HTML/CSS/JS sandboxes (`artifacts/`) that make intuition inspectable without local build toolchains.
+- **CI-Verified Lean 4 / Mathlib Grounding** — link concept nodes directly to pinned `mathlib4` declaration names and validate every declaration automatically in GitHub Actions (`.github/workflows/lean4.yml`, Lean `v4.38.0-rc2`).
+- **Bring Your Own Data (BYOD)** — the core engine is decoupled from any single curriculum or user. Swap in custom JSON datasets for graphs, problem packs, markers, or formal declarations and rebuild the static explorer in seconds.
 
-## Live Preview & Screenshots
+## Interactive Artifacts (Screenshots)
 
-### Gap Dependency Explorer (`v2.2.0`)
+Every artifact under `artifacts/` is a standalone static web bundle (`file://` and GitHub Pages compatible, Semantic Versioned):
 
-An offline-ready, GPU-composited DAG navigator over `95` concepts and `7` tiers (`L0 · Primitives` through `L6 · Frontier`). Click any node to trace upstream prerequisites, downstream unlocked horizons, **Learn Next** candidates, mountable problem packs, and linked **Lean 4 / Mathlib** declarations.
+### 1. Gap Dependency Explorer (`v2.2.0`)
 
-- **Goal cone & status filters:** focus on the prerequisite subgraph of any target or filter by mastery state (`pass`, `resolved`, `improving`, `active_gap`, `target`, `horizon`).
-- **Switchable labels & markers:** toggle between full names, short markers (`year / author`, codes like `h5`, `e359`), or both.
-- **Lean 4 toggle:** inspect exact Mathlib declaration names linked directly to source.
-- **Mountable problem packs:** load historical and open problem lists on demand without coupling them into the core concept graph.
+Primary DAG navigation, frontier problem tracking, and Lean 4 inspection interface.
 
-### ODE Plotter (`v1.0.0`)
+- **System Map:** tiered `AND/OR` prerequisite graph (`95` reference nodes across `7` tiers `L0`–`L6`) with **Goal** cone isolation and **Learn Next** / **Unblocked Horizon** panels.
+- **Frontier Problems Panel:** mountable, disposable problem packs (`materials/*.json`) with age markers, state tags, and concept hints. Stale or missing concept IDs degrade safely without breaking the graph.
+- **Analysis Lenses:** toggleable generality analysis (`materials/analysis/generality.json`) to highlight **trunks** vs. **leaves**.
+- **Switchable Markers & Lean 4 Toggle:** switch between full names, short markers (`year / author`, codes such as `h5`, `e359`), or both; inspect pinned **Mathlib 4** declarations linked directly to source.
 
-A dependency-free browser sandbox for exploring first-order ordinary differential equations `dy/dt = f(t, y)` with direction fields, fourth-order Runge-Kutta (RK4) integration, preset models, a custom expression parser, and PNG export.
+### 2. ODE Plotter (`v1.0.0`)
 
-![ODE Plotter](docs/screenshots/ode-plotter.png)
+Interactive first-order ordinary differential equation sandbox for exploring `dy/dt = f(t, y)` without external dependencies.
 
-> All interactive artifacts are static HTML/CSS/JS bundles — open any `artifacts/<name>/index.html` directly in a browser (`file://` works). `Gap Explorer` is also deployed via GitHub Pages (`.github/workflows/pages.yml`).
+- Preset models (growth, cooling, forced response) plus a restricted expression parser for custom right-hand sides (`t`, `y`, `pi`, `e`, trig/exp/log/sqrt/abs).
+- Fourth-order Runge-Kutta (RK4) numerical integration overlaid on a live direction field with interactive zoom, initial condition markers, auto/manual Y-range, and PNG export.
 
-## Current Snapshot
+![ODE Plotter](./docs/screenshots/ode-plotter.png)
 
-| Component | Status |
-| --- | --- |
-| **Core Dependency DAG** (`training/gap-graph.json`) | `95` canonical nodes across `7` tiers (`primitive`, `foundation`, `core`, `intermediate`, `bridge`, `graduate`, `frontier`) |
-| **Mastery States** | `8` pass · `10` resolved · `13` improving · `40` active gaps · `4` target · `20` horizon |
-| **Lean 4 / Mathlib Mapping** (`training/lean4.json`) | `59` nodes mapped to `117` Mathlib declarations, CI-checked against Lean `v4.38.0-rc2` |
-| **Problem Packs** (`materials/`) | `7` disposable packs (`59` problems): Hilbert's 23, Smale's 18, Millennium 7, Landau's 4, Greek Constructions 3, Other 3, Erdős 1 |
-| **Interactive Artifacts** (`artifacts/`) | `gap-explorer` (`v2.2.0`), `ode-plotter` (`v1.0.0`) |
+## Reference Dataset Snapshot
 
-## Roadmap
+The repository ships with a sample dataset illustrating the schema and CI pipeline:
 
-- [x] Typed `AND/OR` dependency DAG with cycle checking, tier ordering, and auto-generated frontier tables
-- [x] Interactive `Gap Explorer` with collapsible panels, marker switching, and mountable problem packs
-- [x] First interactive theorem/model artifact (`ODE Plotter`)
-- [x] CI-verified Lean 4 / Mathlib declaration links for core concepts
-- [ ] Translate and distill additional math textbooks into concept notes and interactive walkthroughs
-- [ ] Expand artifacts into guided **game-like theorem tutorials** (play → conjecture → proof → Lean 4)
-- [ ] Broaden Lean 4 / Mathlib coverage across more nodes in the DAG
+| Layer | File | Current Reference Scale |
+| --- | --- | --- |
+| **Canonical DAG** | `training/gap-graph.json` | `95` nodes · `7` tiers (`primitive`, `foundation`, `core`, `intermediate`, `bridge`, `graduate`, `frontier`) |
+| **Lean 4 / Mathlib** | `training/lean4.json` | `59` nodes → `117` Mathlib declarations (CI-checked against Lean `v4.38.0-rc2`) |
+| **Frontier Problem Packs** | `materials/*.json` | `7` packs (`59` problems): Hilbert's 23, Smale's 18, Millennium 7, Landau's 4, Greek Constructions 3, Other 3, Erdős 1 |
+| **Analysis Lenses** | `materials/analysis/` | `generality.json` (trunk vs. leaf classification) |
+| **Interactive Artifacts** | `artifacts/` | `gap-explorer` (`v2.2.0`), `ode-plotter` (`v1.0.0`) |
 
-## Design Principles
+> Note: Sample node states (`pass`, `resolved`, `improving`, `active_gap`, `target`, `horizon`) and optional files under `training/daily/` and `profile/` serve only as an example instance of the schema. The system itself is agnostic to individual learners.
 
-- **System and materials are separate:** the DAG is a reusable base layer; problem packs (`materials/`) are disposable and resolved lazily so the system scales cleanly.
-- **Generality first:** distinguish load-bearing **trunks** (concepts that unlock broad areas) from **leaves** (`materials/analysis/generality.json`).
-- **Evidence-based progress:** competency is inferred only from observed attempts (`training/concept-gaps.md`, `training/daily/`).
-- **Standard terminology & LaTeX:** align explanations and symbols to standard English mathematical references (`notes/terminology.md`, `notes/notation.md`).
-- **Zero-framework simplicity:** interactive artifacts use plain HTML/CSS/JS unless a demo genuinely needs more.
+## Bring Your Own Data (Custom Dataset Import)
+
+To use this framework with your own curriculum, textbook translation project, or frontier problem benchmark:
+
+| Custom Data | Where to Put / Replace | Validation & Sync |
+| --- | --- | --- |
+| **Concept / Theorem DAG** | `training/gap-graph.json` | `python scripts/validate_dag.py --sync` |
+| **Lean 4 / Mathlib Links** | `training/lean4.json` | `python scripts/lean4_check.py` (auto-run in CI) |
+| **Switchable Short Markers** | `training/markers.json` | `python scripts/validate_dag.py --sync` |
+| **Frontier / Custom Problem Packs** | `materials/<pack>.json` | `python scripts/materials.py --sync` |
+| **Analysis Lenses** | `materials/analysis/<lens>.json` | Loaded on demand by `Gap Explorer` |
+
+### Key Architectural Guarantees
+
+1. **System and materials are strictly decoupled:** the core engine never depends on specific problem packs, allowing it to scale to thousands of frontier problems (e.g., Erdős / FrontMath-style trackers) with lazy resolution.
+2. **Schema-checked & deterministic:** `validate_dag.py` enforces acyclicity, valid tier ordering, alias consistency, and synced explorer bundles before deployment.
+3. **CI-backed formal integrity:** `.github/workflows/lean4.yml` compiles every declaration listed in `training/lean4.json` against the pinned `mathlib4` commit; `.github/workflows/pages.yml` rebuilds and deploys `Gap Explorer` to GitHub Pages.
 
 ## Quick Start
 
-### 1. Validate & sync the DAG
-
 ```bash
+# 1. Validate DAG integrity and sync explorer data
 python scripts/validate_dag.py --sync
-```
 
-### 2. Sync problem packs (optional)
-
-```bash
+# 2. Sync mountable problem packs (optional)
 python scripts/materials.py --sync
+
+# 3. Run unit tests for ODE Plotter (requires Node.js)
+node artifacts/ode-plotter/test.js
+
+# 4. Open any interactive artifact directly in a browser
+#    - artifacts/gap-explorer/index.html
+#    - artifacts/ode-plotter/index.html
 ```
 
-### 3. Open the interactive artifacts
+## Roadmap
 
-Open `artifacts/gap-explorer/index.html` or `artifacts/ode-plotter/index.html` in any modern browser.
-
-### 4. Generate the next practice probe menu
-
-```bash
-python scripts/probe_menu.py
-```
+- [x] Typed `AND/OR` dependency DAG with automated validation and frontier table generation
+- [x] Mountable frontier problem packs (`Hilbert 23`, `Smale 18`, `Millennium 7`, `Landau 4`, `Greek Constructions 3`, `Erdős`)
+- [x] CI-verified Lean 4 / Mathlib 4 declaration mapping (`59` nodes, `117` declarations)
+- [x] Two zero-dependency interactive artifacts (`Gap Explorer`, `ODE Plotter`)
+- [ ] Expand **FrontMath / frontier problem tracking** with automated pack ingestion and richer age/bottleneck views
+- [ ] Translate and structure additional classic/modern math textbooks into importable graph + concept packs
+- [ ] Convert more theorems into guided **interactive artifact game tutorials** (explore → conjecture → proof → Lean 4)
+- [ ] Broaden Lean 4 / Mathlib coverage across remaining DAG tiers
 
 ## Repository Structure
 
 ```text
 math-curriculum/
-├── DIRECTION.md                # Owner intent & architectural boundaries
+├── .github/workflows/
+│   ├── lean4.yml               # CI check of Lean 4 / Mathlib declarations
+│   └── pages.yml               # GitHub Pages build & deploy for Gap Explorer
+├── DIRECTION.md                # Architectural intent & maintenance boundaries
 ├── artifacts/
-│   ├── gap-explorer/           # Interactive DAG & Lean 4 explorer (v2.2.0)
+│   ├── gap-explorer/           # Interactive DAG, frontier tracker & Lean 4 explorer (v2.2.0)
 │   └── ode-plotter/            # Interactive first-order ODE sandbox (v1.0.0)
-├── docs/screenshots/           # README screenshots
-├── materials/                  # Disposable problem packs + analysis lenses
+├── docs/screenshots/           # Verified artifact screenshots
+├── materials/                  # Pluggable frontier problem packs + analysis lenses
 │   └── analysis/generality.json
-├── notes/                      # Standard terminology & LaTeX notation guides
-├── profile/                    # Interaction & presentation preferences
+├── notes/                      # Standard mathematical terminology & LaTeX conventions
 ├── scripts/
-│   ├── validate_dag.py         # DAG cycle, tier, sync & frontier checks
-│   ├── probe_menu.py           # Graph-driven next-probe selector
+│   ├── validate_dag.py         # Zero-dep DAG cycle, tier, sync & frontier validator
 │   ├── materials.py            # Problem-pack loader & sync
-│   └── lean4_check.py          # Generates Lean 4 check file for CI
-└── training/
-    ├── gap-graph.json          # Canonical typed AND/OR dependency DAG
-    ├── lean4.json              # Mathlib 4 declaration mappings
-    ├── markers.json            # Switchable year/author & code markers
-    ├── policy.json             # Selection knobs & phase settings
-    ├── concept-gaps.md         # Evidence-based persistent gaps
-    ├── gap-dag.md              # Auto-generated frontier & blocker tables
-    ├── review-queue.md         # Scheduled review items
-    └── daily/                  # Concise daily training logs
+│   ├── lean4_check.py          # Generates Lean 4 declaration check file
+│   └── probe_menu.py           # Optional graph-driven item selector
+├── training/
+│   ├── gap-graph.json          # Canonical typed AND/OR dependency DAG
+│   ├── lean4.json              # Pinned Mathlib 4 declaration mappings
+│   ├── markers.json            # Switchable year/author & code markers
+│   ├── policy.json             # Configurable selection knobs
+│   └── gap-dag.md              # Auto-generated frontier & blocker tables
+└── profile/                    # Optional workspace presentation preferences (sample)
 ```
 
-## Contributing & Session Workflow
-
-Before making structural changes, read [`DIRECTION.md`](DIRECTION.md). For daily study sessions, start from:
-
-1. `profile/preferences.md`
-2. `training/concept-gaps.md`
-3. `training/gap-dag.md`
-4. `training/review-queue.md`
-5. the latest file in `training/daily/`, if any
-
-Then run `python scripts/probe_menu.py` to select the next graph-driven set.
-
-### Lean 4 Verification
-
-Every push touching `training/lean4.json` or `scripts/lean4_check.py` triggers `.github/workflows/lean4.yml`, which checks every mapped declaration name against the pinned `mathlib4` commit using Lean `v4.38.0-rc2`.
+Before structural changes, read [`DIRECTION.md`](DIRECTION.md).
