@@ -1,6 +1,6 @@
 # Math Curriculum
 
-> **Translating mathematics into human language — *说人话：就是把数学翻译成人话。***
+> **ELIH (Explain Like I'm Human):** translating mathematics into human language.
 >
 > A typed **math dependency DAG**, **FrontMath / frontier problem tracker**, and suite of **interactive textbook artifacts** — with **Lean 4 / Mathlib** integration actively rolling out.
 
