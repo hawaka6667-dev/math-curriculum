@@ -1,6 +1,8 @@
 # Math Curriculum
 
 > **A zero-dependency math dependency DAG, FrontMath / frontier problem tracker, and Lean 4-verified interactive artifact suite.**
+>
+> **In plain English:** translating mathematics into human language — *说人话：就是把数学翻译成人话。*
 
 `math-curriculum` organizes mathematical concepts and theorems into a **typed directed acyclic graph (DAG)**, tracks **frontier / FrontMath** problem collections against their prerequisite bottlenecks, and pairs nodes with browser-based **interactive artifact tutorials** and **CI-verified Lean 4 / Mathlib declarations**.
 
