@@ -42,6 +42,7 @@ python scripts/materials.py --sync      # Sync frontier problem packs (optional)
 - [ ] Digitize more **math textbooks** into linked DAG concepts and interactive artifacts
 - [ ] **Wiki integration** — connect DAG nodes, textbook notes, and formal proofs to a browsable knowledge wiki
 - [ ] **Paper modeling** — decompose research/arXiv papers into dependency nodes, assumptions, and interactive visual models
+- [ ] **Lean 4 documentation modeling** — turn Lean 4 / Mathlib docs and proof trees into interactive, visual dependency maps
 
 ---
 
