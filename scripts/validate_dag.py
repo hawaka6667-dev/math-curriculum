@@ -305,9 +305,16 @@ def main() -> int:
 
     graph = json.loads(graph_path.read_text(encoding="utf-8"))
     by_id, schema_errors = validate_graph(graph["nodes"], graph.get("tiers"))
-    gaps_by_sec = parse_concept_gaps(gaps_path.read_text(encoding="utf-8"))
-    sync_errors = validate_sync(by_id, gaps_by_sec)
-    queue_warnings = check_review_queue_hygiene(queue_path.read_text(encoding="utf-8"))
+    sync_errors = (
+        validate_sync(by_id, parse_concept_gaps(gaps_path.read_text(encoding="utf-8")))
+        if gaps_path.exists()
+        else []
+    )
+    queue_warnings = (
+        check_review_queue_hygiene(queue_path.read_text(encoding="utf-8"))
+        if queue_path.exists()
+        else []
+    )
 
     all_errors = schema_errors + sync_errors
     if all_errors:
@@ -316,7 +323,8 @@ def main() -> int:
             print(f"  - {err}", file=sys.stderr)
         return 1
 
-    print(f"OK: {len(by_id)} nodes validated (acyclic DAG + 100% concept-gaps sync).")
+    sync_label = "100% concept-gaps sync" if gaps_path.exists() else "concept-gaps.md absent (skipped)"
+    print(f"OK: {len(by_id)} nodes validated (acyclic DAG + {sync_label}).")
     for warn in queue_warnings:
         print(f"WARN: {warn}")
 

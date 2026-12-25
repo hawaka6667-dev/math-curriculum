@@ -5,3 +5,10 @@ __pycache__/
 *.pyc
 .DS_Store
 Thumbs.db
+
+# Personal local workspace records (kept locally, not tracked on remote)
+profile/
+training/daily/*.md
+training/concept-gaps.md
+training/review-queue.md
+.licenses/
