@@ -35,9 +35,6 @@ python scripts/materials.py --sync      # Sync frontier problem packs (optional)
 
 ## Roadmap
 
-- [x] Typed `AND/OR` dependency DAG (`125` nodes) + FrontMath/frontier problem packs (`59` problems)
-- [x] Lean 4 / Mathlib CI verification pipeline (`59` nodes, `117` declarations)
-- [x] `8` interactive textbook & theorem artifacts (including the 544-node *Euclid's Elements* atlas)
 - [ ] Broaden **Lean 4 / Mathlib** coverage across remaining DAG nodes
 - [ ] **More classic math textbooks** — build structured DAGs and interactive atlases for additional canonical textbooks
 - [ ] **More artifacts & teaching tools** — expand theorem sandboxes, guided tutorials, and dedicated visual tools
